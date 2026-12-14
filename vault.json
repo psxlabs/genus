@@ -1,6 +1,6 @@
 {
   "version": "v8-twotier-livesync",
-  "vaultRevision": 1797279508593,
+  "vaultRevision": 1797279532126,
   "logoDataUrl": null,
   "syncConfig": {
     "enabled": true,
@@ -9,7 +9,7 @@
     "branch": "main",
     "vaultFile": "vault.json",
     "encToken": "enc::sync::5M4fGLVFOo4IVSWW::wBRNHE1xhnoa1MjtzV41oe2oUfAARXo8lynRFcnbQUWXaUfK7SkhLCoPZukqXuTbVlthmrspV0m0J/E0thlKOqsY2/dCFhI5EWoInMvTTIKECDt8ea/WPRsB6o1nVRT+fAb6Ah9hDoidNWZ11A==",
-    "lastSyncedAt": "2026-12-14T20:18:41.425Z"
+    "lastSyncedAt": "2026-12-14T20:18:53.238Z"
   },
   "users": [
     {
@@ -122,6 +122,13 @@
     }
   ],
   "auditLogs": [
+    {
+      "id": "log_1797279532127_sh6z",
+      "timestamp": "2026-12-14T20:18:52.127Z",
+      "actor": "admin",
+      "action": "Configured & enabled Directory Live Sync (psxlabs/kesco/vault.json).",
+      "severity": "SUCCESS"
+    },
     {
       "id": "log_1797279508593_hpqy",
       "timestamp": "2026-12-14T20:18:28.593Z",
