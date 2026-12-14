@@ -1,6 +1,6 @@
 {
   "version": "v8-twotier-livesync",
-  "vaultRevision": 1797277544741,
+  "vaultRevision": 1797277549234,
   "logoDataUrl": null,
   "syncConfig": {
     "enabled": true,
@@ -9,7 +9,7 @@
     "branch": "main",
     "vaultFile": "vault.json",
     "encToken": "enc::sync::5M4fGLVFOo4IVSWW::wBRNHE1xhnoa1MjtzV41oe2oUfAARXo8lynRFcnbQUWXaUfK7SkhLCoPZukqXuTbVlthmrspV0m0J/E0thlKOqsY2/dCFhI5EWoInMvTTIKECDt8ea/WPRsB6o1nVRT+fAb6Ah9hDoidNWZ11A==",
-    "lastSyncedAt": "2026-12-14T19:45:45.478Z"
+    "lastSyncedAt": "2026-12-14T19:45:50.127Z"
   },
   "users": [
     {
@@ -43,31 +43,6 @@
       "lastOpenedMap": {},
       "createdAt": "2026-12-14T13:15:00.013Z",
       "lastLoginAt": "2026-12-14T13:17:11.495Z"
-    },
-    {
-      "id": "op_kanpur1",
-      "name": "Kanpur Grid Operator",
-      "role": "USER",
-      "passwordHash": "pbkdf2$210000$gCzAlpn91K0EDgfa7yVoAg==$VlefVr+pZc8ug7yRgFK6YE3TPqrR97AiqDC0LsVHnNI=",
-      "wrappedMasterKey": {
-        "alg": "PBKDF2-SHA256-AES256GCM",
-        "iter": 210000,
-        "salt": "tWatYPZXfI2D1JhmXsGEKw==",
-        "iv": "JUqSzcXmeVAyGtjO",
-        "ct": "6ANRihdZZZNLIlL0lWJ15KaD68mBL1po6AXydoNxxYiA5KsUZgybDKIp7dKpMfth"
-      },
-      "wrappedAdminSyncKey": null,
-      "failedAttempts": 0,
-      "isLocked": false,
-      "allowedCardIds": [
-        "card_rms_spm",
-        "card_substation"
-      ],
-      "pinnedCardIds": [
-        "card_rms_spm"
-      ],
-      "lastOpenedMap": {},
-      "createdAt": "2026-12-14T13:15:00.013Z"
     },
     {
       "id": "shweta",
@@ -147,6 +122,13 @@
     }
   ],
   "auditLogs": [
+    {
+      "id": "log_1797277549234_ii5g",
+      "timestamp": "2026-12-14T19:45:49.234Z",
+      "actor": "admin",
+      "action": "Removed user account \"op_kanpur1\".",
+      "severity": "WARNING"
+    },
     {
       "id": "log_1797277544741_aqy2",
       "timestamp": "2026-12-14T19:45:44.741Z",
