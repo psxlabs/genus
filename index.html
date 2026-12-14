@@ -1440,9 +1440,16 @@
         }
       }
 
+      function isCustomModalOpen() {
+        const backdrop = document.getElementById('customModalBackdrop');
+        return Boolean(backdrop && !backdrop.classList.contains('hidden'));
+      }
+
       // Fetch live vault.json directly from remote directory (zero CDN delay via Contents API raw, with ./vault.json fallback)
       async function fetchRemoteVault(silent) {
         if (window.location.protocol === 'file:') return false;
+        if (state.isSyncInFlight || state.debounceSyncTimer) return false;
+        if (silent && isCustomModalOpen()) return false;
 
         try {
           const detected = detectHostDirectoryDefaults();
@@ -1499,14 +1506,13 @@
           const localRev = Number(state.db.vaultRevision || 0);
           const hasLocalUsers = Array.isArray(state.db.users) && state.db.users.length > 0;
 
-          if (!hasLocalUsers || remoteRev >= localRev) {
-            const changed = remoteRev > localRev || !hasLocalUsers;
+          if (!hasLocalUsers || remoteRev > localRev) {
             state.db = normalizeDbObject(remoteObj);
             saveLocalDb();
             refreshBrandLogo();
             setSyncStatus(state.db.syncConfig.enabled ? 'synced' : 'local');
 
-            if (changed && state.currentUser) {
+            if (state.currentUser) {
               const updatedMe = state.db.users.find((u) => u.id === state.currentUser.id);
               if (!updatedMe || updatedMe.isLocked) {
                 lockSession('Your account was locked or removed by an Administrator.', 'locked');
@@ -1662,7 +1668,7 @@
 
       // Serialized, debounced mutation committer (prevents race conditions on rapid Matrix toggles)
       function commitVaultMutation(actor, auditAction, severity, syncReason, immediate) {
-        state.db.vaultRevision = Date.now();
+        state.db.vaultRevision = Math.max(Date.now(), Number(state.db.vaultRevision || 0) + 1);
         if (auditAction) {
           state.db.auditLogs.unshift({
             id: 'log_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
@@ -1678,16 +1684,21 @@
         saveLocalDb();
 
         if (state.db.syncConfig && state.db.syncConfig.enabled && state.currentUser && state.currentUser.role === 'ADMIN') {
-          if (state.debounceSyncTimer) clearTimeout(state.debounceSyncTimer);
+          if (state.debounceSyncTimer) {
+            clearTimeout(state.debounceSyncTimer);
+            state.debounceSyncTimer = null;
+          }
           if (immediate) {
-            pushVaultToDirectory(syncReason || auditAction, false);
+            return pushVaultToDirectory(syncReason || auditAction, false);
           } else {
             state.debounceSyncTimer = setTimeout(() => {
               state.debounceSyncTimer = null;
               pushVaultToDirectory(syncReason || auditAction, false);
             }, 350);
+            return Promise.resolve(true);
           }
         }
+        return Promise.resolve(null);
       }
 
       function addAuditLog(actor, action, severity) {
@@ -1746,7 +1757,7 @@
       function startRemotePollWatcher() {
         stopRemotePollWatcher();
         state.pollIntervalId = setInterval(function () {
-          if (document.visibilityState === 'visible' && state.currentUser) {
+          if (document.visibilityState === 'visible' && state.currentUser && !isCustomModalOpen() && !state.isSyncInFlight) {
             fetchRemoteVault(true);
           }
         }, REMOTE_POLL_INTERVAL_MS);
@@ -2126,11 +2137,13 @@
               wrapAesKeyForPassword(state.vaultMasterKey, next),
               u.role === 'ADMIN' && state.adminSyncKey ? wrapAesKeyForPassword(state.adminSyncKey, next) : Promise.resolve(null),
             ]);
-            u.passwordHash = newVerifier;
-            u.wrappedMasterKey = newVaultWrap;
-            if (u.role === 'ADMIN') u.wrappedAdminSyncKey = newAdminWrap;
+            const liveUser = state.db.users.find((x) => x.id === u.id) || u;
+            liveUser.passwordHash = newVerifier;
+            liveUser.wrappedMasterKey = newVaultWrap;
+            if (liveUser.role === 'ADMIN') liveUser.wrappedAdminSyncKey = newAdminWrap;
+            state.currentUser = liveUser;
 
-            commitVaultMutation(u.id, 'Changed own password & re-wrapped AES-256-GCM keys.', 'SUCCESS', 'Password update', true);
+            await commitVaultMutation(liveUser.id, 'Changed own password & re-wrapped AES-256-GCM keys.', 'SUCCESS', 'Password update', true);
             closeCustomModal();
             showToast('Password updated and encryption keys re-wrapped.', 'success');
           } catch (err) {
@@ -3354,7 +3367,7 @@
             </div>
             <div class="flex justify-end gap-2 pt-2">
               <button type="button" onclick="closeCustomModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Cancel</button>
-              <button type="submit" class="px-5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-600 text-white text-xs font-semibold">${existing ? 'Encrypt & Save' : 'Encrypt & Add'}</button>
+              <button type="submit" id="cardVaultSubmitBtn" class="px-5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-600 text-white text-xs font-semibold">${existing ? 'Encrypt & Save' : 'Encrypt & Add'}</button>
             </div>
           </form>
           `
@@ -3377,32 +3390,75 @@
 
         on('cardVaultForm', 'submit', async function (e) {
           e.preventDefault();
-          const rawUrl = document.getElementById('cardUrlInput').value.trim();
-          const encryptedUrl = await encryptStringWithKey(state.vaultMasterKey, rawUrl, 'enc::v2::');
-          const payload = {
-            title: document.getElementById('cardTitleInput').value.trim(),
-            description: document.getElementById('cardDescInput').value.trim(),
-            destinationUrl: encryptedUrl,
-            category: document.getElementById('cardCatInput').value.trim() || 'Grid Operations',
-            moduleType: document.getElementById('cardModuleTypeInput').value,
-            accent: document.getElementById('cardAccentInput').value,
-            icon: document.getElementById('cardIconInput').value || 'bar-chart-2',
-            updatedAt: 'Updated Just Now',
-          };
-          if (existing) {
-            Object.assign(existing, payload);
-            commitVaultMutation(state.currentUser.id, `Encrypted & updated masked card "${payload.title}".`, 'INFO', `Edit card ${payload.title}`, true);
-          } else {
-            const newId = 'card_' + Date.now();
-            state.db.cards.unshift(Object.assign({ id: newId }, payload));
-            commitVaultMutation(state.currentUser.id, `Encrypted & added new card "${payload.title}" to vault.`, 'SUCCESS', `Add card ${payload.title}`, true);
+          const submitBtn = document.getElementById('cardVaultSubmitBtn');
+          const origLabel = submitBtn ? submitBtn.textContent : '';
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Encrypting & Saving...';
           }
-          closeCustomModal();
-          switchAdminTab('vault');
-          renderKpiStrip();
-          renderCategoryPills();
-          renderCards();
-          showToast(existing ? 'Card updated & synced live.' : 'Card added & synced live!', 'success');
+          try {
+            const rawUrl = document.getElementById('cardUrlInput').value.trim();
+            if (!rawUrl) {
+              showToast('Target endpoint URL is required.', 'error');
+              return;
+            }
+            const encryptedUrl = await encryptStringWithKey(state.vaultMasterKey, rawUrl, 'enc::v2::');
+            const payload = {
+              title: document.getElementById('cardTitleInput').value.trim(),
+              description: document.getElementById('cardDescInput').value.trim(),
+              destinationUrl: encryptedUrl,
+              category: document.getElementById('cardCatInput').value.trim() || 'Grid Operations',
+              moduleType: document.getElementById('cardModuleTypeInput').value,
+              accent: document.getElementById('cardAccentInput').value,
+              icon: document.getElementById('cardIconInput').value || 'bar-chart-2',
+              updatedAt: 'Updated Just Now',
+            };
+
+            const liveTarget = cardId ? state.db.cards.find((c) => c.id === cardId) : null;
+            let syncResult = null;
+            if (liveTarget) {
+              Object.assign(liveTarget, payload);
+              syncResult = await commitVaultMutation(
+                state.currentUser.id,
+                `Encrypted & updated masked card "${payload.title}".`,
+                'INFO',
+                `Edit card ${payload.title}`,
+                true
+              );
+            } else {
+              const newId = cardId || ('card_' + Date.now());
+              state.db.cards.unshift(Object.assign({ id: newId }, payload));
+              syncResult = await commitVaultMutation(
+                state.currentUser.id,
+                `Encrypted & added new card "${payload.title}" to vault.`,
+                'SUCCESS',
+                `Add card ${payload.title}`,
+                true
+              );
+            }
+
+            closeCustomModal();
+            switchAdminTab('vault');
+            renderKpiStrip();
+            renderCategoryPills();
+            renderCards();
+
+            if (syncResult === true) {
+              showToast(liveTarget ? 'Card updated & synced live to vault.json!' : 'Card added & synced live to vault.json!', 'success');
+            } else if (syncResult === false) {
+              showToast('Card saved locally, but live sync failed. Click "Sync Now" to retry.', 'warning');
+            } else {
+              showToast(liveTarget ? 'Card updated locally.' : 'Card added locally.', 'success');
+            }
+          } catch (err) {
+            console.error('Card save error:', err);
+            showToast('Failed to save card: ' + (err && err.message ? err.message : 'Encryption error'), 'error');
+          } finally {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = origLabel;
+            }
+          }
         });
       };
 
@@ -3989,9 +4045,8 @@
           });
         });
 
-        on('customModalBackdrop', 'click', function (e) {
-          if (e.target === this) closeCustomModal();
-        });
+        // Prevent accidental modal dismissal when clicking or releasing mouse cursor outside popup panel
+        // Users close modals intentionally via the X button, Cancel button, or Escape key.
 
         // Global shortcuts & idle reset
         document.addEventListener('keydown', function (e) {
@@ -4029,9 +4084,11 @@
           window.addEventListener(evt, resetIdleTimer, { passive: true });
         });
 
-        // Pull latest remote vault immediately when tab regains focus
+        // Pull latest remote vault when tab regains focus (skip while editing a popup form)
         window.addEventListener('focus', function () {
-          if (state.currentUser) fetchRemoteVault(true);
+          if (state.currentUser && !isCustomModalOpen() && !state.isSyncInFlight) {
+            fetchRemoteVault(true);
+          }
         });
       }
 
