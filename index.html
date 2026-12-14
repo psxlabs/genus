@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>KESCo All in One Tracker — Enterprise Masked Resource Portal</title>
   <!-- Fonts: Inter, JetBrains Mono & Noto Sans Devanagari -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@700;800;900&amp;display=swap" rel="stylesheet">
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide Icons CDN -->
@@ -235,8 +234,7 @@
             <label for="loginUserId" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Unique User ID</label>
             <div class="relative">
               <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-              <input id="loginUserId" type="text" required placeholder="e.g. admin or op_kanpur1"
-                class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-100/80 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-700/80 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 transition" />
+              <input id="loginUserId" type="text" required="" placeholder="e.g. admin or op_kanpur1" class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-100/80 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-700/80 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 transition">
             </div>
           </div>
 
@@ -244,8 +242,7 @@
             <label for="loginPassword" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Password</label>
             <div class="relative">
               <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-              <input id="loginPassword" type="password" required placeholder="Enter your password"
-                class="w-full pl-10 pr-11 py-3 rounded-xl bg-slate-100/80 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-700/80 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 transition" />
+              <input id="loginPassword" type="password" required="" placeholder="Enter your password" class="w-full pl-10 pr-11 py-3 rounded-xl bg-slate-100/80 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-700/80 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 transition">
               <button type="button" id="toggleLoginPass" aria-label="Toggle Password Visibility" class="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-cyan-400 transition">
                 <i id="toggleLoginPassIcon" data-lucide="eye" class="w-4 h-4"></i>
               </button>
@@ -260,8 +257,7 @@
             <span class="font-mono text-[11px] text-amber-600 dark:text-amber-400">3-Strike Auto-Lock</span>
           </div>
 
-          <button type="submit" id="loginSubmitBtn"
-            class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-cyan-500 via-indigo-500 to-cyan-500 bg-[length:200%_auto] hover:bg-right text-white font-semibold text-sm shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 active:scale-[0.99] transition-all duration-300 flex items-center justify-center gap-2">
+          <button type="submit" id="loginSubmitBtn" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-cyan-500 via-indigo-500 to-cyan-500 bg-[length:200%_auto] hover:bg-right text-white font-semibold text-sm shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 active:scale-[0.99] transition-all duration-300 flex items-center justify-center gap-2">
             <span>Authenticate &amp; Enter</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </button>
@@ -280,8 +276,7 @@
             </button>
           </div>
           <div id="demoDrawerContent" class="hidden mt-3 space-y-2">
-            <button type="button" onclick="fillDemoCreds('admin','Admin@123')"
-              class="w-full text-left p-2.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/70 hover:bg-cyan-500/10 border border-slate-200 dark:border-slate-700/70 hover:border-cyan-500/40 transition flex items-center justify-between">
+            <button type="button" onclick="fillDemoCreds('admin','Admin@123')" class="w-full text-left p-2.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/70 hover:bg-cyan-500/10 border border-slate-200 dark:border-slate-700/70 hover:border-cyan-500/40 transition flex items-center justify-between">
               <div>
                 <div class="text-xs font-bold text-slate-800 dark:text-white flex items-center gap-1.5">
                   Master Administrator <span class="px-1.5 py-0.5 text-[10px] rounded-md bg-indigo-500/20 text-indigo-400 font-mono">ALL CARDS + ADMIN</span>
@@ -290,8 +285,7 @@
               </div>
               <i data-lucide="corner-down-left" class="w-3.5 h-3.5 text-cyan-400"></i>
             </button>
-            <button type="button" onclick="fillDemoCreds('op_kanpur1','Op@12345')"
-              class="w-full text-left p-2.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/70 hover:bg-cyan-500/10 border border-slate-200 dark:border-slate-700/70 hover:border-cyan-500/40 transition flex items-center justify-between">
+            <button type="button" onclick="fillDemoCreds('op_kanpur1','Op@12345')" class="w-full text-left p-2.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/70 hover:bg-cyan-500/10 border border-slate-200 dark:border-slate-700/70 hover:border-cyan-500/40 transition flex items-center justify-between">
               <div>
                 <div class="text-xs font-bold text-slate-800 dark:text-white flex items-center gap-1.5">
                   Kanpur Grid Operator <span class="px-1.5 py-0.5 text-[10px] rounded-md bg-cyan-500/20 text-cyan-400 font-mono">2 CARDS ONLY</span>
@@ -300,8 +294,7 @@
               </div>
               <i data-lucide="corner-down-left" class="w-3.5 h-3.5 text-cyan-400"></i>
             </button>
-            <button type="button" onclick="fillDemoCreds('auditor_01','Audit@123')"
-              class="w-full text-left p-2.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/70 hover:bg-cyan-500/10 border border-slate-200 dark:border-slate-700/70 hover:border-cyan-500/40 transition flex items-center justify-between">
+            <button type="button" onclick="fillDemoCreds('auditor_01','Audit@123')" class="w-full text-left p-2.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/70 hover:bg-cyan-500/10 border border-slate-200 dark:border-slate-700/70 hover:border-cyan-500/40 transition flex items-center justify-between">
               <div>
                 <div class="text-xs font-bold text-slate-800 dark:text-white flex items-center gap-1.5">
                   Revenue Audit Viewer <span class="px-1.5 py-0.5 text-[10px] rounded-md bg-emerald-500/20 text-emerald-400 font-mono">1 CARD ONLY</span>
@@ -338,10 +331,8 @@
 
         <div class="flex-1 max-w-md relative">
           <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-          <input id="searchInput" type="text" placeholder="Search trackers, modules, categories..."
-            class="w-full pl-10 pr-16 py-2 rounded-xl bg-slate-100/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700/80 text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/40 focus:border-cyan-500 transition" />
-          <button id="clearSearchBtn" type="button" title="Clear search"
-            class="hidden p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 absolute right-12 top-1/2 -translate-y-1/2">
+          <input id="searchInput" type="text" placeholder="Search trackers, modules, categories..." class="w-full pl-10 pr-16 py-2 rounded-xl bg-slate-100/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700/80 text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/40 focus:border-cyan-500 transition">
+          <button id="clearSearchBtn" type="button" title="Clear search" class="hidden p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 absolute right-12 top-1/2 -translate-y-1/2">
             <i data-lucide="x" class="w-3.5 h-3.5"></i>
           </button>
           <kbd class="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-slate-400 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md absolute right-2.5 top-1/2 -translate-y-1/2">
@@ -350,37 +341,31 @@
         </div>
 
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <div id="idleTimerPill" title="Automatic idle session lock countdown"
-            class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100/90 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+          <div id="idleTimerPill" title="Automatic idle session lock countdown" class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100/90 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] font-mono text-slate-500 dark:text-slate-400">
             <i data-lucide="clock" class="w-3.5 h-3.5 text-emerald-500"></i>
             <span id="idleTimerText">15:00</span>
           </div>
 
-          <button id="headerPrivacyBtn" type="button" title="Privacy Shield (Alt+P)"
-            class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-cyan-500/15 text-slate-600 dark:text-slate-300 hover:text-cyan-500 transition">
+          <button id="headerPrivacyBtn" type="button" title="Privacy Shield (Alt+P)" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-cyan-500/15 text-slate-600 dark:text-slate-300 hover:text-cyan-500 transition">
             <i data-lucide="eye-off" class="w-4 h-4"></i>
           </button>
 
-          <button id="headerLockNowBtn" type="button" title="Lock Session Now (Alt+L)"
-            class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-amber-500/15 text-slate-600 dark:text-slate-300 hover:text-amber-500 transition">
+          <button id="headerLockNowBtn" type="button" title="Lock Session Now (Alt+L)" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-amber-500/15 text-slate-600 dark:text-slate-300 hover:text-amber-500 transition">
             <i data-lucide="lock" class="w-4 h-4"></i>
           </button>
 
-          <button id="openAdminBtn" type="button"
-            class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-lg shadow-indigo-500/25 transition active:scale-95">
+          <button id="openAdminBtn" type="button" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-lg shadow-indigo-500/25 transition active:scale-95">
             <i data-lucide="shield" class="w-4 h-4"></i>
             <span class="hidden lg:inline">Admin Console</span>
             <span id="headerLockedBadge" class="hidden ml-0.5 px-1.5 py-0.5 rounded-full bg-rose-500 text-[10px] font-bold animate-pulse">0</span>
           </button>
 
-          <button id="appThemeToggle" type="button" title="Toggle Dark/Light Mode"
-            class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">
+          <button id="appThemeToggle" type="button" title="Toggle Dark/Light Mode" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">
             <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
             <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
           </button>
 
-          <button id="userProfileChipBtn" type="button" title="Account Security & Change Password"
-            class="hidden sm:flex items-center gap-2 pl-2 pr-2.5 py-1.5 rounded-xl bg-slate-100/90 dark:bg-slate-900 hover:bg-cyan-500/10 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/40 transition text-left">
+          <button id="userProfileChipBtn" type="button" title="Account Security &amp; Change Password" class="hidden sm:flex items-center gap-2 pl-2 pr-2.5 py-1.5 rounded-xl bg-slate-100/90 dark:bg-slate-900 hover:bg-cyan-500/10 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/40 transition text-left">
             <div id="userAvatarInitials" class="w-6 h-6 rounded-lg bg-gradient-to-br from-cyan-500 to-indigo-500 text-white text-[11px] font-bold flex items-center justify-center">AD</div>
             <div class="leading-tight">
               <div id="headerUserName" class="text-xs font-semibold text-slate-800 dark:text-slate-100 max-w-[100px] truncate">Admin</div>
@@ -389,8 +374,7 @@
             <i data-lucide="key-round" class="w-3.5 h-3.5 text-slate-400 ml-0.5"></i>
           </button>
 
-          <button id="signOutBtn" type="button" title="Sign Out"
-            class="p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/20 transition">
+          <button id="signOutBtn" type="button" title="Sign Out" class="p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/20 transition">
             <i data-lucide="log-out" class="w-4 h-4"></i>
           </button>
         </div>
@@ -449,24 +433,19 @@
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button id="viewerRefreshBtn" type="button" title="Reload Workspace"
-          class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition">
+        <button id="viewerRefreshBtn" type="button" title="Reload Workspace" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition">
           <i id="viewerRefreshIcon" data-lucide="refresh-cw" class="w-4 h-4"></i>
         </button>
-        <button id="viewerPrivacyBtn" type="button" title="Privacy Shield (Alt+P)"
-          class="p-2 rounded-xl bg-slate-800 hover:bg-cyan-500/20 text-slate-300 hover:text-cyan-300 transition">
+        <button id="viewerPrivacyBtn" type="button" title="Privacy Shield (Alt+P)" class="p-2 rounded-xl bg-slate-800 hover:bg-cyan-500/20 text-slate-300 hover:text-cyan-300 transition">
           <i data-lucide="eye-off" class="w-4 h-4"></i>
         </button>
-        <button id="viewerZenBtn" type="button" title="Focus / Zen Mode"
-          class="p-2 rounded-xl bg-slate-800 hover:bg-indigo-500/20 text-slate-300 hover:text-indigo-300 transition">
+        <button id="viewerZenBtn" type="button" title="Focus / Zen Mode" class="p-2 rounded-xl bg-slate-800 hover:bg-indigo-500/20 text-slate-300 hover:text-indigo-300 transition">
           <i data-lucide="panel-top-close" class="w-4 h-4"></i>
         </button>
-        <button id="viewerFullscreenBtn" type="button" title="Toggle Fullscreen"
-          class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition">
+        <button id="viewerFullscreenBtn" type="button" title="Toggle Fullscreen" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition">
           <i data-lucide="maximize-2" class="w-4 h-4"></i>
         </button>
-        <button id="viewerCloseBtn" type="button" title="Close Workspace (Esc)"
-          class="px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-semibold border border-rose-500/30 flex items-center gap-1.5 transition">
+        <button id="viewerCloseBtn" type="button" title="Close Workspace (Esc)" class="px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-semibold border border-rose-500/30 flex items-center gap-1.5 transition">
           <i data-lucide="x" class="w-4 h-4"></i>
           <span class="hidden sm:inline">Close</span>
         </button>
@@ -475,12 +454,10 @@
 
     <div id="viewerZenFloatingPill" class="hidden fixed top-3 right-3 z-30 flex items-center gap-1.5 px-2.5 py-1.5 rounded-2xl bg-slate-900/90 backdrop-blur-xl border border-slate-700/80 shadow-2xl">
       <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse ml-1"></span>
-      <button id="viewerExitZenBtn" type="button" title="Restore Toolbar"
-        class="px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold flex items-center gap-1 transition">
+      <button id="viewerExitZenBtn" type="button" title="Restore Toolbar" class="px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold flex items-center gap-1 transition">
         <i data-lucide="panel-top-open" class="w-3.5 h-3.5"></i> Restore
       </button>
-      <button id="viewerZenCloseBtn" type="button" title="Close Workspace"
-        class="p-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 transition">
+      <button id="viewerZenCloseBtn" type="button" title="Close Workspace" class="p-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 transition">
         <i data-lucide="x" class="w-3.5 h-3.5"></i>
       </button>
     </div>
@@ -527,10 +504,7 @@
         </div>
       </div>
 
-      <iframe id="maskedIframe" class="w-full h-full border-0 bg-white dark:bg-slate-950"
-        sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals"
-        allow="clipboard-write; fullscreen"
-        referrerpolicy="no-referrer"></iframe>
+      <iframe id="maskedIframe" class="w-full h-full border-0 bg-white dark:bg-slate-950" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals" allow="clipboard-write; fullscreen" referrerpolicy="no-referrer"></iframe>
     </div>
   </div>
 
@@ -656,11 +630,11 @@
       ];
 
       /* __PROD_FLAG_START__ */
-      const IS_PRODUCTION_EXPORT = false;
+      const IS_PRODUCTION_EXPORT = true;
       /* __PROD_FLAG_END__ */
 
       /* __EMBEDDED_VAULT_START__ */
-      const EMBEDDED_ENCRYPTED_VAULT = null;
+      const EMBEDDED_ENCRYPTED_VAULT = {"version":"v6-aes256gcm-pbkdf2","vaultRevision":1797251888376,"embeddedLogoDataUrl":null,"users":[{"id":"admin","name":"Master Administrator","role":"ADMIN","passwordHash":"pbkdf2$210000$bQs5+9e+NXy9RJID9a3IUg==$Vbhudr+odXILCgIHtINTPZs4knJjsYfuL8GqfKuYs/g=","wrappedMasterKey":{"alg":"PBKDF2-SHA256-AES256GCM","iter":210000,"salt":"VKbSrmpsNvMKkcCu/CK5rA==","iv":"NN8rJEtcqgMrajiM","ct":"KSoDn+ipfeeeoHmw7gu//Q71ln7K8murHGNfqXaLIUx3zTJaHnYpd2nJBYZri+KY"},"failedAttempts":0,"isLocked":false,"allowedCardIds":["card_rms_spm","card_substation","card_smartmeter","card_outage","card_revenue","card_inventory","card_executive"],"pinnedCardIds":["card_rms_spm"],"lastOpenedMap":{},"createdAt":"2026-12-14T12:36:48.455Z","lastLoginAt":"2026-12-14T12:37:17.726Z"},{"id":"op_kanpur1","name":"Kanpur Grid Operator","role":"USER","passwordHash":"pbkdf2$210000$CNHPYZW7tk4ndHD8cZtoow==$R4xrckNEVdTKdntamgVXtV1biBs6tNGD2xQUk9brjGQ=","wrappedMasterKey":{"alg":"PBKDF2-SHA256-AES256GCM","iter":210000,"salt":"1JI/rxdPtTB/UMXXrq8M2w==","iv":"RPfGWAW7CR3e+nSo","ct":"6WjKBVqm5a4v4H1GzCUiP7F+8k87ECDn6z6OvmyugnrSTV5FvmT21WMi6XHvGJFC"},"failedAttempts":0,"isLocked":false,"allowedCardIds":["card_rms_spm","card_substation"],"pinnedCardIds":["card_rms_spm"],"lastOpenedMap":{},"createdAt":"2026-12-14T12:36:48.455Z"},{"id":"auditor_01","name":"Revenue Audit Viewer","role":"USER","passwordHash":"pbkdf2$210000$hSn+id5wRE9m4f98jdKjYw==$70PHiAqvbLXxPTOjgRU1UsK/wYtRPCd0iX5Snleh2l4=","wrappedMasterKey":{"alg":"PBKDF2-SHA256-AES256GCM","iter":210000,"salt":"VqjfqaEOro8WZ66yr845yA==","iv":"WBcazra+UN1gjIXI","ct":"jVO5qzm9/WsloLsLVXDYBl1vtFcFb9SB6OM25A5sUF1gFUinC4Q9MpksROwfdFUF"},"failedAttempts":0,"isLocked":false,"allowedCardIds":["card_revenue"],"pinnedCardIds":[],"lastOpenedMap":{},"createdAt":"2026-12-14T12:36:48.455Z"},{"id":"shweta","name":"Shweta Khushwaha","role":"ADMIN","passwordHash":"pbkdf2$210000$r7AaIEeRuSqJ8FH8CIjNUw==$Q6rxlbXFx3axHmODfLdJ1jAqQoQa0Ij+0IZ7imR5ZZc=","wrappedMasterKey":{"alg":"PBKDF2-SHA256-AES256GCM","iter":210000,"salt":"ryEuiuBo0BLxK+wnIYBiJQ==","iv":"fVOZ3OTI5usFnuj5","ct":"3iDGnPn75vEfsSL7tp0DSYXz45ik54QN7vxGFU1i9Hu9erB61RD49ADnAkOIIFQH"},"failedAttempts":0,"isLocked":false,"allowedCardIds":["card_rms_spm","card_substation","card_smartmeter","card_outage","card_revenue","card_inventory","card_executive"],"pinnedCardIds":[],"lastOpenedMap":{},"createdAt":"2026-12-14T12:38:01.225Z"}],"cards":[{"id":"card_rms_spm","title":"KESCo RMS & SPM Report Dashboard","description":"Live interactive RMS & SPM analytical report dashboard with exportable reports, division performance, and real-time operational metrics.","category":"Grid Operations","moduleType":"Analytics Portal","destinationUrl":"enc::v2::l+c56LHHix4biwOs::2N8+susC/NlV2VN2dC2XtvwitIELxAPMzIplmfN3KAmoY8IbtQfTMKrY1/d7B9sgJq385BPYJQpxi+arpmqRYXuDG0x98aW5Vg==","icon":"bar-chart-2","accent":"cyan","updatedAt":"Live Report"},{"id":"card_substation","title":"Substation Load & Feeder Telemetry","description":"Live 33/11 kV substation load curves, peak demand alerts, and transformer health telemetry across Kanpur divisions.","category":"Grid Operations","moduleType":"Live Dashboard","destinationUrl":"enc::v2::Rsf1uwtqao0RQjko::gj64yFuPQw8fIs14DCQhhSRf+51hNimZYH1TxxIApwrSdviSPP11VNisXD98QOI=","icon":"activity","accent":"cyan","updatedAt":"Live Sync"},{"id":"card_smartmeter","title":"KESCo × Genus Smart Meter Rollout","description":"Division-wise smart meter installation progress, AMI communication health, and daily field contractor commissioning logs.","category":"Metering","moduleType":"Operations Sheet","destinationUrl":"enc::v2::qfac1TCT7HO/6RAw::QAowTmF77BureXVNm8CVQWt2AIasN98q63FBiPZbeBbjawAKA5t/gVgXFkr0FQ==","icon":"cpu","accent":"indigo","updatedAt":"Updated 12m ago"},{"id":"card_outage","title":"Outage SLA & Restoration Command","description":"Real-time feeder tripping register, crew dispatch tracker, and MTTR compliance heatmaps for rapid fault restoration.","category":"Grid Operations","moduleType":"Operations Sheet","destinationUrl":"enc::v2::CDaZvONQoVedCe3b::RrRbWHRoPcjQUIYmdG1W0HzU6CSdvSLp8iWhT4KM+z69RR89WQ==","icon":"zap-off","accent":"amber","updatedAt":"Live Feed"},{"id":"card_revenue","title":"Revenue Collection & Billing Audit","description":"Monthly AT&C loss reconciliation, high-value consumer billing status, and division revenue collection scorecards.","category":"Finance & Audit","moduleType":"Executive Report","destinationUrl":"enc::v2::8ivjgE524vKGXDqS::gHLIUoQh3RfJcLbsC4r2Y+o+Yo9iEl3gR7Ol8ez0vChsmylSXlQpPQ==","icon":"bar-chart-3","accent":"emerald","updatedAt":"Daily Snapshot"},{"id":"card_inventory","title":"Transformer & Store Inventory Vault","description":"Central store stock register for DTs, cables, Genus meters, and procurement dispatch approvals.","category":"Supply Chain","moduleType":"Document Repository","destinationUrl":"enc::v2::i6kunP6yp2bpkh6N::38g0mjNCgF/2lWVpU1fW8E6KtU39CSLF99+YSVTr5WmyWjldNzeIbYtI","icon":"package-check","accent":"violet","updatedAt":"Synced Today"},{"id":"card_executive","title":"MD Executive KPI Control Room","description":"Consolidated executive summary combining grid uptime, billing efficiency, smart meter targets, and regulatory SLAs.","category":"Executive","moduleType":"Internal Portal","destinationUrl":"enc::v2::GXZpbdsEECkIoJCu::e7KaS+lu348pPuC9ENYdXZ6qhDlC4mb9ol3UmIt3b+BciKIZagiKOA==","icon":"gauge","accent":"rose","updatedAt":"Real-Time"}],"auditLogs":[{"id":"log_1797251881225_mvi5","timestamp":"2026-12-14T12:38:01.225Z","actor":"admin","action":"Created user \"shweta\" (ADMIN) with PBKDF2-wrapped vault key.","severity":"SUCCESS"},{"id":"log_1797251837727_qpjy","timestamp":"2026-12-14T12:37:17.727Z","actor":"admin","action":"Authenticated & unwrapped AES-256-GCM vault key in memory (ADMIN).","severity":"SUCCESS"},{"id":"log_1797251830380_1qlw","timestamp":"2026-12-14T12:37:10.380Z","actor":"admin","action":"Failed password attempt (1/3).","severity":"WARNING"},{"id":"log_init","timestamp":"2026-12-14T12:36:48.455Z","actor":"SYSTEM","action":"Zero-knowledge AES-256-GCM vault initialized (salted PBKDF2-SHA256 210k iterations).","severity":"INFO"}]};
       /* __EMBEDDED_VAULT_END__ */
 
       // Bulletproof event helper — prevents any missing element from throwing a TypeError
@@ -1009,85 +983,7 @@
          3. DEFAULT ENTERPRISE SEED DATA (STRIPPED COMPLETELY ON EXPORT)
          ======================================================================= */
       /* __DEFAULT_SEED_START__ */
-      const DEFAULT_CARDS = [
-        {
-          id: 'card_rms_spm',
-          title: 'KESCo RMS & SPM Report Dashboard',
-          description: 'Live interactive RMS & SPM analytical report dashboard with exportable reports, division performance, and real-time operational metrics.',
-          category: 'Grid Operations',
-          moduleType: 'Analytics Portal',
-          destinationUrl: atob('aHR0cHM6Ly9wc3hsYWJzLmdpdGh1Yi5pby9rZXNjby1ybXMtc3BtLWRhc2hib2FyZC8/cmVwb3J0'),
-          icon: 'bar-chart-2',
-          accent: 'cyan',
-          updatedAt: 'Live Report',
-        },
-        {
-          id: 'card_substation',
-          title: 'Substation Load & Feeder Telemetry',
-          description: 'Live 33/11 kV substation load curves, peak demand alerts, and transformer health telemetry across Kanpur divisions.',
-          category: 'Grid Operations',
-          moduleType: 'Live Dashboard',
-          destinationUrl: 'internal://substation-telemetry',
-          icon: 'activity',
-          accent: 'cyan',
-          updatedAt: 'Live Sync',
-        },
-        {
-          id: 'card_smartmeter',
-          title: 'KESCo × Genus Smart Meter Rollout',
-          description: 'Division-wise smart meter installation progress, AMI communication health, and daily field contractor commissioning logs.',
-          category: 'Metering',
-          moduleType: 'Operations Sheet',
-          destinationUrl: 'internal://smart-meter-rollout',
-          icon: 'cpu',
-          accent: 'indigo',
-          updatedAt: 'Updated 12m ago',
-        },
-        {
-          id: 'card_outage',
-          title: 'Outage SLA & Restoration Command',
-          description: 'Real-time feeder tripping register, crew dispatch tracker, and MTTR compliance heatmaps for rapid fault restoration.',
-          category: 'Grid Operations',
-          moduleType: 'Operations Sheet',
-          destinationUrl: 'internal://outage-sla',
-          icon: 'zap-off',
-          accent: 'amber',
-          updatedAt: 'Live Feed',
-        },
-        {
-          id: 'card_revenue',
-          title: 'Revenue Collection & Billing Audit',
-          description: 'Monthly AT&C loss reconciliation, high-value consumer billing status, and division revenue collection scorecards.',
-          category: 'Finance & Audit',
-          moduleType: 'Executive Report',
-          destinationUrl: 'internal://revenue-audit',
-          icon: 'bar-chart-3',
-          accent: 'emerald',
-          updatedAt: 'Daily Snapshot',
-        },
-        {
-          id: 'card_inventory',
-          title: 'Transformer & Store Inventory Vault',
-          description: 'Central store stock register for DTs, cables, Genus meters, and procurement dispatch approvals.',
-          category: 'Supply Chain',
-          moduleType: 'Document Repository',
-          destinationUrl: 'internal://store-inventory',
-          icon: 'package-check',
-          accent: 'violet',
-          updatedAt: 'Synced Today',
-        },
-        {
-          id: 'card_executive',
-          title: 'MD Executive KPI Control Room',
-          description: 'Consolidated executive summary combining grid uptime, billing efficiency, smart meter targets, and regulatory SLAs.',
-          category: 'Executive',
-          moduleType: 'Internal Portal',
-          destinationUrl: 'internal://executive-kpi',
-          icon: 'gauge',
-          accent: 'rose',
-          updatedAt: 'Real-Time',
-        },
-      ];
+      const DEFAULT_CARDS = [];
       /* __DEFAULT_SEED_END__ */
 
       async function buildDefaultState() {
@@ -3390,6 +3286,4 @@
         bootstrap();
       }
     })();
-  </script>
-</body>
-</html>
+  </script></body></html>
