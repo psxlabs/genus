@@ -1,6 +1,6 @@
 {
   "version": "v8-twotier-livesync",
-  "vaultRevision": 1797279206039,
+  "vaultRevision": 1797279217779,
   "logoDataUrl": null,
   "syncConfig": {
     "enabled": true,
@@ -9,7 +9,7 @@
     "branch": "main",
     "vaultFile": "vault.json",
     "encToken": "enc::sync::5M4fGLVFOo4IVSWW::wBRNHE1xhnoa1MjtzV41oe2oUfAARXo8lynRFcnbQUWXaUfK7SkhLCoPZukqXuTbVlthmrspV0m0J/E0thlKOqsY2/dCFhI5EWoInMvTTIKECDt8ea/WPRsB6o1nVRT+fAb6Ah9hDoidNWZ11A==",
-    "lastSyncedAt": "2026-12-14T20:13:26.918Z"
+    "lastSyncedAt": "2026-12-14T20:13:38.596Z"
   },
   "users": [
     {
@@ -115,13 +115,20 @@
       "description": "Live 33/11 kV substation load curves, peak demand alerts, and transformer health telemetry across Kanpur divisions.",
       "category": "Grid Operations",
       "moduleType": "Live Dashboard",
-      "destinationUrl": "enc::v2::zY9nAu5VN79vIQ7n::NkqeNyt5m2GMiTLf+goj2w5lR0zuIVBxeii43DWVTjjQFJq+L72u0dV+vLM1XvoYvI0/dVYqza+7r2noj1E5Jq0bH5PUnJRlAWM=",
+      "destinationUrl": "enc::v2::p8gpb4k87BXR+W/U::3MK36C56lYVeOEBRuaCZfixYx78vhQGwwIoGUvWZgtw5yfP8pkg3ihfwtdKWkGTinx1lupjBZTTu3FmyeBWLZGEVraW4cOH0k3E=",
       "icon": "activity",
       "accent": "cyan",
       "updatedAt": "Updated Just Now"
     }
   ],
   "auditLogs": [
+    {
+      "id": "log_1797279217779_nvwh",
+      "timestamp": "2026-12-14T20:13:37.779Z",
+      "actor": "admin",
+      "action": "Encrypted & updated masked card \"Substation Load & Feeder Telemetry\".",
+      "severity": "INFO"
+    },
     {
       "id": "log_1797279206039_cze3",
       "timestamp": "2026-12-14T20:13:26.039Z",
