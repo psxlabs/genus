@@ -178,7 +178,7 @@
       .logo-frame-login { width: 74px; height: 74px; border-radius: 16px; }
       .logo-frame-bar { width: 38px; height: 38px; border-radius: 9px; }
     }
-    .logo-genuine-img {
+        .logo-genuine-img {
       width: 100%;
       height: 100%;
       object-fit: contain;
@@ -186,6 +186,35 @@
       user-select: none;
       background: #FFFFFF;
     }
+
+    /* === PASTE POWER-ON LOGO TRANSITION HERE === */
+    .kesco-logo-power-on #kesco-badge > rect,
+    .kesco-logo-power-on #kesco-badge-bg { transform-box: fill-box; transform-origin: center; opacity: 0; animation: fxBadgePop 0.55s cubic-bezier(0.34,1.56,0.64,1) 0.05s forwards; }
+    .kesco-logo-power-on #kesco-bolt-skyline { transform-box: fill-box; transform-origin: center top; opacity: 0; animation: fxBoltStrike 0.6s cubic-bezier(0.22,1,0.36,1) 0.28s forwards; }
+    .kesco-logo-power-on #kesco-wordmark,
+    .kesco-logo-power-on #kesco-tagline { opacity: 0; animation: fxFadeUp 0.45s cubic-bezier(0.22,1,0.36,1) 0.52s forwards; }
+    .kesco-logo-power-on #genus-g { opacity: 0; animation: fxLetterRise 0.42s cubic-bezier(0.22,1,0.36,1) 0.64s forwards; }
+    .kesco-logo-power-on #genus-e { opacity: 0; animation: fxLetterRise 0.42s cubic-bezier(0.22,1,0.36,1) 0.72s forwards; }
+    .kesco-logo-power-on #genus-n { opacity: 0; animation: fxLetterRise 0.42s cubic-bezier(0.22,1,0.36,1) 0.80s forwards; }
+    .kesco-logo-power-on #genus-u { opacity: 0; animation: fxLetterRise 0.42s cubic-bezier(0.22,1,0.36,1) 0.88s forwards; }
+    .kesco-logo-power-on #genus-s { opacity: 0; animation: fxLetterRise 0.42s cubic-bezier(0.22,1,0.36,1) 0.96s forwards; }
+    .kesco-logo-power-on #genus-rays path,
+    .kesco-logo-power-on .genus-ray { transform-box: fill-box; transform-origin: center bottom; opacity: 0; }
+    .kesco-logo-power-on #genus-rays path:nth-child(1),
+    .kesco-logo-power-on .genus-ray:nth-child(1) { animation: fxRayBurst 0.4s cubic-bezier(0.34,1.56,0.64,1) 1.02s forwards; }
+    .kesco-logo-power-on #genus-rays path:nth-child(2),
+    .kesco-logo-power-on .genus-ray:nth-child(2) { animation: fxRayBurst 0.4s cubic-bezier(0.34,1.56,0.64,1) 1.09s forwards; }
+    .kesco-logo-power-on #genus-rays path:nth-child(3),
+    .kesco-logo-power-on .genus-ray:nth-child(3) { animation: fxRayBurst 0.4s cubic-bezier(0.34,1.56,0.64,1) 1.16s forwards; }
+    .kesco-logo-power-on #genus-rays path:nth-child(4),
+    .kesco-logo-power-on .genus-ray:nth-child(4) { animation: fxRayBurst 0.4s cubic-bezier(0.34,1.56,0.64,1) 1.23s forwards; }
+    .kesco-logo-power-on #genus-tagline { opacity: 0; animation: fxTaglineGlide 0.55s cubic-bezier(0.22,1,0.36,1) 1.18s forwards; }
+    @keyframes fxBadgePop { 0% { opacity: 0; transform: scale(0.72); } 70% { opacity: 1; transform: scale(1.04); } 100% { opacity: 1; transform: scale(1); } }
+    @keyframes fxBoltStrike { 0% { opacity: 0; transform: translateY(-90px) scale(0.92); } 55% { opacity: 1; transform: translateY(8px); filter: drop-shadow(0 0 32px rgba(253,208,1,0.9)); } 100% { opacity: 1; transform: translateY(0); filter: none; } }
+    @keyframes fxFadeUp { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fxLetterRise { from { opacity: 0; transform: translateY(55px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fxRayBurst { from { opacity: 0; transform: scale(0.25) translateY(35px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    @keyframes fxTaglineGlide { from { opacity: 0; transform: translateX(-55px); } to { opacity: 1; transform: translateX(0); } }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-slate-100 min-h-screen bg-grid-pattern selection:bg-cyan-500/30 selection:text-cyan-200 transition-colors duration-300">
