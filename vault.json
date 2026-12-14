@@ -1,6 +1,6 @@
 {
   "version": "v8-twotier-livesync",
-  "vaultRevision": 1797279217779,
+  "vaultRevision": 1797279309130,
   "logoDataUrl": null,
   "syncConfig": {
     "enabled": true,
@@ -9,7 +9,7 @@
     "branch": "main",
     "vaultFile": "vault.json",
     "encToken": "enc::sync::5M4fGLVFOo4IVSWW::wBRNHE1xhnoa1MjtzV41oe2oUfAARXo8lynRFcnbQUWXaUfK7SkhLCoPZukqXuTbVlthmrspV0m0J/E0thlKOqsY2/dCFhI5EWoInMvTTIKECDt8ea/WPRsB6o1nVRT+fAb6Ah9hDoidNWZ11A==",
-    "lastSyncedAt": "2026-12-14T20:13:45.472Z"
+    "lastSyncedAt": "2026-12-14T20:15:10.000Z"
   },
   "users": [
     {
@@ -42,7 +42,7 @@
       ],
       "lastOpenedMap": {},
       "createdAt": "2026-12-14T13:15:00.013Z",
-      "lastLoginAt": "2026-12-14T13:17:11.495Z"
+      "lastLoginAt": "2026-12-14T20:14:15.553Z"
     },
     {
       "id": "shweta",
@@ -101,10 +101,10 @@
     {
       "id": "card_rms_spm",
       "title": "KESCo RMS vs SPM Report Dashboard",
-      "description": "Live interactive RMS & SPM analytical report dashboard with exportable reports, division performance, and real-time operational metrics.",
+      "description": "Live interactive RMS vs SPM analytical report dashboard with exportable reports, division performance, and real-time operational metrics.",
       "category": "Grid Operations",
       "moduleType": "Analytics Portal",
-      "destinationUrl": "enc::v2::/Sfw0KW797lGp//A::up4vgeZpovuVIW5Y69nvuLWLGeqi/glsQe0Rqbq2l9DWUA9o1wyf9zOa1IHnTckjLtTGpvhZPtLW1QTLgeBGPrVrh3y9NdFesA==",
+      "destinationUrl": "enc::v2::gWXZPtCEDrPpJz8u::PxjT2motFipcfqOrUz9vfZV0OKZvDU020EIfPXEZXVBJT5aBpaeWec141VNzz6CVZ14ptV+9VnsPNCVQAGLeFYACTymH4gDjpA==",
       "icon": "bar-chart-2",
       "accent": "cyan",
       "updatedAt": "Updated Just Now"
@@ -122,6 +122,20 @@
     }
   ],
   "auditLogs": [
+    {
+      "id": "log_1797279309130_wbeu",
+      "timestamp": "2026-12-14T20:15:09.130Z",
+      "actor": "admin",
+      "action": "Encrypted & updated masked card \"KESCo RMS vs SPM Report Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1797279255554_7e6r",
+      "timestamp": "2026-12-14T20:14:15.554Z",
+      "actor": "admin",
+      "action": "Authenticated & unlocked Two-Tier AES-256-GCM keys (Vault + Admin Sync).",
+      "severity": "SUCCESS"
+    },
     {
       "id": "log_1797279217779_nvwh",
       "timestamp": "2026-12-14T20:13:37.779Z",
