@@ -1,6 +1,6 @@
 {
   "version": "v8-twotier-livesync",
-  "vaultRevision": 1797279335735,
+  "vaultRevision": 1797279471632,
   "logoDataUrl": null,
   "syncConfig": {
     "enabled": true,
@@ -9,7 +9,7 @@
     "branch": "main",
     "vaultFile": "vault.json",
     "encToken": "enc::sync::5M4fGLVFOo4IVSWW::wBRNHE1xhnoa1MjtzV41oe2oUfAARXo8lynRFcnbQUWXaUfK7SkhLCoPZukqXuTbVlthmrspV0m0J/E0thlKOqsY2/dCFhI5EWoInMvTTIKECDt8ea/WPRsB6o1nVRT+fAb6Ah9hDoidNWZ11A==",
-    "lastSyncedAt": "2026-12-14T20:15:36.884Z"
+    "lastSyncedAt": "2026-12-14T20:17:52.775Z"
   },
   "users": [
     {
@@ -111,17 +111,24 @@
     },
     {
       "id": "card_substation",
-      "title": "Substation Load & Feeder Telemetry",
-      "description": "Live 33/11 kV substation load curves, peak demand alerts, and transformer health telemetry across Kanpur divisions.",
-      "category": "Grid Operations",
+      "title": "Billing Summary Live Dashboard",
+      "description": "Track Billing Performance, Read Sent and Overall Billing Status with Exceptions.",
+      "category": "SPM",
       "moduleType": "Live Dashboard",
-      "destinationUrl": "enc::v2::p8gpb4k87BXR+W/U::3MK36C56lYVeOEBRuaCZfixYx78vhQGwwIoGUvWZgtw5yfP8pkg3ihfwtdKWkGTinx1lupjBZTTu3FmyeBWLZGEVraW4cOH0k3E=",
+      "destinationUrl": "enc::v2::4qJg79mqE0IYAt+2::0mmLdQvSU6U5RyNq2U8dDqQDHL0utCCHqs3YI0RUpa45eYq9gv3eTPAAaSPZxsT548UuapZ5JcDNJm9ODqbxiV+Z3WHhiBjBdGg=",
       "icon": "activity",
       "accent": "cyan",
       "updatedAt": "Updated Just Now"
     }
   ],
   "auditLogs": [
+    {
+      "id": "log_1797279471632_ei9a",
+      "timestamp": "2026-12-14T20:17:51.633Z",
+      "actor": "admin",
+      "action": "Encrypted & updated masked card \"Billing Summary Live Dashboard\".",
+      "severity": "INFO"
+    },
     {
       "id": "log_1797279335735_2ts0",
       "timestamp": "2026-12-14T20:15:35.735Z",
