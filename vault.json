@@ -1,0 +1,301 @@
+{
+  "version": "v8-twotier-livesync",
+  "vaultRevision": 1797255094708,
+  "logoDataUrl": null,
+  "syncConfig": {
+    "enabled": true,
+    "namespace": "psxlabs",
+    "space": "kesco",
+    "branch": "main",
+    "vaultFile": "vault.json",
+    "encToken": "enc::sync::5M4fGLVFOo4IVSWW::wBRNHE1xhnoa1MjtzV41oe2oUfAARXo8lynRFcnbQUWXaUfK7SkhLCoPZukqXuTbVlthmrspV0m0J/E0thlKOqsY2/dCFhI5EWoInMvTTIKECDt8ea/WPRsB6o1nVRT+fAb6Ah9hDoidNWZ11A==",
+    "lastSyncedAt": "2026-12-14T13:31:35.444Z"
+  },
+  "users": [
+    {
+      "id": "admin",
+      "name": "Master Administrator",
+      "role": "ADMIN",
+      "passwordHash": "pbkdf2$210000$8sCIrDQbLQ/qP50DjXCJQQ==$3ddsjljvqQkltsOwjMgjh36ciIZ5cygnR+dxOP/FCo0=",
+      "wrappedMasterKey": {
+        "alg": "PBKDF2-SHA256-AES256GCM",
+        "iter": 210000,
+        "salt": "haJid2AVBDXJas/lG0L7ZA==",
+        "iv": "R6WoJiJvKkVq0vRq",
+        "ct": "a+VbhMNrLJ3PEPuvifyqwNjEA7lELAniMT//0kigMfErZSzPigUW817fpnwweXfr"
+      },
+      "wrappedAdminSyncKey": {
+        "alg": "PBKDF2-SHA256-AES256GCM",
+        "iter": 210000,
+        "salt": "1VfFGkniO4EbFXOJZTB4cA==",
+        "iv": "ofO8BWzn8xA2xqyx",
+        "ct": "iknvrJop/PSCxfR65wmZebm89d0ZeXZ1gk6U1pxlliE21bbMRofZxDOTEPdsR4+Q"
+      },
+      "failedAttempts": 0,
+      "isLocked": false,
+      "allowedCardIds": [
+        "card_rms_spm",
+        "card_substation",
+        "card_smartmeter",
+        "card_outage",
+        "card_revenue",
+        "card_inventory",
+        "card_executive"
+      ],
+      "pinnedCardIds": [
+        "card_rms_spm"
+      ],
+      "lastOpenedMap": {},
+      "createdAt": "2026-12-14T13:15:00.013Z",
+      "lastLoginAt": "2026-12-14T13:17:11.495Z"
+    },
+    {
+      "id": "op_kanpur1",
+      "name": "Kanpur Grid Operator",
+      "role": "USER",
+      "passwordHash": "pbkdf2$210000$gCzAlpn91K0EDgfa7yVoAg==$VlefVr+pZc8ug7yRgFK6YE3TPqrR97AiqDC0LsVHnNI=",
+      "wrappedMasterKey": {
+        "alg": "PBKDF2-SHA256-AES256GCM",
+        "iter": 210000,
+        "salt": "tWatYPZXfI2D1JhmXsGEKw==",
+        "iv": "JUqSzcXmeVAyGtjO",
+        "ct": "6ANRihdZZZNLIlL0lWJ15KaD68mBL1po6AXydoNxxYiA5KsUZgybDKIp7dKpMfth"
+      },
+      "wrappedAdminSyncKey": null,
+      "failedAttempts": 0,
+      "isLocked": false,
+      "allowedCardIds": [
+        "card_rms_spm",
+        "card_substation"
+      ],
+      "pinnedCardIds": [
+        "card_rms_spm"
+      ],
+      "lastOpenedMap": {},
+      "createdAt": "2026-12-14T13:15:00.013Z"
+    },
+    {
+      "id": "auditor_01",
+      "name": "Revenue Audit Viewer",
+      "role": "USER",
+      "passwordHash": "pbkdf2$210000$VpUNry0LWlNkUir1KcOrbw==$zVbj1ScKT3u96ij5FayBpFIKe8lBrIs1yjTMkjZ1pr8=",
+      "wrappedMasterKey": {
+        "alg": "PBKDF2-SHA256-AES256GCM",
+        "iter": 210000,
+        "salt": "XNpd3sIUJQQJWtM12K/0OQ==",
+        "iv": "rmbVoK9FTpY6FYvY",
+        "ct": "kpiLmaOXDar5G1thbxRqoG26qHwDsoo9iuh1S0aphbvcHU5u5MTVvGl/5zLtHkm4"
+      },
+      "wrappedAdminSyncKey": null,
+      "failedAttempts": 0,
+      "isLocked": false,
+      "allowedCardIds": [
+        "card_revenue"
+      ],
+      "pinnedCardIds": [],
+      "lastOpenedMap": {},
+      "createdAt": "2026-12-14T13:15:00.013Z"
+    },
+    {
+      "id": "shweta",
+      "name": "Shweta Khushwaha",
+      "role": "ADMIN",
+      "passwordHash": "pbkdf2$210000$PHcc6U5hj9P+JtEYBTKVjA==$P6vO8Yn0ER5IUvHQLUxJz3o+5K6NEoD8tuDKELb+7H8=",
+      "wrappedMasterKey": {
+        "alg": "PBKDF2-SHA256-AES256GCM",
+        "iter": 210000,
+        "salt": "l4Nc08XCI2yk7E5DokDh2g==",
+        "iv": "0lujbZ3sRRIq9cd+",
+        "ct": "xITbgLL+mX9Ice7CBE+8n8C9Z5H4eE4bPhoGoveVamwv263KnDP6AuGHgxsrRG7G"
+      },
+      "wrappedAdminSyncKey": {
+        "alg": "PBKDF2-SHA256-AES256GCM",
+        "iter": 210000,
+        "salt": "ETYi0PTTsEZPrCwn1iPBFw==",
+        "iv": "aA2P1ovEglb//akY",
+        "ct": "mRLnVKubjrMNMlOTzsPLlyiEkBjzqcrRk7u7PIMqmTppfRRcsnM3F2cQUKG9rW5c"
+      },
+      "failedAttempts": 0,
+      "isLocked": false,
+      "allowedCardIds": [
+        "card_rms_spm",
+        "card_substation",
+        "card_smartmeter",
+        "card_outage",
+        "card_revenue",
+        "card_inventory",
+        "card_executive"
+      ],
+      "pinnedCardIds": [],
+      "lastOpenedMap": {},
+      "createdAt": "2026-12-14T13:18:35.575Z"
+    },
+    {
+      "id": "sumit",
+      "name": "Sumit Mishra",
+      "role": "USER",
+      "passwordHash": "pbkdf2$210000$FzXeMWz7Kkq6rZByPlPrGg==$W7G73g2Cxul+FrvPJlxTf8CXh/ujhacSRYJ5z1KL6SI=",
+      "wrappedMasterKey": {
+        "alg": "PBKDF2-SHA256-AES256GCM",
+        "iter": 210000,
+        "salt": "us8138DNGfKaE0PkIJlWlw==",
+        "iv": "Gvv01VgGVXlhQzwX",
+        "ct": "fAtMrG9hVMMpXZgK1oaGsBuyViskpMVFC32BA4lw1L8xesOJ21plmeWv1NkiM1KQ"
+      },
+      "wrappedAdminSyncKey": null,
+      "failedAttempts": 0,
+      "isLocked": false,
+      "allowedCardIds": [
+        "card_rms_spm",
+        "card_substation"
+      ],
+      "pinnedCardIds": [],
+      "lastOpenedMap": {},
+      "createdAt": "2026-12-14T13:19:11.493Z"
+    }
+  ],
+  "cards": [
+    {
+      "id": "card_rms_spm",
+      "title": "KESCo RMS & SPM Report Dashboard",
+      "description": "Live interactive RMS & SPM analytical report dashboard with exportable reports, division performance, and real-time operational metrics.",
+      "category": "Grid Operations",
+      "moduleType": "Analytics Portal",
+      "destinationUrl": "enc::v2::xuxN+UEl850AMzmY::RqwwrJL4ygkX4C2pGxre/GlUwC8pSd6763ACFMo7s706HEIh77qs4B1fDg3KcF7WXcOqM7ml9HRlt4oJ162lvEVm3cNA5mZJQQ==",
+      "icon": "bar-chart-2",
+      "accent": "cyan",
+      "updatedAt": "Live Report"
+    },
+    {
+      "id": "card_substation",
+      "title": "Substation Load & Feeder Telemetry",
+      "description": "Live 33/11 kV substation load curves, peak demand alerts, and transformer health telemetry across Kanpur divisions.",
+      "category": "Grid Operations",
+      "moduleType": "Live Dashboard",
+      "destinationUrl": "enc::v2::8hpA3dbBqtIMyGnC::JKtxpOQj7wJqrDxvNKaKAlcGkQYepWGb5FxeuLVMaEpLqqTg9ZdMTwuGQ6mMC5M=",
+      "icon": "activity",
+      "accent": "cyan",
+      "updatedAt": "Live Sync"
+    },
+    {
+      "id": "card_smartmeter",
+      "title": "KESCo × Genus Smart Meter Rollout",
+      "description": "Division-wise smart meter installation progress, AMI communication health, and daily field contractor commissioning logs.",
+      "category": "Metering",
+      "moduleType": "Operations Sheet",
+      "destinationUrl": "enc::v2::vqEmFwU9DKEH3sqv::ABzyAbIpNDqSN9jwD41iB0C/Mp3z3EFx27rjVq7wg49uSoLA+rX5U6D3e8AttQ==",
+      "icon": "cpu",
+      "accent": "indigo",
+      "updatedAt": "Updated 12m ago"
+    },
+    {
+      "id": "card_outage",
+      "title": "Outage SLA & Restoration Command",
+      "description": "Real-time feeder tripping register, crew dispatch tracker, and MTTR compliance heatmaps for rapid fault restoration.",
+      "category": "Grid Operations",
+      "moduleType": "Operations Sheet",
+      "destinationUrl": "enc::v2::pD6AokHpJHly+Orr::pSAcMSMEOaEpeN6hfwI6t8hVY0O5cEe48bdaA/r5SPX6B/BqbQ==",
+      "icon": "zap-off",
+      "accent": "amber",
+      "updatedAt": "Live Feed"
+    },
+    {
+      "id": "card_revenue",
+      "title": "Revenue Collection & Billing Audit",
+      "description": "Monthly AT&C loss reconciliation, high-value consumer billing status, and division revenue collection scorecards.",
+      "category": "Finance & Audit",
+      "moduleType": "Executive Report",
+      "destinationUrl": "enc::v2::tH4UOCD07MD5S6AG::SrekAM7Yd9YB0G2AB5wnYPUm95C8xRbYRj/Hzo80NyIivfWDn67T5w==",
+      "icon": "bar-chart-3",
+      "accent": "emerald",
+      "updatedAt": "Daily Snapshot"
+    },
+    {
+      "id": "card_inventory",
+      "title": "Transformer & Store Inventory Vault",
+      "description": "Central store stock register for DTs, cables, Genus meters, and procurement dispatch approvals.",
+      "category": "Supply Chain",
+      "moduleType": "Document Vault",
+      "destinationUrl": "enc::v2::ay0wdKs7eqp/Ja63::TlR8Hin5+Nua6+UR9DcUMPf6Guv8aWnoC5RAAJjXoS+VWTYReZrIJzCT",
+      "icon": "package-check",
+      "accent": "violet",
+      "updatedAt": "Synced Today"
+    },
+    {
+      "id": "card_executive",
+      "title": "MD Executive KPI Control Room",
+      "description": "Consolidated executive summary combining grid uptime, billing efficiency, smart meter targets, and regulatory SLAs.",
+      "category": "Executive",
+      "moduleType": "Web Workspace",
+      "destinationUrl": "enc::v2::kLEs0ku2VC6GxCj1::NgMdzoScMGEbbvyxVpm67MQC1tSVU6YURkR1fo9c5ILGJ7asGeaxIw==",
+      "icon": "gauge",
+      "accent": "rose",
+      "updatedAt": "Real-Time"
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "log_1797255094708_xyjj",
+      "timestamp": "2026-12-14T13:31:34.708Z",
+      "actor": "admin",
+      "action": "Configured & enabled Directory Live Sync (psxlabs/kesco/vault.json).",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1797254351493_jsx1",
+      "timestamp": "2026-12-14T13:19:11.493Z",
+      "actor": "admin",
+      "action": "Created user \"sumit\" (USER).",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1797254315575_xngf",
+      "timestamp": "2026-12-14T13:18:35.575Z",
+      "actor": "admin",
+      "action": "Created user \"shweta\" (ADMIN).",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1797254307364_qp4o",
+      "timestamp": "2026-12-14T13:18:27.364Z",
+      "actor": "admin",
+      "action": "Removed user account \"shweta\".",
+      "severity": "WARNING"
+    },
+    {
+      "id": "log_1797254297836_x4xx",
+      "timestamp": "2026-12-14T13:18:17.836Z",
+      "actor": "admin",
+      "action": "Created user \"shweta\" (USER).",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1797254231495_komd",
+      "timestamp": "2026-12-14T13:17:11.495Z",
+      "actor": "admin",
+      "action": "Authenticated & unlocked Two-Tier AES-256-GCM keys (Vault + Admin Sync).",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1797254138715_so6l",
+      "timestamp": "2026-12-14T13:15:38.715Z",
+      "actor": "shweta",
+      "action": "Failed login attempt for unknown User ID.",
+      "severity": "WARNING"
+    },
+    {
+      "id": "log_1797254113558_1pd4",
+      "timestamp": "2026-12-14T13:15:13.558Z",
+      "actor": "admin",
+      "action": "Authenticated & unlocked Two-Tier AES-256-GCM keys (Vault + Admin Sync).",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_init",
+      "timestamp": "2026-12-14T13:15:00.013Z",
+      "actor": "SYSTEM",
+      "action": "Two-Tier AES-256-GCM vault initialized (PBKDF2-SHA256 210k iterations).",
+      "severity": "INFO"
+    }
+  ]
+}
