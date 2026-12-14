@@ -1,6 +1,6 @@
 {
   "version": "v8-twotier-livesync",
-  "vaultRevision": 1797277549234,
+  "vaultRevision": 1797277730265,
   "logoDataUrl": null,
   "syncConfig": {
     "enabled": true,
@@ -9,27 +9,27 @@
     "branch": "main",
     "vaultFile": "vault.json",
     "encToken": "enc::sync::5M4fGLVFOo4IVSWW::wBRNHE1xhnoa1MjtzV41oe2oUfAARXo8lynRFcnbQUWXaUfK7SkhLCoPZukqXuTbVlthmrspV0m0J/E0thlKOqsY2/dCFhI5EWoInMvTTIKECDt8ea/WPRsB6o1nVRT+fAb6Ah9hDoidNWZ11A==",
-    "lastSyncedAt": "2026-12-14T19:45:53.160Z"
+    "lastSyncedAt": "2026-12-14T19:48:51.005Z"
   },
   "users": [
     {
       "id": "admin",
       "name": "Master Administrator",
       "role": "ADMIN",
-      "passwordHash": "pbkdf2$210000$8sCIrDQbLQ/qP50DjXCJQQ==$3ddsjljvqQkltsOwjMgjh36ciIZ5cygnR+dxOP/FCo0=",
+      "passwordHash": "pbkdf2$210000$9/eeplE0MzX/FbhMQdH+dw==$EkcnNIfsdodMlmGBYWH8MBzx9f0PqcuVYbBziDOOE9I=",
       "wrappedMasterKey": {
         "alg": "PBKDF2-SHA256-AES256GCM",
         "iter": 210000,
-        "salt": "haJid2AVBDXJas/lG0L7ZA==",
-        "iv": "R6WoJiJvKkVq0vRq",
-        "ct": "a+VbhMNrLJ3PEPuvifyqwNjEA7lELAniMT//0kigMfErZSzPigUW817fpnwweXfr"
+        "salt": "V+G5IafTwzEBTp9AQ+4wPw==",
+        "iv": "HVkI+US7bi6+OvG1",
+        "ct": "w07ssoqe7jFQg7HJElgtEmwTbx7FV+K2QtgAvubx93hkvQi6zHGl5LS7lIf06+DP"
       },
       "wrappedAdminSyncKey": {
         "alg": "PBKDF2-SHA256-AES256GCM",
         "iter": 210000,
-        "salt": "1VfFGkniO4EbFXOJZTB4cA==",
-        "iv": "ofO8BWzn8xA2xqyx",
-        "ct": "iknvrJop/PSCxfR65wmZebm89d0ZeXZ1gk6U1pxlliE21bbMRofZxDOTEPdsR4+Q"
+        "salt": "4zUI79ic5JawpxO8iord/g==",
+        "iv": "W9H9q/MPAlRazRHH",
+        "ct": "A+rvOnrBqwdhq7i6mCLpFFmS+XO60ErHmfeZR2LH+YzfzM0/IGNNx0I1zXD0SFCW"
       },
       "failedAttempts": 0,
       "isLocked": false,
@@ -122,6 +122,13 @@
     }
   ],
   "auditLogs": [
+    {
+      "id": "log_1797277730265_j6nb",
+      "timestamp": "2026-12-14T19:48:50.265Z",
+      "actor": "admin",
+      "action": "Reset password & re-wrapped keys for \"admin\".",
+      "severity": "SUCCESS"
+    },
     {
       "id": "log_1797277549234_ii5g",
       "timestamp": "2026-12-14T19:45:49.234Z",
