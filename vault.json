@@ -1,6 +1,6 @@
 {
   "version": "v8-twotier-livesync",
-  "vaultRevision": 1797279532126,
+  "vaultRevision": 1797279685519,
   "logoDataUrl": null,
   "syncConfig": {
     "enabled": true,
@@ -9,7 +9,7 @@
     "branch": "main",
     "vaultFile": "vault.json",
     "encToken": "enc::sync::5M4fGLVFOo4IVSWW::wBRNHE1xhnoa1MjtzV41oe2oUfAARXo8lynRFcnbQUWXaUfK7SkhLCoPZukqXuTbVlthmrspV0m0J/E0thlKOqsY2/dCFhI5EWoInMvTTIKECDt8ea/WPRsB6o1nVRT+fAb6Ah9hDoidNWZ11A==",
-    "lastSyncedAt": "2026-12-14T20:18:53.238Z"
+    "lastSyncedAt": "2026-12-14T20:21:26.318Z"
   },
   "users": [
     {
@@ -40,7 +40,9 @@
       "pinnedCardIds": [
         "card_rms_spm"
       ],
-      "lastOpenedMap": {},
+      "lastOpenedMap": {
+        "card_substation": "2026-12-14T20:19:08.152Z"
+      },
       "createdAt": "2026-12-14T13:15:00.013Z",
       "lastLoginAt": "2026-12-14T20:14:15.553Z"
     },
@@ -111,17 +113,31 @@
     },
     {
       "id": "card_substation",
-      "title": "Billing Summary Live Dashboard",
+      "title": "KESCo Billing Summary Live Dashboard",
       "description": "Track Billing Performance, Read Sent and Overall Billing Status with Exceptions.",
       "category": "SPM",
       "moduleType": "Live Dashboard",
-      "destinationUrl": "enc::v2::4qJg79mqE0IYAt+2::0mmLdQvSU6U5RyNq2U8dDqQDHL0utCCHqs3YI0RUpa45eYq9gv3eTPAAaSPZxsT548UuapZ5JcDNJm9ODqbxiV+Z3WHhiBjBdGg=",
+      "destinationUrl": "enc::v2::cbgomtPJthmzXxmg::u9sIPIII2T1gyB6qCMpXMTNzSuALrGT3l2z0SBzhxaQGkfpYUlcpztMZBUmJ0Su529jnMFLmWqaC4QuD2XlNRXD1qjQFHaGYDG0=",
       "icon": "activity",
       "accent": "cyan",
       "updatedAt": "Updated Just Now"
     }
   ],
   "auditLogs": [
+    {
+      "id": "log_1797279685519_bosu",
+      "timestamp": "2026-12-14T20:21:25.519Z",
+      "actor": "admin",
+      "action": "Encrypted & updated masked card \"KESCo Billing Summary Live Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1797279548156_fnmz",
+      "timestamp": "2026-12-14T20:19:08.156Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"Billing Summary Live Dashboard\".",
+      "severity": "INFO"
+    },
     {
       "id": "log_1797279532127_sh6z",
       "timestamp": "2026-12-14T20:18:52.127Z",
