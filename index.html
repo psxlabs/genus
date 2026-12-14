@@ -1,0 +1,3380 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KESCo All in One Tracker — Enterprise Masked Resource Portal</title>
+  <!-- Fonts: Inter, JetBrains Mono & Noto Sans Devanagari for authentic केस्को typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#060913',
+            slateDeep: '#0c1222',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* =========================================================================
+       ENTERPRISE STYLES, MESH BACKGROUNDS, SKELETON SHIMMER & 3D CARD HOVER
+       ========================================================================= */
+    :root {
+      --bg-grid-color: rgba(148, 163, 184, 0.08);
+      --card-spotlight: rgba(6, 182, 212, 0.16);
+      --card-border-glow: rgba(6, 182, 212, 0.45);
+    }
+    html:not(.dark) {
+      --bg-grid-color: rgba(15, 23, 42, 0.05);
+      --card-spotlight: rgba(99, 102, 241, 0.12);
+      --card-border-glow: rgba(99, 102, 241, 0.35);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Dot Grid Background */
+    .bg-grid-pattern {
+      background-image: radial-gradient(var(--bg-grid-color) 1.25px, transparent 1.25px);
+      background-size: 26px 26px;
+    }
+
+    /* Animated Ambient Mesh Orbs */
+    .mesh-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(110px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.34;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+    html:not(.dark) .mesh-orb {
+      opacity: 0.16;
+    }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(35px, -25px) scale(1.08); }
+      100% { transform: translate(-25px, 30px) scale(0.95); }
+    }
+
+    /* Multi-Layer Diagonal Light-Sweep Skeleton Shimmer */
+    .skeleton-box {
+      position: relative;
+      overflow: hidden;
+      background-color: rgba(30, 41, 59, 0.65);
+    }
+    html:not(.dark) .skeleton-box {
+      background-color: rgba(226, 232, 240, 0.85);
+    }
+    .skeleton-box::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%) skewX(-18deg);
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(6, 182, 212, 0.08) 35%,
+        rgba(255, 255, 255, 0.18) 50%,
+        rgba(99, 102, 241, 0.08) 65%,
+        transparent 100%
+      );
+      animation: shimmerSweep 1.3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    html:not(.dark) .skeleton-box::after {
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.35) 35%,
+        rgba(255, 255, 255, 0.85) 50%,
+        rgba(255, 255, 255, 0.35) 65%,
+        transparent 100%
+      );
+    }
+    @keyframes shimmerSweep {
+      100% { transform: translateX(180%) skewX(-18deg); }
+    }
+
+    /* Resource Card: Mouse-Tracking Spotlight + 3D Perspective Tilt */
+    .kesco-card {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+      will-change: transform;
+    }
+    .kesco-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        var(--card-spotlight),
+        transparent 45%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .kesco-card:hover::before { opacity: 1; }
+    .kesco-card:hover {
+      box-shadow: 0 20px 45px -15px rgba(6, 182, 212, 0.22), 0 0 0 1px var(--card-border-glow);
+    }
+    .kesco-card .card-top-bar {
+      transform: scaleX(0.25);
+      transform-origin: left;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .kesco-card:hover .card-top-bar { transform: scaleX(1); }
+    .kesco-card .card-icon-wrap {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .kesco-card:hover .card-icon-wrap { transform: translateY(-4px) scale(1.06); }
+    .kesco-card .launch-pill {
+      opacity: 0.8;
+      transform: translateX(-4px);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .kesco-card:hover .launch-pill {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Spin animation for viewer reload */
+    @keyframes spinOnce {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-once {
+      animation: spinOnce 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(6, 182, 212, 0.6); }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-modal {
+      animation: fadeSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* =========================================================================
+       KESCO x GENUS STATIC LOGO FRAMES (Zero Animation, Layout-Native)
+       ========================================================================= */
+    .logo-frame-login {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 4px;
+    }
+    .logo-frame-bar {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.18);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 640px) {
+      .logo-frame-login { width: 74px; height: 74px; border-radius: 16px; }
+      .logo-frame-bar { width: 38px; height: 38px; border-radius: 9px; }
+    }
+    .logo-genuine-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      user-select: none;
+      background: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-slate-100 min-h-screen bg-grid-pattern selection:bg-cyan-500/30 selection:text-cyan-200 transition-colors duration-300">
+
+  <!-- Ambient Animated Mesh Orbs -->
+  <div class="mesh-orb w-96 h-96 bg-cyan-500 top-[-6rem] left-[-6rem]"></div>
+  <div class="mesh-orb w-[28rem] h-[28rem] bg-indigo-600 bottom-[-8rem] right-[-6rem]" style="animation-delay: -6s;"></div>
+  <div class="mesh-orb w-72 h-72 bg-emerald-500 top-[40%] left-[45%]" style="animation-delay: -11s;"></div>
+
+  <!-- =========================================================================
+       1. FULL-SCREEN GLASSMORPHIC SIGN-IN PORTAL
+       ========================================================================= -->
+  <section id="loginPortal" class="relative z-20 min-h-screen flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-md">
+      <!-- Brand Header (Centered Static KESCo x Genus Logo) -->
+      <div class="text-center mb-6">
+        <div class="logo-frame-login mb-3.5" aria-label="KESCo × Genus Official Logo">
+          <div class="brand-logo-slot w-full h-full flex items-center justify-center bg-white"></div>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-slate-900 via-cyan-700 to-indigo-700 dark:from-white dark:via-cyan-200 dark:to-indigo-300 bg-clip-text text-transparent">
+          KESCo All in One Tracker
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1.5 flex items-center justify-center gap-1.5">
+          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-500"></i>
+          Enterprise Masked Resource Gateway
+        </p>
+      </div>
+
+      <!-- Glassmorphic Sign-In Card -->
+      <div class="rounded-3xl bg-white/85 dark:bg-slate-900/75 backdrop-blur-2xl border border-slate-200/80 dark:border-slate-700/60 shadow-2xl shadow-slate-900/10 dark:shadow-black/50 p-6 sm:p-8">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Secure Sign In</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Authorized KESCo personnel only</p>
+          </div>
+          <button id="loginThemeToggle" type="button" title="Toggle Theme" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+            <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+          </button>
+        </div>
+
+        <!-- Alert / Lockout / Inactivity Banner -->
+        <div id="loginAlert" class="hidden mb-5 rounded-2xl p-3.5 text-xs sm:text-sm font-medium border flex items-start gap-2.5">
+          <i id="loginAlertIcon" data-lucide="alert-triangle" class="w-4 h-4 mt-0.5 shrink-0"></i>
+          <div id="loginAlertText" class="leading-relaxed"></div>
+        </div>
+
+        <form id="loginForm" class="space-y-4" autocomplete="off">
+          <div>
+            <label for="loginUserId" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Unique User ID</label>
+            <div class="relative">
+              <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="loginUserId" type="text" required placeholder="e.g. admin or op_kanpur1"
+                class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-100/80 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-700/80 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 transition" />
+            </div>
+          </div>
+
+          <div>
+            <label for="loginPassword" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Password</label>
+            <div class="relative">
+              <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="loginPassword" type="password" required placeholder="Enter your password"
+                class="w-full pl-10 pr-11 py-3 rounded-xl bg-slate-100/80 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-700/80 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 transition" />
+              <button type="button" id="toggleLoginPass" aria-label="Toggle Password Visibility" class="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-cyan-400 transition">
+                <i id="toggleLoginPassIcon" data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-1">
+            <span class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              AES-256-GCM + PBKDF2
+            </span>
+            <span class="font-mono text-[11px] text-amber-600 dark:text-amber-400">3-Strike Auto-Lock</span>
+          </div>
+
+          <button type="submit" id="loginSubmitBtn"
+            class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-cyan-500 via-indigo-500 to-cyan-500 bg-[length:200%_auto] hover:bg-right text-white font-semibold text-sm shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 active:scale-[0.99] transition-all duration-300 flex items-center justify-center gap-2">
+            <span>Authenticate &amp; Enter</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </form>
+
+        <!-- Collapsible Demo Credentials Drawer (Automatically removed in Production Exports) -->
+        <div id="demoDrawerContainer" class="mt-6 pt-5 border-t border-slate-200/80 dark:border-slate-800">
+          <div class="flex items-center justify-between">
+            <button type="button" id="toggleDemoDrawer" class="text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-1.5">
+              <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+              <span>Demo Credentials (Click to test roles)</span>
+              <i id="demoChevron" data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform"></i>
+            </button>
+            <button type="button" id="hideDemoProdBtn" title="Hide drawer" class="text-[11px] text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+              Hide
+            </button>
+          </div>
+          <div id="demoDrawerContent" class="hidden mt-3 space-y-2">
+            <button type="button" onclick="fillDemoCreds('admin','Admin@123')"
+              class="w-full text-left p-2.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/70 hover:bg-cyan-500/10 border border-slate-200 dark:border-slate-700/70 hover:border-cyan-500/40 transition flex items-center justify-between">
+              <div>
+                <div class="text-xs font-bold text-slate-800 dark:text-white flex items-center gap-1.5">
+                  Master Administrator <span class="px-1.5 py-0.5 text-[10px] rounded-md bg-indigo-500/20 text-indigo-400 font-mono">ALL CARDS + ADMIN</span>
+                </div>
+                <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">ID: admin • Pass: Admin@123</div>
+              </div>
+              <i data-lucide="corner-down-left" class="w-3.5 h-3.5 text-cyan-400"></i>
+            </button>
+            <button type="button" onclick="fillDemoCreds('op_kanpur1','Op@12345')"
+              class="w-full text-left p-2.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/70 hover:bg-cyan-500/10 border border-slate-200 dark:border-slate-700/70 hover:border-cyan-500/40 transition flex items-center justify-between">
+              <div>
+                <div class="text-xs font-bold text-slate-800 dark:text-white flex items-center gap-1.5">
+                  Kanpur Grid Operator <span class="px-1.5 py-0.5 text-[10px] rounded-md bg-cyan-500/20 text-cyan-400 font-mono">2 CARDS ONLY</span>
+                </div>
+                <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">ID: op_kanpur1 • Pass: Op@12345</div>
+              </div>
+              <i data-lucide="corner-down-left" class="w-3.5 h-3.5 text-cyan-400"></i>
+            </button>
+            <button type="button" onclick="fillDemoCreds('auditor_01','Audit@123')"
+              class="w-full text-left p-2.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/70 hover:bg-cyan-500/10 border border-slate-200 dark:border-slate-700/70 hover:border-cyan-500/40 transition flex items-center justify-between">
+              <div>
+                <div class="text-xs font-bold text-slate-800 dark:text-white flex items-center gap-1.5">
+                  Revenue Audit Viewer <span class="px-1.5 py-0.5 text-[10px] rounded-md bg-emerald-500/20 text-emerald-400 font-mono">1 CARD ONLY</span>
+                </div>
+                <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">ID: auditor_01 • Pass: Audit@123</div>
+              </div>
+              <i data-lucide="corner-down-left" class="w-3.5 h-3.5 text-cyan-400"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-center text-[11px] text-slate-500 dark:text-slate-500 mt-5">
+        KESCo Enterprise Command Center • All Endpoints Encrypted &amp; Masked
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       2. MAIN AUTHENTICATED DASHBOARD APPLICATION
+       ========================================================================= -->
+  <div id="mainApp" class="hidden relative z-10 min-h-screen flex flex-col">
+    <!-- Sticky Glass Header with Top-Left Static Brand Logo -->
+    <header class="sticky top-0 z-30 bg-white/85 dark:bg-obsidian/85 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2.5">
+        <!-- Brand -->
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="logo-frame-bar" aria-label="KESCo × Genus Official Logo">
+            <div class="brand-logo-slot w-full h-full flex items-center justify-center bg-white"></div>
+          </div>
+          <div class="hidden sm:block">
+            <div class="text-sm font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">KESCo Tracker</div>
+            <div class="text-[10px] font-mono text-cyan-600 dark:text-cyan-400 mt-0.5">ALL-IN-ONE GATEWAY</div>
+          </div>
+        </div>
+
+        <!-- Global Search Bar (Ctrl+K) with Clear Button -->
+        <div class="flex-1 max-w-md relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="searchInput" type="text" placeholder="Search trackers, modules, categories..."
+            class="w-full pl-10 pr-16 py-2 rounded-xl bg-slate-100/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700/80 text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/40 focus:border-cyan-500 transition" />
+          <button id="clearSearchBtn" type="button" title="Clear search"
+            class="hidden p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 absolute right-12 top-1/2 -translate-y-1/2">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+          <kbd class="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-slate-400 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md absolute right-2.5 top-1/2 -translate-y-1/2">
+            Ctrl K
+          </kbd>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- Session Idle Timer Pill -->
+          <div id="idleTimerPill" title="Automatic idle session lock countdown"
+            class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100/90 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+            <i data-lucide="clock" class="w-3.5 h-3.5 text-emerald-500"></i>
+            <span id="idleTimerText">15:00</span>
+          </div>
+
+          <!-- Instant Privacy Curtain Button (Alt+P) -->
+          <button id="headerPrivacyBtn" type="button" title="Privacy Shield (Alt+P)"
+            class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-cyan-500/15 text-slate-600 dark:text-slate-300 hover:text-cyan-500 transition">
+            <i data-lucide="eye-off" class="w-4 h-4"></i>
+          </button>
+
+          <!-- Quick Lock Now Button (Alt+L) -->
+          <button id="headerLockNowBtn" type="button" title="Lock Session Now (Alt+L)"
+            class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-amber-500/15 text-slate-600 dark:text-slate-300 hover:text-amber-500 transition">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+          </button>
+
+          <!-- Admin Console Button (Visible ONLY to Admins) -->
+          <button id="openAdminBtn" type="button"
+            class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-lg shadow-indigo-500/25 transition active:scale-95">
+            <i data-lucide="shield" class="w-4 h-4"></i>
+            <span class="hidden lg:inline">Admin Console</span>
+            <span id="headerLockedBadge" class="hidden ml-0.5 px-1.5 py-0.5 rounded-full bg-rose-500 text-[10px] font-bold animate-pulse">0</span>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button id="appThemeToggle" type="button" title="Toggle Dark/Light Mode"
+            class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+            <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+          </button>
+
+          <!-- Clickable User Profile Chip (Opens Self-Service Change Password Modal) -->
+          <button id="userProfileChipBtn" type="button" title="Account Security & Change Password"
+            class="hidden sm:flex items-center gap-2 pl-2 pr-2.5 py-1.5 rounded-xl bg-slate-100/90 dark:bg-slate-900 hover:bg-cyan-500/10 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/40 transition text-left">
+            <div id="userAvatarInitials" class="w-6 h-6 rounded-lg bg-gradient-to-br from-cyan-500 to-indigo-500 text-white text-[11px] font-bold flex items-center justify-center">AD</div>
+            <div class="leading-tight">
+              <div id="headerUserName" class="text-xs font-semibold text-slate-800 dark:text-slate-100 max-w-[100px] truncate">Admin</div>
+              <div id="headerUserRole" class="text-[10px] font-mono text-cyan-600 dark:text-cyan-400">ADMIN</div>
+            </div>
+            <i data-lucide="key-round" class="w-3.5 h-3.5 text-slate-400 ml-0.5"></i>
+          </button>
+
+          <!-- Sign Out -->
+          <button id="signOutBtn" type="button" title="Sign Out"
+            class="p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/20 transition">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <!-- KPI Summary Strip -->
+      <div id="kpiStrip" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6"></div>
+
+      <!-- Filter Bar & View Toggle -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+        <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0"></div>
+
+        <div class="flex items-center gap-2 self-end sm:self-auto">
+          <span id="cardCountLabel" class="text-xs text-slate-500 dark:text-slate-400 font-mono mr-1">0 Resources</span>
+          <div class="inline-flex rounded-xl bg-slate-200/70 dark:bg-slate-900 p-1 border border-slate-200 dark:border-slate-800">
+            <button id="viewGridBtn" type="button" title="Grid View" class="p-1.5 rounded-lg bg-white dark:bg-slate-800 text-cyan-600 dark:text-cyan-400 shadow-sm transition">
+              <i data-lucide="layout-grid" class="w-4 h-4"></i>
+            </button>
+            <button id="viewCompactBtn" type="button" title="Compact View" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition">
+              <i data-lucide="list" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resource Cards Grid / Skeleton Loader -->
+      <div id="cardsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200/70 dark:border-slate-800/70 py-4 px-4 text-center text-xs text-slate-500 dark:text-slate-500">
+      KESCo All in One Tracker • AES-256-GCM Encrypted Vault • Protected Operational Session
+    </footer>
+  </div>
+
+  <!-- =========================================================================
+       3. ENHANCED MASKED WORKSPACE VIEWER MODAL (Zero Endpoint Exposure)
+       ========================================================================= -->
+  <div id="maskedViewerModal" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex flex-col">
+    <!-- Top Chrome Header (Collapses in Focus / Zen Mode) -->
+    <div id="viewerTopBar" class="h-16 px-4 sm:px-6 bg-slate-900/95 border-b border-slate-800 flex items-center justify-between gap-3 shrink-0 transition-all">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="logo-frame-bar" aria-label="KESCo × Genus Official Logo">
+          <div class="brand-logo-slot w-full h-full flex items-center justify-center bg-white"></div>
+        </div>
+        <div class="hidden sm:flex w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-500/30 items-center justify-center shrink-0">
+          <i data-lucide="lock" class="w-4 h-4 text-cyan-400"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h3 id="viewerTitle" class="text-sm font-bold text-white truncate">Resource Title</h3>
+            <span id="viewerCategoryBadge" class="hidden sm:inline-flex px-2 py-0.5 rounded-md text-[10px] font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Category</span>
+          </div>
+          <div class="flex items-center gap-1.5 text-[11px] text-emerald-400 font-mono">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            Encrypted Session • Endpoint Masked
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="viewerRefreshBtn" type="button" title="Reload Workspace"
+          class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition">
+          <i id="viewerRefreshIcon" data-lucide="refresh-cw" class="w-4 h-4"></i>
+        </button>
+        <button id="viewerPrivacyBtn" type="button" title="Privacy Shield (Alt+P)"
+          class="p-2 rounded-xl bg-slate-800 hover:bg-cyan-500/20 text-slate-300 hover:text-cyan-300 transition">
+          <i data-lucide="eye-off" class="w-4 h-4"></i>
+        </button>
+        <button id="viewerZenBtn" type="button" title="Focus / Zen Mode"
+          class="p-2 rounded-xl bg-slate-800 hover:bg-indigo-500/20 text-slate-300 hover:text-indigo-300 transition">
+          <i data-lucide="panel-top-close" class="w-4 h-4"></i>
+        </button>
+        <button id="viewerFullscreenBtn" type="button" title="Toggle Fullscreen"
+          class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition">
+          <i data-lucide="maximize-2" class="w-4 h-4"></i>
+        </button>
+        <button id="viewerCloseBtn" type="button" title="Close Workspace (Esc)"
+          class="px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-semibold border border-rose-500/30 flex items-center gap-1.5 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Close</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Discreet Floating Corner Pill (Visible ONLY in Focus / Zen Mode) -->
+    <div id="viewerZenFloatingPill" class="hidden fixed top-3 right-3 z-30 flex items-center gap-1.5 px-2.5 py-1.5 rounded-2xl bg-slate-900/90 backdrop-blur-xl border border-slate-700/80 shadow-2xl">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse ml-1"></span>
+      <button id="viewerExitZenBtn" type="button" title="Restore Toolbar"
+        class="px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold flex items-center gap-1 transition">
+        <i data-lucide="panel-top-open" class="w-3.5 h-3.5"></i> Restore
+      </button>
+      <button id="viewerZenCloseBtn" type="button" title="Close Workspace"
+        class="p-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 transition">
+        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+      </button>
+    </div>
+
+    <div class="relative flex-1 bg-slate-950 overflow-hidden">
+      <!-- Multi-stage Shimmer Skeleton Loader inside Viewer -->
+      <div id="viewerSkeleton" class="absolute inset-0 z-10 p-6 sm:p-10 bg-slate-950 flex flex-col gap-6">
+        <div class="flex items-center justify-between">
+          <div class="space-y-2 w-1/2">
+            <div class="h-6 w-64 rounded-lg skeleton-box"></div>
+            <div class="h-3.5 w-40 rounded-md skeleton-box"></div>
+          </div>
+          <div class="h-9 w-28 rounded-xl skeleton-box"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="h-28 rounded-2xl skeleton-box"></div>
+          <div class="h-28 rounded-2xl skeleton-box"></div>
+          <div class="h-28 rounded-2xl skeleton-box"></div>
+        </div>
+        <div class="flex-1 rounded-2xl skeleton-box"></div>
+        <div class="text-center text-xs font-mono text-cyan-400 animate-pulse">
+          Decrypting AES-256-GCM tunnel in memory...
+        </div>
+      </div>
+
+      <!-- Neutral Diagnostic Card for Strict Framing Policies -->
+      <div id="viewerBlockedFallback" class="hidden absolute inset-0 z-20 p-6 flex items-center justify-center bg-slate-950/95">
+        <div class="max-w-lg w-full rounded-3xl bg-slate-900 border border-amber-500/30 p-6 sm:p-8 text-center shadow-2xl">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center mb-4">
+            <i data-lucide="shield-alert" class="w-7 h-7 text-amber-400"></i>
+          </div>
+          <h4 class="text-lg font-bold text-white mb-2">Strict Embedding Policy Detected</h4>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-5">
+            The target module enforces <span class="font-mono text-amber-300">X-Frame-Options / CSP SAMEORIGIN</span> headers. To maintain zero-disclosure security, the endpoint remains strictly hidden.
+          </p>
+          <div class="rounded-2xl bg-slate-950/80 border border-slate-800 p-4 text-left text-xs text-slate-300 space-y-2 mb-6">
+            <div class="font-semibold text-cyan-400 flex items-center gap-1.5">
+              <i data-lucide="info" class="w-3.5 h-3.5"></i> Administrator Resolution:
+            </div>
+            <p class="text-slate-400">• Ensure the target module allows embedded workspace framing or uses a preview-compatible endpoint.</p>
+            <p class="text-slate-400">• Or route strict-origin modules through an authorized server-side masked gateway.</p>
+          </div>
+          <button type="button" onclick="closeMaskedViewer()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition">
+            Return to Dashboard
+          </button>
+        </div>
+      </div>
+
+      <!-- Sandboxed Masked Iframe -->
+      <iframe id="maskedIframe" class="w-full h-full border-0 bg-white dark:bg-slate-950"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals"
+        allow="clipboard-write; fullscreen"
+        referrerpolicy="no-referrer"></iframe>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       4. INSTANT PRIVACY CURTAIN / BLUR SHIELD OVERLAY (Alt+P)
+       ========================================================================= -->
+  <div id="privacyCurtain" class="hidden fixed inset-0 z-[55] bg-slate-950/90 backdrop-blur-3xl flex flex-col items-center justify-center p-6 cursor-pointer select-none">
+    <div class="max-w-sm w-full text-center space-y-4">
+      <div class="w-16 h-16 mx-auto rounded-3xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center shadow-2xl shadow-cyan-500/20">
+        <i data-lucide="eye-off" class="w-8 h-8 text-cyan-400"></i>
+      </div>
+      <h3 class="text-xl font-extrabold text-white tracking-tight">Workspace Shielded</h3>
+      <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+        Sensitive operational data is hidden while your encrypted session remains active.
+      </p>
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 border border-slate-700 text-xs font-mono text-cyan-300">
+        Click anywhere or press <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-white">Alt + P</kbd> to resume
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       5. GRANULAR ADMIN CONTROL CENTER (5 TABS — Admins Only)
+       ========================================================================= -->
+  <div id="adminConsoleModal" class="hidden fixed inset-0 z-40 bg-slate-950/75 backdrop-blur-sm flex justify-end">
+    <div class="w-full max-w-6xl bg-slate-50 dark:bg-slate-950 h-full shadow-2xl border-l border-slate-200 dark:border-slate-800 flex flex-col animate-modal">
+      <div class="px-5 sm:px-6 py-4 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4 shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="logo-frame-bar" aria-label="KESCo × Genus Official Logo">
+            <div class="brand-logo-slot w-full h-full flex items-center justify-center bg-white"></div>
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Admin Control Center</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Manage users, 3-strike lockouts, granular card permissions &amp; AES-256-GCM vault</p>
+          </div>
+        </div>
+        <button id="closeAdminBtn" type="button" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Admin Navigation Tabs -->
+      <div class="px-5 sm:px-6 pt-3 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-2 overflow-x-auto shrink-0">
+        <button type="button" data-admin-tab="users" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-cyan-500 text-cyan-600 dark:text-cyan-400 whitespace-nowrap flex items-center gap-2">
+          <i data-lucide="users" class="w-4 h-4"></i> User Management
+        </button>
+        <button type="button" data-admin-tab="matrix" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 whitespace-nowrap flex items-center gap-2">
+          <i data-lucide="grid" class="w-4 h-4"></i> Access Control Matrix
+        </button>
+        <button type="button" data-admin-tab="vault" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 whitespace-nowrap flex items-center gap-2">
+          <i data-lucide="layers" class="w-4 h-4"></i> Card &amp; Resource Vault
+        </button>
+        <button type="button" data-admin-tab="audit" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 whitespace-nowrap flex items-center gap-2">
+          <i data-lucide="activity" class="w-4 h-4"></i> Security Audit Log
+        </button>
+        <button type="button" data-admin-tab="config" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 whitespace-nowrap flex items-center gap-2">
+          <i data-lucide="server" class="w-4 h-4"></i> Vault &amp; Deployment
+        </button>
+      </div>
+
+      <!-- Admin Tab Content Body -->
+      <div id="adminTabBody" class="flex-1 overflow-y-auto p-5 sm:p-6"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       6. REUSABLE CUSTOM MODAL (Zero alert()/confirm())
+       ========================================================================= -->
+  <div id="customModalBackdrop" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="customModalBox" class="w-full max-w-lg rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 shadow-2xl overflow-hidden animate-modal">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h3 id="customModalTitle" class="text-base font-bold text-slate-900 dark:text-white">Modal Title</h3>
+        <button type="button" onclick="closeCustomModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="customModalContent" class="p-6 max-h-[78vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- =========================================================================
+       SELF-CONTAINED ZERO-KNOWLEDGE APPLICATION ENGINE
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =======================================================================
+         1. CONSTANTS, PRODUCTION FLAGS & ZERO-KNOWLEDGE CRYPTO ENGINE
+         ======================================================================= */
+      const STORAGE_KEY = 'kesco_tracker_enterprise_v5_aes';
+      const THEME_KEY = 'kesco_theme_mode';
+      const MAX_FAILED_ATTEMPTS = 3;
+      const PBKDF2_ITERATIONS = 210000;
+      const IDLE_TIMEOUT_SEC = 15 * 60; // 15 minutes
+
+      const MODULE_TYPES = [
+        'Live Analytics',
+        'Telemetry Feed',
+        'Operations Portal',
+        'Audit Workspace',
+        'Control Register',
+        'Executive Briefing',
+        'Protected Module',
+      ];
+
+      const CURATED_ICONS = [
+        'bar-chart-2',
+        'activity',
+        'cpu',
+        'zap-off',
+        'bar-chart-3',
+        'package-check',
+        'gauge',
+        'shield',
+        'database',
+        'file-spreadsheet',
+        'radio',
+        'clipboard-check',
+      ];
+
+      /* __PRODUCTION_FLAG_START__ */
+      const IS_PRODUCTION_BUILD = false;
+      /* __PRODUCTION_FLAG_END__ */
+
+      /* __EMBEDDED_VAULT_START__ */
+      const EMBEDDED_ENCRYPTED_VAULT = null;
+      /* __EMBEDDED_VAULT_END__ */
+
+      function safeCreateIcons(root) {
+        try {
+          if (window.lucide && typeof window.lucide.createIcons === 'function') {
+            window.lucide.createIcons(root ? { attrs: {}, nameAttr: 'data-lucide', root: root } : undefined);
+          }
+        } catch (err) {
+          console.warn('Icon render skipped:', err);
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function bytesToBase64(bytes) {
+        let bin = '';
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin);
+      }
+
+      function base64ToBytes(b64) {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes;
+      }
+
+      function hasWebCrypto() {
+        return Boolean(window.crypto && window.crypto.subtle);
+      }
+
+      // Pure-JS SHA-256 fallback for legacy backup compatibility
+      function sha256Fallback(ascii) {
+        function rightRotate(value, amount) {
+          return (value >>> amount) | (value << (32 - amount));
+        }
+        const mathPow = Math.pow;
+        const maxWord = mathPow(2, 32);
+        let result = '';
+        const words = [];
+        const asciiBitLength = ascii.length * 8;
+        const hash = [];
+        const k = [];
+        let primeCounter = 0;
+        const isComposite = {};
+
+        for (let candidate = 2; primeCounter < 64; candidate++) {
+          if (!isComposite[candidate]) {
+            for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+            hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+            k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+          }
+        }
+
+        ascii += '\x80';
+        while ((ascii.length % 64) - 56) ascii += '\x00';
+        for (let i = 0; i < ascii.length; i++) {
+          const j = ascii.charCodeAt(i);
+          words[i >> 2] |= j << (((3 - i) % 4) * 8);
+        }
+        words[words.length] = (asciiBitLength / maxWord) | 0;
+        words[words.length] = asciiBitLength;
+
+        for (let j = 0; j < words.length; ) {
+          const w = words.slice(j, (j += 16));
+          const oldHash = hash.slice(0);
+          for (let i = 0; i < 64; i++) {
+            const w15 = w[i - 15];
+            const w2 = w[i - 2];
+            const a = hash[0];
+            const e = hash[4];
+            const temp1 =
+              hash[7] +
+              (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+              ((e & hash[5]) ^ (~e & hash[6])) +
+              k[i] +
+              (w[i] =
+                i < 16
+                  ? w[i]
+                  : (w[i - 16] +
+                      (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+                      w[i - 7] +
+                      (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) |
+                    0);
+            const temp2 =
+              (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+              ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+            hash[7] = hash[6];
+            hash[6] = hash[5];
+            hash[5] = hash[4];
+            hash[4] = (hash[3] + temp1) | 0;
+            hash[3] = hash[2];
+            hash[2] = hash[1];
+            hash[1] = hash[0];
+            hash[0] = (temp1 + temp2) | 0;
+          }
+          for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+        }
+
+        for (let i = 0; i < 8; i++) {
+          for (let j = 3; j + 1; j--) {
+            const b = (hash[i] >> (j * 8)) & 255;
+            result += (b < 16 ? '0' : '') + b.toString(16);
+          }
+        }
+        return result;
+      }
+
+      async function sha256Hex(text) {
+        try {
+          if (hasWebCrypto()) {
+            const encoded = new TextEncoder().encode(String(text));
+            const buf = await window.crypto.subtle.digest('SHA-256', encoded);
+            return Array.from(new Uint8Array(buf))
+              .map((b) => b.toString(16).padStart(2, '0'))
+              .join('');
+          }
+        } catch (err) {}
+        return sha256Fallback(unescape(encodeURIComponent(String(text))));
+      }
+
+      // Salted PBKDF2-SHA256 Password Verifier (210,000 iterations)
+      async function createPasswordVerifier(password) {
+        if (!hasWebCrypto()) {
+          return await sha256Hex(password);
+        }
+        const salt = window.crypto.getRandomValues(new Uint8Array(16));
+        const baseKey = await window.crypto.subtle.importKey(
+          'raw',
+          new TextEncoder().encode(String(password)),
+          'PBKDF2',
+          false,
+          ['deriveBits']
+        );
+        const bits = await window.crypto.subtle.deriveBits(
+          { name: 'PBKDF2', salt: salt, iterations: PBKDF2_ITERATIONS, hash: 'SHA-256' },
+          baseKey,
+          256
+        );
+        return `pbkdf2_v1$${bytesToBase64(salt)}$${bytesToBase64(new Uint8Array(bits))}`;
+      }
+
+      // Constant-time string compare
+      function safeEqual(a, b) {
+        const s1 = String(a || '');
+        const s2 = String(b || '');
+        if (s1.length !== s2.length) return false;
+        let diff = 0;
+        for (let i = 0; i < s1.length; i++) diff |= s1.charCodeAt(i) ^ s2.charCodeAt(i);
+        return diff === 0;
+      }
+
+      // Verifies salted PBKDF2-SHA256 (or legacy SHA-256 hex for backward backup compatibility)
+      async function verifyPassword(password, storedHash) {
+        const stored = String(storedHash || '');
+        if (stored.startsWith('pbkdf2_v1$') && hasWebCrypto()) {
+          const parts = stored.split('$');
+          if (parts.length !== 3) return false;
+          const salt = base64ToBytes(parts[1]);
+          const baseKey = await window.crypto.subtle.importKey(
+            'raw',
+            new TextEncoder().encode(String(password)),
+            'PBKDF2',
+            false,
+            ['deriveBits']
+          );
+          const bits = await window.crypto.subtle.deriveBits(
+            { name: 'PBKDF2', salt: salt, iterations: PBKDF2_ITERATIONS, hash: 'SHA-256' },
+            baseKey,
+            256
+          );
+          return safeEqual(bytesToBase64(new Uint8Array(bits)), parts[2]);
+        }
+        const legacyHash = await sha256Hex(password);
+        return safeEqual(legacyHash, stored);
+      }
+
+      async function generateVaultMasterKey() {
+        return await window.crypto.subtle.generateKey(
+          { name: 'AES-GCM', length: 256 },
+          true,
+          ['encrypt', 'decrypt']
+        );
+      }
+
+      async function deriveKekFromPassword(password, saltBytes) {
+        const baseKey = await window.crypto.subtle.importKey(
+          'raw',
+          new TextEncoder().encode(String(password)),
+          'PBKDF2',
+          false,
+          ['deriveKey']
+        );
+        return await window.crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: saltBytes, iterations: PBKDF2_ITERATIONS, hash: 'SHA-256' },
+          baseKey,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['encrypt', 'decrypt']
+        );
+      }
+
+      async function wrapMasterKeyForPassword(masterKey, password) {
+        const salt = window.crypto.getRandomValues(new Uint8Array(16));
+        const iv = window.crypto.getRandomValues(new Uint8Array(12));
+        const kek = await deriveKekFromPassword(password, salt);
+        const rawMasterBytes = new Uint8Array(await window.crypto.subtle.exportKey('raw', masterKey));
+        const ctBuf = await window.crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, kek, rawMasterBytes);
+        return {
+          alg: 'PBKDF2-SHA256-AES256GCM',
+          iter: PBKDF2_ITERATIONS,
+          salt: bytesToBase64(salt),
+          iv: bytesToBase64(iv),
+          ct: bytesToBase64(new Uint8Array(ctBuf)),
+        };
+      }
+
+      async function unwrapMasterKeyWithPassword(wrappedObj, password) {
+        const salt = base64ToBytes(wrappedObj.salt);
+        const iv = base64ToBytes(wrappedObj.iv);
+        const ct = base64ToBytes(wrappedObj.ct);
+        const kek = await deriveKekFromPassword(password, salt);
+        const rawMasterBuf = await window.crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv }, kek, ct);
+        return await window.crypto.subtle.importKey(
+          'raw',
+          rawMasterBuf,
+          { name: 'AES-GCM', length: 256 },
+          true,
+          ['encrypt', 'decrypt']
+        );
+      }
+
+      async function encryptUrlWithMasterKey(masterKey, rawUrl) {
+        const str = String(rawUrl || '').trim();
+        if (!str) return '';
+        if (str.startsWith('enc::v2::')) return str;
+        const iv = window.crypto.getRandomValues(new Uint8Array(12));
+        const encoded = new TextEncoder().encode(str);
+        const ctBuf = await window.crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, masterKey, encoded);
+        return 'enc::v2::' + bytesToBase64(iv) + '::' + bytesToBase64(new Uint8Array(ctBuf));
+      }
+
+      async function decryptUrlWithMasterKey(masterKey, encStr) {
+        const str = String(encStr || '');
+        if (!str.startsWith('enc::v2::')) return str;
+        if (!masterKey) throw new Error('Vault key not unlocked in memory.');
+        const parts = str.split('::');
+        if (parts.length !== 4) throw new Error('Malformed encrypted payload.');
+        const iv = base64ToBytes(parts[2]);
+        const ct = base64ToBytes(parts[3]);
+        const plainBuf = await window.crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv }, masterKey, ct);
+        return new TextDecoder().decode(plainBuf);
+      }
+
+      /* =======================================================================
+         2. STATIC OFFICIAL KESCO x GENUS LOGO LOADER (Zero Animation)
+         ======================================================================= */
+      const KESCO_GENUS_FALLBACK_SVG = `
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+          <rect width="200" height="200" fill="#FFFFFF"/>
+          <rect x="44" y="10" width="112" height="106" fill="#FFD400"/>
+          <g fill="#000000">
+            <rect x="103" y="21" width="5" height="10"/>
+            <rect x="109" y="16" width="6" height="15"/>
+            <rect x="116" y="13" width="7" height="18"/>
+            <rect x="124" y="17" width="6" height="14"/>
+            <circle cx="96" cy="31" r="6" fill="none" stroke="#000" stroke-width="1.8"/>
+            <polygon points="99,24 128,29 109,46 123,46 101,67 112,67 84,91 96,65 86,65 95,46 88,46"/>
+          </g>
+          <text x="100" y="101" text-anchor="middle" font-family="'Noto Sans Devanagari', sans-serif" font-weight="900" font-size="22" fill="#000000">केस्को</text>
+          <text x="100" y="112" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="6.4" fill="#000000">Kar rahe hain aapki duniya roshan!</text>
+          <g transform="translate(0, 8)">
+            <text x="41" y="156" font-family="Inter, sans-serif" font-weight="900" font-size="40" fill="#003893">G</text>
+            <line x1="82" y1="120" x2="78" y2="115" stroke="#F25C05" stroke-width="3" stroke-linecap="round"/>
+            <line x1="92" y1="117" x2="92" y2="111" stroke="#F25C05" stroke-width="3" stroke-linecap="round"/>
+            <line x1="102" y1="120" x2="106" y2="115" stroke="#F25C05" stroke-width="3" stroke-linecap="round"/>
+            <text x="74" y="156" font-family="Inter, sans-serif" font-weight="900" font-size="40" fill="#F25C05">e</text>
+            <text x="102" y="156" font-family="Inter, sans-serif" font-weight="900" font-size="40" fill="#003893">nus</text>
+            <text x="100" y="177" text-anchor="middle" font-family="Inter, sans-serif" font-style="italic" font-weight="700" font-size="14.5" letter-spacing="1.4" fill="#003893">energizing lives</text>
+          </g>
+        </svg>
+      `;
+
+      function renderLogoIntoSlots(src) {
+        document.querySelectorAll('.brand-logo-slot').forEach((slot) => {
+          slot.innerHTML = src
+            ? `<img src="${src}" alt="KESCo × Genus Logo" class="logo-genuine-img" />`
+            : KESCO_GENUS_FALLBACK_SVG;
+        });
+      }
+
+      function refreshBrandLogo() {
+        // 1. Prioritize custom uploaded Base64 logo stored in vault (offline-ready)
+        if (state.db && state.db.customLogoDataUrl) {
+          renderLogoIntoSlots(state.db.customLogoDataUrl);
+          return;
+        }
+        // 2. Render crisp fallback SVG immediately
+        renderLogoIntoSlots(null);
+        // 3. Probe for local genuine PNG alongside index.html
+        const candidates = ['1000150566_4.png', '1000150566.png'];
+        let idx = 0;
+        function tryNext() {
+          if (idx >= candidates.length) return;
+          const path = candidates[idx++];
+          const probe = new Image();
+          probe.onload = function () {
+            if (!state.db || !state.db.customLogoDataUrl) renderLogoIntoSlots(path);
+          };
+          probe.onerror = tryNext;
+          probe.src = path;
+        }
+        tryNext();
+      }
+
+      /* =======================================================================
+         3. DEFAULT ENTERPRISE SEED DATA (STRIPPED COMPLETELY ON EXPORT)
+         ======================================================================= */
+      /* __DEFAULT_SEED_START__ */
+      const DEFAULT_CARDS = [
+        {
+          id: 'card_rms_spm',
+          title: 'KESCo RMS & SPM Report Dashboard',
+          description: 'Live interactive RMS & SPM analytical report dashboard with exportable reports, division performance, and real-time operational metrics.',
+          category: 'Grid Operations',
+          moduleType: 'Live Analytics',
+          destinationUrl: atob('aHR0cHM6Ly9wc3hsYWJzLmdpdGh1Yi5pby9rZXNjby1ybXMtc3BtLWRhc2hib2FyZC8/cmVwb3J0'),
+          icon: 'bar-chart-2',
+          accent: 'cyan',
+          updatedAt: 'Live Report',
+        },
+        {
+          id: 'card_substation',
+          title: 'Substation Load & Feeder Telemetry',
+          description: 'Live 33/11 kV substation load curves, peak demand alerts, and transformer health telemetry across Kanpur divisions.',
+          category: 'Grid Operations',
+          moduleType: 'Telemetry Feed',
+          destinationUrl: 'internal://substation-telemetry',
+          icon: 'activity',
+          accent: 'cyan',
+          updatedAt: 'Live Sync',
+        },
+        {
+          id: 'card_smartmeter',
+          title: 'KESCo × Genus Smart Meter Rollout',
+          description: 'Division-wise smart meter installation progress, AMI communication health, and daily field contractor commissioning logs.',
+          category: 'Metering',
+          moduleType: 'Operations Portal',
+          destinationUrl: 'internal://smart-meter-rollout',
+          icon: 'cpu',
+          accent: 'indigo',
+          updatedAt: 'Updated 12m ago',
+        },
+        {
+          id: 'card_outage',
+          title: 'Outage SLA & Restoration Command',
+          description: 'Real-time feeder tripping register, crew dispatch tracker, and MTTR compliance heatmaps for rapid fault restoration.',
+          category: 'Grid Operations',
+          moduleType: 'Control Register',
+          destinationUrl: 'internal://outage-sla',
+          icon: 'zap-off',
+          accent: 'amber',
+          updatedAt: 'Live Feed',
+        },
+        {
+          id: 'card_revenue',
+          title: 'Revenue Collection & Billing Audit',
+          description: 'Monthly AT&C loss reconciliation, high-value consumer billing status, and division revenue collection scorecards.',
+          category: 'Finance & Audit',
+          moduleType: 'Audit Workspace',
+          destinationUrl: 'internal://revenue-audit',
+          icon: 'bar-chart-3',
+          accent: 'emerald',
+          updatedAt: 'Daily Snapshot',
+        },
+        {
+          id: 'card_inventory',
+          title: 'Transformer & Store Inventory Vault',
+          description: 'Central store stock register for DTs, cables, Genus meters, and procurement dispatch approvals.',
+          category: 'Supply Chain',
+          moduleType: 'Control Register',
+          destinationUrl: 'internal://store-inventory',
+          icon: 'package-check',
+          accent: 'violet',
+          updatedAt: 'Synced Today',
+        },
+        {
+          id: 'card_executive',
+          title: 'MD Executive KPI Control Room',
+          description: 'Consolidated executive summary combining grid uptime, billing efficiency, smart meter targets, and regulatory SLAs.',
+          category: 'Executive',
+          moduleType: 'Executive Briefing',
+          destinationUrl: 'internal://executive-kpi',
+          icon: 'gauge',
+          accent: 'rose',
+          updatedAt: 'Real-Time',
+        },
+      ];
+      /* __DEFAULT_SEED_END__ */
+
+      async function buildDefaultState() {
+        const masterKey = await generateVaultMasterKey();
+        const [adminHash, opHash, auditHash, adminWrap, opWrap, auditWrap] = await Promise.all([
+          createPasswordVerifier('Admin@123'),
+          createPasswordVerifier('Op@12345'),
+          createPasswordVerifier('Audit@123'),
+          wrapMasterKeyForPassword(masterKey, 'Admin@123'),
+          wrapMasterKeyForPassword(masterKey, 'Op@12345'),
+          wrapMasterKeyForPassword(masterKey, 'Audit@123'),
+        ]);
+
+        const encryptedCards = await Promise.all(
+          DEFAULT_CARDS.map(async (c) =>
+            Object.assign({}, c, {
+              destinationUrl: await encryptUrlWithMasterKey(masterKey, c.destinationUrl),
+            })
+          )
+        );
+
+        return {
+          customLogoDataUrl: null,
+          users: [
+            {
+              id: 'admin',
+              name: 'Master Administrator',
+              role: 'ADMIN',
+              passwordHash: adminHash,
+              wrappedMasterKey: adminWrap,
+              failedAttempts: 0,
+              isLocked: false,
+              allowedCardIds: encryptedCards.map((c) => c.id),
+              pinnedCardIds: ['card_rms_spm'],
+              lastOpenedMap: {},
+              createdAt: new Date().toISOString(),
+            },
+            {
+              id: 'op_kanpur1',
+              name: 'Kanpur Grid Operator',
+              role: 'USER',
+              passwordHash: opHash,
+              wrappedMasterKey: opWrap,
+              failedAttempts: 0,
+              isLocked: false,
+              allowedCardIds: ['card_rms_spm', 'card_substation'],
+              pinnedCardIds: ['card_rms_spm'],
+              lastOpenedMap: {},
+              createdAt: new Date().toISOString(),
+            },
+            {
+              id: 'auditor_01',
+              name: 'Revenue Audit Viewer',
+              role: 'USER',
+              passwordHash: auditHash,
+              wrappedMasterKey: auditWrap,
+              failedAttempts: 0,
+              isLocked: false,
+              allowedCardIds: ['card_revenue'],
+              pinnedCardIds: [],
+              lastOpenedMap: {},
+              createdAt: new Date().toISOString(),
+            },
+          ],
+          cards: encryptedCards,
+          auditLogs: [
+            {
+              id: 'log_init',
+              timestamp: new Date().toISOString(),
+              actor: 'SYSTEM',
+              action: 'Zero-knowledge AES-256-GCM vault initialized (salted PBKDF2-SHA256 210k iterations).',
+              severity: 'INFO',
+            },
+          ],
+        };
+      }
+
+      /* =======================================================================
+         4. APPLICATION STATE, STORAGE & IDLE SESSION MANAGER
+         ======================================================================= */
+      const state = {
+        db: { users: [], cards: [], auditLogs: [], customLogoDataUrl: null },
+        currentUser: null,
+        vaultMasterKey: null, // Strictly RAM-only CryptoKey
+        selectedCategory: 'All',
+        searchQuery: '',
+        viewMode: 'grid',
+        activeViewerCardId: null,
+        viewerZenMode: false,
+        privacyShieldActive: false,
+        activeAdminTab: 'users',
+        adminUserSearch: '',
+        auditSeverityFilter: 'ALL',
+        idleSecondsLeft: IDLE_TIMEOUT_SEC,
+        idleIntervalId: null,
+      };
+
+      function normalizeCardSchema(c) {
+        return Object.assign({}, c, {
+          moduleType: c.moduleType || 'Protected Module',
+        });
+      }
+
+      function saveDb() {
+        try {
+          const persisted = {
+            version: 'v3-aes256gcm-pbkdf2',
+            customLogoDataUrl: state.db.customLogoDataUrl || null,
+            users: state.db.users,
+            cards: state.db.cards,
+            auditLogs: state.db.auditLogs,
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(persisted));
+        } catch (err) {
+          console.warn('Could not persist to localStorage:', err);
+        }
+      }
+
+      async function loadDb() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.users) && Array.isArray(parsed.cards) && parsed.users.length > 0) {
+              state.db = {
+                customLogoDataUrl: parsed.customLogoDataUrl || null,
+                users: parsed.users,
+                cards: parsed.cards.map(normalizeCardSchema),
+                auditLogs: Array.isArray(parsed.auditLogs) ? parsed.auditLogs : [],
+              };
+              return;
+            }
+          }
+          if (EMBEDDED_ENCRYPTED_VAULT && Array.isArray(EMBEDDED_ENCRYPTED_VAULT.users)) {
+            const cloned = JSON.parse(JSON.stringify(EMBEDDED_ENCRYPTED_VAULT));
+            state.db = {
+              customLogoDataUrl: cloned.customLogoDataUrl || null,
+              users: cloned.users,
+              cards: (cloned.cards || []).map(normalizeCardSchema),
+              auditLogs: Array.isArray(cloned.auditLogs) ? cloned.auditLogs : [],
+            };
+            saveDb();
+            return;
+          }
+        } catch (err) {
+          console.warn('Resetting corrupted storage:', err);
+        }
+        state.db = await buildDefaultState();
+        saveDb();
+      }
+
+      function addAuditLog(actor, action, severity) {
+        state.db.auditLogs.unshift({
+          id: 'log_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          timestamp: new Date().toISOString(),
+          actor: actor || 'SYSTEM',
+          action: action,
+          severity: severity || 'INFO',
+        });
+        if (state.db.auditLogs.length > 200) {
+          state.db.auditLogs = state.db.auditLogs.slice(0, 200);
+        }
+        saveDb();
+      }
+
+      function formatCountdown(totalSec) {
+        const m = Math.floor(totalSec / 60);
+        const s = totalSec % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function resetIdleTimer() {
+        if (!state.currentUser) return;
+        state.idleSecondsLeft = IDLE_TIMEOUT_SEC;
+        const txt = document.getElementById('idleTimerText');
+        if (txt) txt.textContent = formatCountdown(state.idleSecondsLeft);
+      }
+
+      function startIdleWatcher() {
+        stopIdleWatcher();
+        state.idleSecondsLeft = IDLE_TIMEOUT_SEC;
+        const txt = document.getElementById('idleTimerText');
+        if (txt) txt.textContent = formatCountdown(state.idleSecondsLeft);
+
+        state.idleIntervalId = setInterval(function () {
+          if (!state.currentUser) return;
+          state.idleSecondsLeft = Math.max(0, state.idleSecondsLeft - 1);
+          if (txt) txt.textContent = formatCountdown(state.idleSecondsLeft);
+          if (state.idleSecondsLeft <= 0) {
+            lockSession('Session locked due to 15 minutes of inactivity. Please sign in again.', 'warning');
+          }
+        }, 1000);
+      }
+
+      function stopIdleWatcher() {
+        if (state.idleIntervalId) {
+          clearInterval(state.idleIntervalId);
+          state.idleIntervalId = null;
+        }
+      }
+
+      /* =======================================================================
+         5. TOAST NOTIFICATIONS, THEME & PRIVACY SHIELD
+         ======================================================================= */
+      function showToast(message, type) {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+        const styles = {
+          success: 'bg-emerald-950/95 border-emerald-500/40 text-emerald-200',
+          error: 'bg-rose-950/95 border-rose-500/40 text-rose-200',
+          warning: 'bg-amber-950/95 border-amber-500/40 text-amber-200',
+          info: 'bg-slate-900/95 border-cyan-500/40 text-cyan-100',
+        };
+        const icons = {
+          success: 'check-circle-2',
+          error: 'shield-alert',
+          warning: 'alert-triangle',
+          info: 'info',
+        };
+        const t = type || 'info';
+        const el = document.createElement('div');
+        el.className = `pointer-events-auto rounded-2xl border px-4 py-3 text-xs sm:text-sm font-medium shadow-xl backdrop-blur-xl flex items-center gap-2.5 animate-modal ${styles[t] || styles.info}`;
+        el.innerHTML = `<i data-lucide="${icons[t] || 'info'}" class="w-4 h-4 shrink-0"></i><span class="flex-1">${escapeHtml(message)}</span>`;
+        container.appendChild(el);
+        safeCreateIcons(el);
+        setTimeout(function () {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(8px)';
+          el.style.transition = 'all 0.25s ease';
+          setTimeout(function () { el.remove(); }, 260);
+        }, 3600);
+      }
+
+      function applyTheme(mode) {
+        const html = document.documentElement;
+        if (mode === 'light') html.classList.remove('dark');
+        else html.classList.add('dark');
+        try { localStorage.setItem(THEME_KEY, mode); } catch (e) {}
+      }
+
+      function toggleTheme() {
+        applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+      }
+
+      function togglePrivacyShield(forceState) {
+        if (!state.currentUser) return;
+        state.privacyShieldActive = typeof forceState === 'boolean' ? forceState : !state.privacyShieldActive;
+        const curtain = document.getElementById('privacyCurtain');
+        if (curtain) {
+          curtain.classList.toggle('hidden', !state.privacyShieldActive);
+        }
+      }
+
+      /* =======================================================================
+         6. AUTHENTICATION, 3-STRIKE LOCKOUT & SELF-SERVICE PASSWORD CHANGE
+         ======================================================================= */
+      function showLoginAlert(message, variant) {
+        const box = document.getElementById('loginAlert');
+        const text = document.getElementById('loginAlertText');
+        const icon = document.getElementById('loginAlertIcon');
+        if (!box || !text) return;
+        box.className = 'mb-5 rounded-2xl p-3.5 text-xs sm:text-sm font-medium border flex items-start gap-2.5';
+        if (variant === 'locked') {
+          box.classList.add('bg-rose-500/15', 'border-rose-500/40', 'text-rose-600', 'dark:text-rose-300');
+          if (icon) icon.setAttribute('data-lucide', 'lock');
+        } else if (variant === 'warning') {
+          box.classList.add('bg-amber-500/15', 'border-amber-500/40', 'text-amber-700', 'dark:text-amber-300');
+          if (icon) icon.setAttribute('data-lucide', 'alert-triangle');
+        } else {
+          box.classList.add('bg-cyan-500/15', 'border-cyan-500/40', 'text-cyan-700', 'dark:text-cyan-300');
+          if (icon) icon.setAttribute('data-lucide', 'info');
+        }
+        text.textContent = message;
+        box.classList.remove('hidden');
+        safeCreateIcons(box);
+      }
+
+      function hideLoginAlert() {
+        const box = document.getElementById('loginAlert');
+        if (box) box.classList.add('hidden');
+      }
+
+      async function handleLoginSubmit(e) {
+        e.preventDefault();
+        hideLoginAlert();
+
+        const userIdInput = document.getElementById('loginUserId');
+        const passInput = document.getElementById('loginPassword');
+        const submitBtn = document.getElementById('loginSubmitBtn');
+        const uid = (userIdInput.value || '').trim();
+        const pwd = passInput.value || '';
+
+        if (!uid || !pwd) {
+          showLoginAlert('Please enter both your Unique User ID and Password.', 'warning');
+          return;
+        }
+
+        const user = state.db.users.find((u) => u.id.toLowerCase() === uid.toLowerCase());
+        if (!user) {
+          addAuditLog(uid, 'Failed login attempt for unknown User ID.', 'WARNING');
+          showLoginAlert('Invalid User ID or Password. Please check your credentials.', 'warning');
+          return;
+        }
+
+        if (user.isLocked) {
+          addAuditLog(user.id, 'Blocked login attempt on LOCKED User ID.', 'CRITICAL');
+          showLoginAlert('Account LOCKED after 3 failed password attempts. Only an Administrator can unlock this ID.', 'locked');
+          return;
+        }
+
+        const originalBtnHtml = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>Unlocking AES-256-GCM Vault...</span>';
+
+        try {
+          const isValid = await verifyPassword(pwd, user.passwordHash);
+          if (!isValid) {
+            user.failedAttempts = (user.failedAttempts || 0) + 1;
+            const remaining = MAX_FAILED_ATTEMPTS - user.failedAttempts;
+
+            if (user.failedAttempts >= MAX_FAILED_ATTEMPTS) {
+              user.isLocked = true;
+              saveDb();
+              addAuditLog(user.id, 'Account AUTOMATICALLY LOCKED after 3 consecutive wrong passwords.', 'CRITICAL');
+              showLoginAlert('Account LOCKED after 3 wrong password attempts! Contact an Administrator to unlock your ID.', 'locked');
+            } else {
+              saveDb();
+              addAuditLog(user.id, `Failed password attempt (${user.failedAttempts}/${MAX_FAILED_ATTEMPTS}).`, 'WARNING');
+              showLoginAlert(`Incorrect password. ${remaining} attempt${remaining === 1 ? '' : 's'} remaining before account auto-lock.`, 'warning');
+            }
+            return;
+          }
+
+          if (!user.wrappedMasterKey) {
+            throw new Error('Missing wrapped vault key for this account.');
+          }
+          state.vaultMasterKey = await unwrapMasterKeyWithPassword(user.wrappedMasterKey, pwd);
+
+          // Automatically upgrade legacy SHA-256 verifier to salted PBKDF2-SHA256 on successful login
+          if (!String(user.passwordHash).startsWith('pbkdf2_v1$') && hasWebCrypto()) {
+            user.passwordHash = await createPasswordVerifier(pwd);
+          }
+
+          user.failedAttempts = 0;
+          user.lastLoginAt = new Date().toISOString();
+          if (!Array.isArray(user.pinnedCardIds)) user.pinnedCardIds = [];
+          if (!user.lastOpenedMap || typeof user.lastOpenedMap !== 'object') user.lastOpenedMap = {};
+          saveDb();
+
+          state.currentUser = user;
+          addAuditLog(user.id, `Authenticated & unwrapped AES-256-GCM vault key in memory (${user.role}).`, 'SUCCESS');
+
+          passInput.value = '';
+          enterDashboard();
+        } catch (cryptoErr) {
+          console.error('Auth/Crypto error:', cryptoErr);
+          addAuditLog(user.id, 'Vault key unwrap failed during login.', 'CRITICAL');
+          showLoginAlert('Vault decryption failed. Ask an Administrator to reset your password.', 'locked');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHtml;
+          safeCreateIcons(submitBtn);
+        }
+      }
+
+      function enterDashboard() {
+        document.getElementById('loginPortal').classList.add('hidden');
+        document.getElementById('mainApp').classList.remove('hidden');
+
+        const user = state.currentUser;
+        const initials = (user.name || user.id)
+          .split(' ')
+          .map((w) => w[0])
+          .join('')
+          .toUpperCase()
+          .slice(0, 2);
+        document.getElementById('userAvatarInitials').textContent = initials || 'US';
+        document.getElementById('headerUserName').textContent = user.name || user.id;
+        document.getElementById('headerUserRole').textContent = user.role;
+
+        const adminBtn = document.getElementById('openAdminBtn');
+        if (user.role === 'ADMIN') {
+          adminBtn.classList.remove('hidden');
+          adminBtn.classList.add('inline-flex');
+        } else {
+          adminBtn.classList.add('hidden');
+          adminBtn.classList.remove('inline-flex');
+        }
+
+        state.selectedCategory = 'All';
+        state.searchQuery = '';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('clearSearchBtn').classList.add('hidden');
+
+        startIdleWatcher();
+        updateLockedBadge();
+        renderDashboardWithSkeleton();
+        showToast(`Welcome back, ${user.name || user.id}!`, 'success');
+      }
+
+      function lockSession(alertMessage, alertVariant) {
+        if (state.currentUser) {
+          addAuditLog(
+            state.currentUser.id,
+            alertMessage ? 'Session locked & in-memory AES-256-GCM key wiped.' : 'Signed out & wiped in-memory AES-256-GCM vault key.',
+            'INFO'
+          );
+        }
+        stopIdleWatcher();
+        togglePrivacyShield(false);
+        state.currentUser = null;
+        state.vaultMasterKey = null; // Immediate RAM wipe
+        closeMaskedViewer();
+        closeAdminConsole();
+        closeCustomModal();
+        document.getElementById('mainApp').classList.add('hidden');
+        document.getElementById('loginPortal').classList.remove('hidden');
+
+        if (alertMessage) {
+          showLoginAlert(alertMessage, alertVariant || 'warning');
+        } else {
+          hideLoginAlert();
+          showToast('Signed out & encryption key wiped from memory.', 'info');
+        }
+      }
+
+      function openChangeOwnPasswordModal() {
+        if (!state.currentUser) return;
+        const u = state.currentUser;
+        openCustomModal(
+          'Account Security — Change Password',
+          `
+          <form id="selfChangePassForm" class="space-y-4">
+            <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs flex items-center justify-between">
+              <div>
+                <div class="font-bold text-slate-900 dark:text-white">${escapeHtml(u.name || u.id)}</div>
+                <div class="font-mono text-slate-500">${escapeHtml(u.id)} • ${escapeHtml(u.role)}</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-500 font-mono text-[10px] font-bold">PBKDF2 210K</span>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 mb-1">Current Password *</label>
+              <input id="selfCurrPass" type="password" required placeholder="Verify current password"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 mb-1">New Password (min 6 chars) *</label>
+              <input id="selfNewPass" type="password" required minlength="6" placeholder="Enter new strong password"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 mb-1">Confirm New Password *</label>
+              <input id="selfConfirmPass" type="password" required minlength="6" placeholder="Re-enter new password"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm" />
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" onclick="closeCustomModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Cancel</button>
+              <button type="submit" id="selfChangePassBtn" class="px-5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-600 text-white text-xs font-semibold">Update &amp; Re-Wrap Key</button>
+            </div>
+          </form>
+          `
+        );
+
+        document.getElementById('selfChangePassForm').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const curr = document.getElementById('selfCurrPass').value;
+          const next = document.getElementById('selfNewPass').value;
+          const conf = document.getElementById('selfConfirmPass').value;
+          const btn = document.getElementById('selfChangePassBtn');
+
+          if (next !== conf) {
+            showToast('New password and confirmation do not match.', 'error');
+            return;
+          }
+          btn.disabled = true;
+          btn.textContent = 'Re-wrapping AES Key...';
+          try {
+            const ok = await verifyPassword(curr, u.passwordHash);
+            if (!ok) {
+              showToast('Current password is incorrect.', 'error');
+              btn.disabled = false;
+              btn.textContent = 'Update & Re-Wrap Key';
+              return;
+            }
+            const [newVerifier, newWrapped] = await Promise.all([
+              createPasswordVerifier(next),
+              wrapMasterKeyForPassword(state.vaultMasterKey, next),
+            ]);
+            u.passwordHash = newVerifier;
+            u.wrappedMasterKey = newWrapped;
+            saveDb();
+            addAuditLog(u.id, 'Changed own password & re-wrapped AES-256-GCM vault key.', 'SUCCESS');
+            closeCustomModal();
+            showToast('Password updated and vault key re-wrapped securely.', 'success');
+          } catch (err) {
+            showToast('Password update failed: ' + err.message, 'error');
+            btn.disabled = false;
+            btn.textContent = 'Update & Re-Wrap Key';
+          }
+        });
+      }
+
+      window.fillDemoCreds = function (id, pass) {
+        document.getElementById('loginUserId').value = id;
+        document.getElementById('loginPassword').value = pass;
+        hideLoginAlert();
+      };
+
+      /* =======================================================================
+         7. DASHBOARD RENDERING, PINNED CARDS, SKELETON & 3D SPOTLIGHT
+         ======================================================================= */
+      function getVisibleCardsForCurrentUser() {
+        const user = state.currentUser;
+        if (!user) return [];
+        if (user.role === 'ADMIN') return state.db.cards.slice();
+        const allowed = new Set(user.allowedCardIds || []);
+        return state.db.cards.filter((c) => allowed.has(c.id));
+      }
+
+      function togglePinCard(cardId, event) {
+        if (event) event.stopPropagation();
+        const user = state.currentUser;
+        if (!user) return;
+        if (!Array.isArray(user.pinnedCardIds)) user.pinnedCardIds = [];
+        const idx = user.pinnedCardIds.indexOf(cardId);
+        if (idx >= 0) {
+          user.pinnedCardIds.splice(idx, 1);
+          showToast('Card unpinned.', 'info');
+        } else {
+          user.pinnedCardIds.unshift(cardId);
+          showToast('Card pinned to top.', 'success');
+        }
+        saveDb();
+        renderCategoryPills();
+        renderCards();
+      }
+      window.togglePinCard = togglePinCard;
+
+      function formatRelativeOpened(isoStr) {
+        if (!isoStr) return null;
+        const diffMs = Date.now() - new Date(isoStr).getTime();
+        const mins = Math.floor(diffMs / 60000);
+        if (mins < 1) return 'Opened just now';
+        if (mins < 60) return `Opened ${mins}m ago`;
+        const hrs = Math.floor(mins / 60);
+        if (hrs < 24) return `Opened ${hrs}h ago`;
+        return `Opened ${Math.floor(hrs / 24)}d ago`;
+      }
+
+      function updateLockedBadge() {
+        const badge = document.getElementById('headerLockedBadge');
+        if (!badge) return;
+        const lockedCount = state.db.users.filter((u) => u.isLocked).length;
+        if (lockedCount > 0) {
+          badge.textContent = String(lockedCount);
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      }
+
+      function renderSkeletonGrid() {
+        const container = document.getElementById('cardsContainer');
+        container.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5';
+        let html = '';
+        for (let i = 0; i < 6; i++) {
+          html += `
+            <div class="rounded-3xl bg-white/75 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <div class="w-12 h-12 rounded-2xl skeleton-box"></div>
+                <div class="h-6 w-24 rounded-full skeleton-box"></div>
+              </div>
+              <div class="space-y-2.5 pt-1">
+                <div class="h-5 w-3/4 rounded-lg skeleton-box"></div>
+                <div class="h-3.5 w-full rounded-md skeleton-box"></div>
+                <div class="h-3.5 w-5/6 rounded-md skeleton-box"></div>
+              </div>
+              <div class="pt-4 border-t border-slate-200/60 dark:border-slate-800/80 flex items-center justify-between">
+                <div class="h-4 w-24 rounded-md skeleton-box"></div>
+                <div class="h-8 w-28 rounded-xl skeleton-box"></div>
+              </div>
+            </div>
+          `;
+        }
+        container.innerHTML = html;
+      }
+
+      function renderDashboardWithSkeleton() {
+        renderKpiStrip();
+        renderCategoryPills();
+        renderSkeletonGrid();
+        setTimeout(function () {
+          renderCards();
+        }, 300);
+      }
+
+      function renderKpiStrip() {
+        const user = state.currentUser;
+        if (!user) return;
+        const visibleCards = getVisibleCardsForCurrentUser();
+        const categories = new Set(visibleCards.map((c) => c.category));
+        const lockedUsers = state.db.users.filter((u) => u.isLocked).length;
+
+        const kpis = [
+          {
+            label: 'Accessible Modules',
+            value: visibleCards.length,
+            sub: user.role === 'ADMIN' ? 'Full Vault Access' : `of ${state.db.cards.length} Total Trackers`,
+            icon: 'layers',
+            color: 'text-cyan-500 bg-cyan-500/10 border-cyan-500/20',
+          },
+          {
+            label: 'Active Categories',
+            value: categories.size,
+            sub: 'Assigned Workspaces',
+            icon: 'folder-kanban',
+            color: 'text-indigo-500 bg-indigo-500/10 border-indigo-500/20',
+          },
+          {
+            label: 'Vault Encryption',
+            value: 'AES-256',
+            sub: 'PBKDF2 • RAM-Only Key',
+            icon: 'shield-check',
+            color: 'text-emerald-500 bg-emerald-500/10 border-emerald-500/20',
+          },
+          user.role === 'ADMIN'
+            ? {
+                label: 'Locked User IDs',
+                value: lockedUsers,
+                sub: `${state.db.users.length} Registered Accounts`,
+                icon: lockedUsers > 0 ? 'lock' : 'users',
+                color: lockedUsers > 0
+                  ? 'text-rose-500 bg-rose-500/10 border-rose-500/30'
+                  : 'text-amber-500 bg-amber-500/10 border-amber-500/20',
+              }
+            : {
+                label: 'Session Guard',
+                value: 'Active',
+                sub: '15m Idle Auto-Lock',
+                icon: 'key-round',
+                color: 'text-amber-500 bg-amber-500/10 border-amber-500/20',
+              },
+        ];
+
+        const strip = document.getElementById('kpiStrip');
+        strip.innerHTML = kpis
+          .map(
+            (k) => `
+          <div class="rounded-2xl bg-white/80 dark:bg-slate-900/70 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800 p-4 flex items-center gap-3.5 shadow-sm">
+            <div class="w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 ${k.color}">
+              <i data-lucide="${k.icon}" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">${escapeHtml(k.label)}</div>
+              <div class="text-xl font-extrabold text-slate-900 dark:text-white leading-tight mt-0.5">${escapeHtml(k.value)}</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(k.sub)}</div>
+            </div>
+          </div>`
+          )
+          .join('');
+        safeCreateIcons(strip);
+      }
+
+      function renderCategoryPills() {
+        const visibleCards = getVisibleCardsForCurrentUser();
+        const pinnedSet = new Set((state.currentUser && state.currentUser.pinnedCardIds) || []);
+        const hasPinned = visibleCards.some((c) => pinnedSet.has(c.id));
+
+        const cats = ['All'];
+        if (hasPinned) cats.push('Pinned');
+        Array.from(new Set(visibleCards.map((c) => c.category))).forEach((c) => cats.push(c));
+
+        if (!cats.includes(state.selectedCategory)) state.selectedCategory = 'All';
+
+        const el = document.getElementById('categoryPills');
+        el.innerHTML = cats
+          .map((cat) => {
+            const active = cat === state.selectedCategory;
+            const iconHtml = cat === 'Pinned' ? '<i data-lucide="star" class="w-3 h-3 inline mr-1"></i>' : '';
+            return `<button type="button" data-category="${escapeHtml(cat)}"
+              class="category-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap border transition ${
+                active
+                  ? 'bg-cyan-500 text-white border-cyan-500 shadow-md shadow-cyan-500/25'
+                  : 'bg-white/80 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-cyan-500/50'
+              }">${iconHtml}${escapeHtml(cat)}</button>`;
+          })
+          .join('');
+
+        safeCreateIcons(el);
+        el.querySelectorAll('.category-pill').forEach((btn) => {
+          btn.addEventListener('click', function () {
+            state.selectedCategory = btn.getAttribute('data-category');
+            renderCategoryPills();
+            renderCards();
+          });
+        });
+      }
+
+      const ACCENT_MAP = {
+        cyan: {
+          bar: 'from-cyan-400 to-blue-500',
+          icon: 'bg-cyan-500/15 text-cyan-500 dark:text-cyan-400 border-cyan-500/30',
+          badge: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 border-cyan-500/25',
+        },
+        indigo: {
+          bar: 'from-indigo-400 to-violet-500',
+          icon: 'bg-indigo-500/15 text-indigo-500 dark:text-indigo-400 border-indigo-500/30',
+          badge: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border-indigo-500/25',
+        },
+        emerald: {
+          bar: 'from-emerald-400 to-teal-500',
+          icon: 'bg-emerald-500/15 text-emerald-500 dark:text-emerald-400 border-emerald-500/30',
+          badge: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border-emerald-500/25',
+        },
+        amber: {
+          bar: 'from-amber-400 to-orange-500',
+          icon: 'bg-amber-500/15 text-amber-500 dark:text-amber-400 border-amber-500/30',
+          badge: 'bg-amber-500/10 text-amber-600 dark:text-amber-300 border-amber-500/25',
+        },
+        violet: {
+          bar: 'from-violet-400 to-fuchsia-500',
+          icon: 'bg-violet-500/15 text-violet-500 dark:text-violet-400 border-violet-500/30',
+          badge: 'bg-violet-500/10 text-violet-600 dark:text-violet-300 border-violet-500/25',
+        },
+        rose: {
+          bar: 'from-rose-400 to-pink-500',
+          icon: 'bg-rose-500/15 text-rose-500 dark:text-rose-400 border-rose-500/30',
+          badge: 'bg-rose-500/10 text-rose-600 dark:text-rose-300 border-rose-500/25',
+        },
+      };
+
+      function renderCards() {
+        const container = document.getElementById('cardsContainer');
+        const visible = getVisibleCardsForCurrentUser();
+        const pinnedSet = new Set((state.currentUser && state.currentUser.pinnedCardIds) || []);
+        const lastOpenedMap = (state.currentUser && state.currentUser.lastOpenedMap) || {};
+        const q = (state.searchQuery || '').trim().toLowerCase();
+
+        const filtered = visible
+          .filter((c) => {
+            const catOk =
+              state.selectedCategory === 'All' ||
+              (state.selectedCategory === 'Pinned' ? pinnedSet.has(c.id) : c.category === state.selectedCategory);
+            const modType = c.moduleType || 'Protected Module';
+            const qOk =
+              !q ||
+              c.title.toLowerCase().includes(q) ||
+              c.description.toLowerCase().includes(q) ||
+              c.category.toLowerCase().includes(q) ||
+              modType.toLowerCase().includes(q);
+            return catOk && qOk;
+          })
+          .sort((a, b) => {
+            const aPin = pinnedSet.has(a.id) ? 1 : 0;
+            const bPin = pinnedSet.has(b.id) ? 1 : 0;
+            return bPin - aPin;
+          });
+
+        document.getElementById('cardCountLabel').textContent = `${filtered.length} Resource${filtered.length === 1 ? '' : 's'}`;
+
+        if (filtered.length === 0) {
+          container.className = 'grid grid-cols-1';
+          container.innerHTML = `
+            <div class="rounded-3xl bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 p-12 text-center">
+              <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-4">
+                <i data-lucide="folder-lock" class="w-7 h-7 text-slate-400"></i>
+              </div>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">No Resources Available</h3>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">
+                ${visible.length === 0 ? 'Your account currently has no resource cards assigned. Contact your KESCo Administrator to grant access.' : 'No cards match your current search or category filter.'}
+              </p>
+            </div>
+          `;
+          safeCreateIcons(container);
+          return;
+        }
+
+        if (state.viewMode === 'compact') {
+          container.className = 'flex flex-col gap-3';
+          container.innerHTML = filtered
+            .map((card) => {
+              const style = ACCENT_MAP[card.accent] || ACCENT_MAP.cyan;
+              const isPinned = pinnedSet.has(card.id);
+              const lastOpened = formatRelativeOpened(lastOpenedMap[card.id]);
+              return `
+                <div data-card-id="${escapeHtml(card.id)}" role="button" tabindex="0"
+                  class="kesco-card group cursor-pointer rounded-2xl bg-white/85 dark:bg-slate-900/75 backdrop-blur-xl border border-slate-200/90 dark:border-slate-800 p-4 flex items-center justify-between gap-4 overflow-hidden">
+                  <div class="flex items-center gap-4 min-w-0 relative z-10">
+                    <div class="card-icon-wrap w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 ${style.icon}">
+                      <i data-lucide="${escapeHtml(card.icon || 'layers')}" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <h3 class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(card.title)}</h3>
+                        <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold border ${style.badge}">${escapeHtml(card.category)}</span>
+                      </div>
+                      <p class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">${escapeHtml(card.description)}</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2.5 shrink-0 relative z-10">
+                    ${lastOpened ? `<span class="hidden lg:inline text-[11px] font-mono text-slate-400">${escapeHtml(lastOpened)}</span>` : ''}
+                    <button type="button" onclick="togglePinCard('${escapeHtml(card.id)}', event)" title="${isPinned ? 'Unpin' : 'Pin to top'}"
+                      class="p-1.5 rounded-lg transition ${isPinned ? 'text-amber-400 bg-amber-500/10' : 'text-slate-400 hover:text-amber-400'}">
+                      <i data-lucide="star" class="w-4 h-4 ${isPinned ? 'fill-amber-400' : ''}"></i>
+                    </button>
+                    <span class="launch-pill px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-cyan-500 text-white text-xs font-semibold flex items-center gap-1.5">
+                      Open <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                    </span>
+                  </div>
+                </div>`;
+            })
+            .join('');
+        } else {
+          container.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5';
+          container.innerHTML = filtered
+            .map((card) => {
+              const style = ACCENT_MAP[card.accent] || ACCENT_MAP.cyan;
+              const isPinned = pinnedSet.has(card.id);
+              const lastOpened = formatRelativeOpened(lastOpenedMap[card.id]);
+              return `
+                <article data-card-id="${escapeHtml(card.id)}" role="button" tabindex="0"
+                  class="kesco-card group cursor-pointer rounded-3xl bg-white/85 dark:bg-slate-900/75 backdrop-blur-xl border border-slate-200/90 dark:border-slate-800 p-6 flex flex-col justify-between overflow-hidden">
+                  <div class="card-top-bar absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${style.bar}"></div>
+
+                  <div class="relative z-10">
+                    <div class="flex items-start justify-between gap-2 mb-4">
+                      <div class="card-icon-wrap w-12 h-12 rounded-2xl border flex items-center justify-center shrink-0 ${style.icon}">
+                        <i data-lucide="${escapeHtml(card.icon || 'layers')}" class="w-6 h-6"></i>
+                      </div>
+                      <div class="flex items-start gap-1.5">
+                        <div class="flex flex-col items-end gap-1.5">
+                          <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border ${style.badge}">
+                            ${escapeHtml(card.category)}
+                          </span>
+                          <span class="inline-flex items-center gap-1 text-[10px] font-mono text-slate-400">
+                            <i data-lucide="shield" class="w-3 h-3 text-emerald-500"></i> ${escapeHtml(card.moduleType || 'Protected Module')}
+                          </span>
+                        </div>
+                        <button type="button" onclick="togglePinCard('${escapeHtml(card.id)}', event)" title="${isPinned ? 'Unpin card' : 'Pin card to top'}"
+                          class="p-1.5 rounded-lg transition ${isPinned ? 'text-amber-400 bg-amber-500/10' : 'text-slate-400 hover:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+                          <i data-lucide="star" class="w-4 h-4 ${isPinned ? 'fill-amber-400' : ''}"></i>
+                        </button>
+                      </div>
+                    </div>
+
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-300 transition-colors leading-snug">
+                      ${escapeHtml(card.title)}
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2 leading-relaxed line-clamp-3">
+                      ${escapeHtml(card.description)}
+                    </p>
+                  </div>
+
+                  <div class="relative z-10 mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5 text-[11px] font-mono text-emerald-600 dark:text-emerald-400 truncate">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+                      <span class="truncate">${escapeHtml(lastOpened || card.updatedAt || 'Endpoint Masked')}</span>
+                    </div>
+                    <div class="launch-pill px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-slate-800 group-hover:bg-gradient-to-r group-hover:from-cyan-500 group-hover:to-indigo-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm shrink-0">
+                      <span>Launch</span>
+                      <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                    </div>
+                  </div>
+                </article>`;
+            })
+            .join('');
+        }
+
+        safeCreateIcons(container);
+        attachCardInteractions(container);
+      }
+
+      function attachCardInteractions(container) {
+        container.querySelectorAll('.kesco-card').forEach((cardEl) => {
+          const cardId = cardEl.getAttribute('data-card-id');
+
+          cardEl.addEventListener('mousemove', function (e) {
+            const rect = cardEl.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            cardEl.style.setProperty('--mouse-x', x + 'px');
+            cardEl.style.setProperty('--mouse-y', y + 'px');
+            const rotateY = ((x / rect.width) - 0.5) * 6;
+            const rotateX = ((y / rect.height) - 0.5) * -6;
+            cardEl.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-3px)`;
+          });
+
+          cardEl.addEventListener('mouseleave', function () {
+            cardEl.style.transform = '';
+          });
+
+          cardEl.addEventListener('click', function () {
+            openMaskedViewer(cardId);
+          });
+
+          cardEl.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openMaskedViewer(cardId);
+            }
+          });
+        });
+      }
+
+      /* =======================================================================
+         8. ENHANCED MASKED WORKSPACE VIEWER (In-Memory AES Decryption + Zen Mode)
+         ======================================================================= */
+      function buildBuiltInTrackerHtml(card, resolvedUrl) {
+        const mockData = {
+          'internal://substation-telemetry': {
+            metrics: [
+              { k: 'Active Load', v: '418.6 MW', d: '+4.2% vs Yesterday', c: '#06b6d4' },
+              { k: 'Grid Frequency', v: '50.01 Hz', d: 'Optimal Band', c: '#10b981' },
+              { k: '33/11 kV Substations', v: '84 / 84', d: '100% Online', c: '#6366f1' },
+            ],
+            rows: [
+              ['SS-01 Civil Lines', '33/11 kV', '64.2 MW', '98.9%', 'Normal'],
+              ['SS-04 Kalyanpur', '33/11 kV', '71.8 MW', '96.4%', 'Peak Watch'],
+              ['SS-09 Govind Nagar', '33/11 kV', '58.4 MW', '99.5%', 'Normal'],
+              ['SS-12 Kidwai Nagar', '33/11 kV', '62.1 MW', '99.1%', 'Normal'],
+              ['SS-18 Fazalganj', '33/11 kV', '52.9 MW', '97.8%', 'Normal'],
+            ],
+            cols: ['Substation', 'Voltage Class', 'Live Load', 'Voltage Stability', 'Status'],
+          },
+          'internal://smart-meter-rollout': {
+            metrics: [
+              { k: 'Meters Installed', v: '3,42,810', d: '89.4% of Phase-II', c: '#6366f1' },
+              { k: 'AMI Comm Health', v: '98.7%', d: 'Genus RF Mesh Active', c: '#10b981' },
+              { k: 'Installed Today', v: '1,428', d: '42 Field Teams', c: '#f59e0b' },
+            ],
+            rows: [
+              ['Division-I Swaroop Nagar', '58,400', '56,210', '96.2%', 'On Track'],
+              ['Division-II Kakadeo', '64,000', '59,850', '93.5%', 'On Track'],
+              ['Division-III Kidwai Nagar', '71,500', '62,190', '87.0%', 'Active'],
+              ['Division-IV Jajmau', '49,200', '41,800', '84.9%', 'Active'],
+              ['Division-V Panki', '55,000', '51,420', '93.5%', 'On Track'],
+            ],
+            cols: ['Division', 'Target Meters', 'Commissioned', 'Completion', 'Status'],
+          },
+          'internal://outage-sla': {
+            metrics: [
+              { k: 'Active Faults', v: '3 Feeders', d: 'Crews Dispatched', c: '#f59e0b' },
+              { k: 'Average MTTR', v: '24 mins', d: 'Target < 30 mins', c: '#10b981' },
+              { k: 'SLA Compliance', v: '99.12%', d: 'Last 30 Days', c: '#06b6d4' },
+            ],
+            rows: [
+              ['FDR-109 Gumti No.5', 'Cable Fault', 'Crew Alpha-2', '18 mins', 'Restoring'],
+              ['FDR-214 Barra-6', 'DT Fuse Blown', 'Crew Beta-4', '11 mins', 'Restoring'],
+              ['FDR-302 Armapur', 'Jumper Snap', 'Crew Delta-1', '26 mins', 'Testing'],
+              ['FDR-118 Tilak Nagar', 'Scheduled Maint.', 'Done', '0 mins', 'Resolved'],
+            ],
+            cols: ['Feeder ID', 'Fault Type', 'Assigned Team', 'Elapsed', 'Status'],
+          },
+          'internal://revenue-audit': {
+            metrics: [
+              { k: 'Monthly Collection', v: '₹ 184.6 Cr', d: '104.1% of Target', c: '#10b981' },
+              { k: 'AT&C Loss Rate', v: '9.84%', d: '-1.3% YoY Improvement', c: '#06b6d4' },
+              { k: 'Digital Payments', v: '82.6%', d: 'UPI & Prepaid Smart', c: '#6366f1' },
+            ],
+            rows: [
+              ['HT Industrial Circle', '₹ 72.4 Cr', '₹ 74.1 Cr', '102.3%', 'Verified'],
+              ['Commercial Zone A', '₹ 41.0 Cr', '₹ 43.2 Cr', '105.4%', 'Verified'],
+              ['Domestic Prepaid AMI', '₹ 46.5 Cr', '₹ 48.9 Cr', '105.1%', 'Verified'],
+              ['Government Accounts', '₹ 17.4 Cr', '₹ 18.4 Cr', '105.7%', 'Reconciled'],
+            ],
+            cols: ['Consumer Segment', 'Target', 'Collected', 'Achievement', 'Audit Status'],
+          },
+        };
+
+        const d = mockData[resolvedUrl] || {
+          metrics: [
+            { k: 'Workspace Health', v: 'Operational', d: 'Masked Channel Active', c: '#10b981' },
+            { k: 'Records Tracked', v: '14,820', d: 'Real-Time Sync', c: '#06b6d4' },
+            { k: 'Access Tier', v: 'Authorized', d: card.category, c: '#6366f1' },
+          ],
+          rows: [
+            ['KESCo Central Node-01', card.category, 'Synced', '99.9%', 'Active'],
+            ['KESCo North Hub-02', card.category, 'Synced', '99.4%', 'Active'],
+            ['KESCo South Hub-03', card.category, 'Synced', '98.8%', 'Active'],
+            ['KESCo East Hub-04', card.category, 'Verified', '100%', 'Active'],
+          ],
+          cols: ['Cluster / Node', 'Module', 'Sync State', 'Integrity', 'Status'],
+        };
+
+        return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+          body{margin:0;padding:28px;font-family:Inter,system-ui,sans-serif;background:#070c18;color:#e2e8f0;}
+          .head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:24px;}
+          .pill{font-size:11px;font-family:monospace;padding:6px 12px;border-radius:99px;background:rgba(16,185,129,.14);color:#34d399;border:1px solid rgba(16,185,129,.3);}
+          .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px;}
+          .kpi{background:#0f172a;border:1px solid #1e293b;border-radius:18px;padding:18px;}
+          .k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;font-weight:700;}
+          .v{font-size:26px;font-weight:800;margin:8px 0 4px;}
+          .d{font-size:12px;color:#94a3b8;}
+          .panel{background:#0f172a;border:1px solid #1e293b;border-radius:18px;overflow:hidden;}
+          .panel-h{padding:14px 20px;border-bottom:1px solid #1e293b;font-size:13px;font-weight:700;display:flex;justify-content:space-between;}
+          table{width:100%;border-collapse:collapse;font-size:13px;}
+          th{text-align:left;padding:12px 20px;color:#94a3b8;font-size:11px;text-transform:uppercase;border-bottom:1px solid #1e293b;}
+          td{padding:13px 20px;border-bottom:1px solid rgba(30,41,59,.6);}
+          tr:hover td{background:rgba(6,182,212,.06);}
+          .st{padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700;background:rgba(6,182,212,.15);color:#22d3ee;}
+        </style></head><body>
+          <div class="head">
+            <div>
+              <div style="font-size:11px;color:#38bdf8;font-family:monospace;text-transform:uppercase;letter-spacing:.1em;">KESCo Masked Live Telemetry</div>
+              <h1 style="margin:4px 0 0;font-size:22px;">${escapeHtml(card.title)}</h1>
+            </div>
+            <div class="pill">● AES-256-GCM MASKED VIEW • ENDPOINT PROTECTED</div>
+          </div>
+          <div class="grid">
+            ${d.metrics.map((m) => `<div class="kpi"><div class="k">${escapeHtml(m.k)}</div><div class="v" style="color:${m.c}">${escapeHtml(m.v)}</div><div class="d">${escapeHtml(m.d)}</div></div>`).join('')}
+          </div>
+          <div class="panel">
+            <div class="panel-h"><span>Live Division Register</span><span style="color:#94a3b8;font-weight:500;">${escapeHtml(card.updatedAt || 'Live')}</span></div>
+            <div style="overflow-x:auto;">
+              <table>
+                <thead><tr>${d.cols.map((c) => `<th>${escapeHtml(c)}</th>`).join('')}</tr></thead>
+                <tbody>
+                  ${d.rows.map((r) => `<tr>${r.map((cell, idx) => `<td>${idx === r.length - 1 ? `<span class="st">${escapeHtml(cell)}</span>` : escapeHtml(cell)}</td>`).join('')}</tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </body></html>`;
+      }
+
+      function setViewerZenMode(enabled) {
+        state.viewerZenMode = Boolean(enabled);
+        document.getElementById('viewerTopBar').classList.toggle('hidden', state.viewerZenMode);
+        document.getElementById('viewerZenFloatingPill').classList.toggle('hidden', !state.viewerZenMode);
+      }
+
+      async function openMaskedViewer(cardId) {
+        const user = state.currentUser;
+        if (!user) return;
+        const card = state.db.cards.find((c) => c.id === cardId);
+        if (!card) return;
+
+        if (user.role !== 'ADMIN' && !(user.allowedCardIds || []).includes(card.id)) {
+          showToast('Access Denied: You do not have permission to open this module.', 'error');
+          addAuditLog(user.id, `Blocked unauthorized attempt to open module "${card.title}".`, 'CRITICAL');
+          return;
+        }
+
+        state.activeViewerCardId = card.id;
+        if (!user.lastOpenedMap || typeof user.lastOpenedMap !== 'object') user.lastOpenedMap = {};
+        user.lastOpenedMap[card.id] = new Date().toISOString();
+        saveDb();
+        renderCards();
+
+        addAuditLog(user.id, `Opened masked workspace "${card.title}".`, 'INFO');
+
+        setViewerZenMode(false);
+        document.getElementById('viewerTitle').textContent = card.title;
+        document.getElementById('viewerCategoryBadge').textContent = card.category;
+        document.getElementById('viewerSkeleton').classList.remove('hidden');
+        document.getElementById('viewerBlockedFallback').classList.add('hidden');
+        document.getElementById('maskedViewerModal').classList.remove('hidden');
+        safeCreateIcons(document.getElementById('maskedViewerModal'));
+
+        await loadCardIntoIframe(card);
+      }
+
+      async function loadCardIntoIframe(card) {
+        const iframe = document.getElementById('maskedIframe');
+        const skeleton = document.getElementById('viewerSkeleton');
+        const fallback = document.getElementById('viewerBlockedFallback');
+
+        skeleton.classList.remove('hidden');
+        fallback.classList.add('hidden');
+
+        iframe.removeAttribute('src');
+        iframe.removeAttribute('srcdoc');
+
+        let resolvedUrl = '';
+        try {
+          resolvedUrl = await decryptUrlWithMasterKey(state.vaultMasterKey, card.destinationUrl);
+        } catch (err) {
+          skeleton.classList.add('hidden');
+          fallback.classList.remove('hidden');
+          showToast('Unable to decrypt target endpoint. Please sign in again.', 'error');
+          return;
+        }
+
+        if (resolvedUrl.startsWith('internal://')) {
+          setTimeout(function () {
+            if (state.activeViewerCardId !== card.id) return;
+            iframe.srcdoc = buildBuiltInTrackerHtml(card, resolvedUrl);
+            setTimeout(function () {
+              skeleton.classList.add('hidden');
+            }, 320);
+          }, 380);
+          return;
+        }
+
+        let settled = false;
+        iframe.onload = function () {
+          settled = true;
+          setTimeout(function () {
+            skeleton.classList.add('hidden');
+          }, 280);
+        };
+        iframe.onerror = function () {
+          settled = true;
+          skeleton.classList.add('hidden');
+          fallback.classList.remove('hidden');
+        };
+
+        iframe.src = resolvedUrl;
+
+        setTimeout(function () {
+          if (!settled && state.activeViewerCardId === card.id) {
+            skeleton.classList.add('hidden');
+          }
+        }, 4500);
+      }
+
+      window.closeMaskedViewer = function () {
+        state.activeViewerCardId = null;
+        setViewerZenMode(false);
+        const modal = document.getElementById('maskedViewerModal');
+        const iframe = document.getElementById('maskedIframe');
+        if (modal) modal.classList.add('hidden');
+        if (iframe) {
+          iframe.removeAttribute('src');
+          iframe.removeAttribute('srcdoc');
+        }
+      };
+
+      /* =======================================================================
+         9. CUSTOM MODAL ENGINE (Zero alert()/confirm())
+         ======================================================================= */
+      function openCustomModal(title, htmlContent) {
+        document.getElementById('customModalTitle').textContent = title;
+        const body = document.getElementById('customModalContent');
+        body.innerHTML = htmlContent;
+        document.getElementById('customModalBackdrop').classList.remove('hidden');
+        safeCreateIcons(document.getElementById('customModalBox'));
+      }
+
+      window.closeCustomModal = function () {
+        document.getElementById('customModalBackdrop').classList.add('hidden');
+      };
+
+      /* =======================================================================
+         10. UPGRADED ADMIN CONTROL CENTER (5 TABS)
+         ======================================================================= */
+      function openAdminConsole() {
+        if (!state.currentUser || state.currentUser.role !== 'ADMIN') {
+          showToast('Administrator privileges required.', 'error');
+          return;
+        }
+        document.getElementById('adminConsoleModal').classList.remove('hidden');
+        switchAdminTab(state.activeAdminTab || 'users');
+      }
+
+      function closeAdminConsole() {
+        document.getElementById('adminConsoleModal').classList.add('hidden');
+      }
+
+      function switchAdminTab(tab) {
+        state.activeAdminTab = tab;
+        document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-admin-tab') === tab;
+          btn.className = `admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap flex items-center gap-2 transition ${
+            active
+              ? 'border-cyan-500 text-cyan-600 dark:text-cyan-400'
+              : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+          }`;
+        });
+
+        const body = document.getElementById('adminTabBody');
+        if (tab === 'users') renderAdminUsersTab(body);
+        else if (tab === 'matrix') renderAdminMatrixTab(body);
+        else if (tab === 'vault') renderAdminVaultTab(body);
+        else if (tab === 'audit') renderAdminAuditTab(body);
+        else if (tab === 'config') renderAdminConfigTab(body);
+        safeCreateIcons(body);
+      }
+
+      // --- TAB 1: USER MANAGEMENT (with Search & Last Login) ---
+      function renderAdminUsersTab(body) {
+        const q = (state.adminUserSearch || '').trim().toLowerCase();
+        const filteredUsers = state.db.users.filter(
+          (u) => !q || u.id.toLowerCase().includes(q) || (u.name || '').toLowerCase().includes(q) || u.role.toLowerCase().includes(q)
+        );
+
+        body.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Registered Users (${state.db.users.length})</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Create unique IDs, manage 3-strike lockouts, reset passwords, or revoke accounts.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="relative">
+                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input id="adminUserSearchInput" type="text" value="${escapeHtml(state.adminUserSearch)}" placeholder="Filter users..."
+                  class="pl-8 pr-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs w-44 sm:w-52 focus:outline-none focus:border-cyan-500" />
+              </div>
+              <button type="button" onclick="openCreateUserModal()"
+                class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-500 text-white text-xs font-semibold shadow-md shadow-cyan-500/20 hover:opacity-95 transition flex items-center gap-1.5 shrink-0">
+                <i data-lucide="user-plus" class="w-4 h-4"></i> Add User
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 dark:border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 bg-slate-50/80 dark:bg-slate-950/60">
+                    <th class="py-3 px-4">User ID / Name</th>
+                    <th class="py-3 px-4">Role</th>
+                    <th class="py-3 px-4">Status</th>
+                    <th class="py-3 px-4">Last Login</th>
+                    <th class="py-3 px-4">Assigned Cards</th>
+                    <th class="py-3 px-4 text-right">Admin Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200/70 dark:divide-slate-800/70 text-xs sm:text-sm">
+                  ${filteredUsers
+                    .map((u) => {
+                      const isSelf = state.currentUser && u.id === state.currentUser.id;
+                      const cardCount = u.role === 'ADMIN' ? 'All Cards' : `${(u.allowedCardIds || []).length} / ${state.db.cards.length}`;
+                      const lastLogin = u.lastLoginAt ? new Date(u.lastLoginAt).toLocaleString() : 'Never';
+                      return `
+                      <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+                        <td class="py-3.5 px-4">
+                          <div class="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                            ${escapeHtml(u.name || u.id)}
+                            ${isSelf ? '<span class="px-1.5 py-0.5 rounded text-[10px] bg-cyan-500/15 text-cyan-500 font-mono">YOU</span>' : ''}
+                          </div>
+                          <div class="text-xs font-mono text-slate-500 dark:text-slate-400">${escapeHtml(u.id)}</div>
+                        </td>
+                        <td class="py-3.5 px-4">
+                          <span class="px-2 py-0.5 rounded-md text-[11px] font-bold font-mono ${
+                            u.role === 'ADMIN'
+                              ? 'bg-indigo-500/15 text-indigo-500 dark:text-indigo-300'
+                              : 'bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                          }">${escapeHtml(u.role)}</span>
+                        </td>
+                        <td class="py-3.5 px-4">
+                          ${
+                            u.isLocked
+                              ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500/15 text-rose-500 border border-rose-500/30"><i data-lucide="lock" class="w-3 h-3"></i> LOCKED (${u.failedAttempts}/3)</span>`
+                              : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/30"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Active (${u.failedAttempts || 0}/3)</span>`
+                          }
+                        </td>
+                        <td class="py-3.5 px-4 font-mono text-[11px] text-slate-500">${escapeHtml(lastLogin)}</td>
+                        <td class="py-3.5 px-4 font-mono text-xs text-slate-600 dark:text-slate-300">${cardCount}</td>
+                        <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                          <div class="inline-flex items-center gap-1.5">
+                            ${
+                              !isSelf
+                                ? `<button type="button" onclick="toggleUserLock('${escapeHtml(u.id)}')" title="${u.isLocked ? 'Unlock User' : 'Lock User'}"
+                                    class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition ${
+                                      u.isLocked
+                                        ? 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-500 border border-emerald-500/30'
+                                        : 'bg-amber-500/15 hover:bg-amber-500/25 text-amber-500 border border-amber-500/30'
+                                    }">${u.isLocked ? 'Unlock' : 'Lock'}</button>`
+                                : ''
+                            }
+                            <button type="button" onclick="openResetPasswordModal('${escapeHtml(u.id)}')" title="Reset Password"
+                              class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-cyan-500/15 text-slate-600 dark:text-slate-300 hover:text-cyan-400 transition">
+                              <i data-lucide="key-round" class="w-4 h-4"></i>
+                            </button>
+                            ${
+                              !isSelf
+                                ? `<button type="button" onclick="confirmDeleteUser('${escapeHtml(u.id)}')" title="Delete User"
+                                    class="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 transition">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                  </button>`
+                                : ''
+                            }
+                          </div>
+                        </td>
+                      </tr>`;
+                    })
+                    .join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+
+        const searchInp = document.getElementById('adminUserSearchInput');
+        if (searchInp) {
+          searchInp.addEventListener('input', function (e) {
+            state.adminUserSearch = e.target.value;
+            renderAdminUsersTab(body);
+            safeCreateIcons(body);
+            const refocused = document.getElementById('adminUserSearchInput');
+            if (refocused) {
+              refocused.focus();
+              refocused.setSelectionRange(refocused.value.length, refocused.value.length);
+            }
+          });
+        }
+      }
+
+      window.openCreateUserModal = function () {
+        openCustomModal(
+          'Create Unique User Account',
+          `
+          <form id="createUserForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Unique User ID *</label>
+                <input id="newUserId" type="text" required placeholder="e.g. engr_zone2"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Full Name *</label>
+                <input id="newUserName" type="text" required placeholder="e.g. Rajesh Verma"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Password *</label>
+                <input id="newUserPass" type="text" required placeholder="Min 6 chars"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm font-mono" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Access Role</label>
+                <select id="newUserRole" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm">
+                  <option value="USER">Standard User (Granular Cards)</option>
+                  <option value="ADMIN">Administrator (Full Control)</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 mb-2">Initial Card Access (for Standard User)</label>
+              <div class="max-h-40 overflow-y-auto space-y-1.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                ${state.db.cards
+                  .map(
+                    (c) => `
+                  <label class="flex items-center gap-2.5 text-xs cursor-pointer py-1">
+                    <input type="checkbox" name="initCards" value="${escapeHtml(c.id)}" class="rounded border-slate-400 text-cyan-500 focus:ring-cyan-500" />
+                    <span class="font-medium text-slate-800 dark:text-slate-200">${escapeHtml(c.title)}</span>
+                  </label>`
+                  )
+                  .join('')}
+              </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" onclick="closeCustomModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Cancel</button>
+              <button type="submit" class="px-5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-600 text-white text-xs font-semibold">Create User</button>
+            </div>
+          </form>
+          `
+        );
+
+        document.getElementById('createUserForm').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const id = document.getElementById('newUserId').value.trim();
+          const name = document.getElementById('newUserName').value.trim();
+          const pass = document.getElementById('newUserPass').value;
+          const role = document.getElementById('newUserRole').value;
+          if (!id || !pass) return;
+
+          if (state.db.users.some((u) => u.id.toLowerCase() === id.toLowerCase())) {
+            showToast('User ID already exists. Choose a unique ID.', 'error');
+            return;
+          }
+          const checkedCards = Array.from(document.querySelectorAll('input[name="initCards"]:checked')).map((el) => el.value);
+          const [verifier, wrappedKey] = await Promise.all([
+            createPasswordVerifier(pass),
+            wrapMasterKeyForPassword(state.vaultMasterKey, pass),
+          ]);
+
+          state.db.users.push({
+            id: id,
+            name: name || id,
+            role: role,
+            passwordHash: verifier,
+            wrappedMasterKey: wrappedKey,
+            failedAttempts: 0,
+            isLocked: false,
+            allowedCardIds: role === 'ADMIN' ? state.db.cards.map((c) => c.id) : checkedCards,
+            pinnedCardIds: [],
+            lastOpenedMap: {},
+            createdAt: new Date().toISOString(),
+          });
+          saveDb();
+          addAuditLog(state.currentUser.id, `Created user "${id}" (${role}) with PBKDF2-wrapped vault key.`, 'SUCCESS');
+          closeCustomModal();
+          switchAdminTab('users');
+          renderKpiStrip();
+          showToast(`User "${id}" created with encrypted vault access.`, 'success');
+        });
+      };
+
+      window.toggleUserLock = function (userId) {
+        const user = state.db.users.find((u) => u.id === userId);
+        if (!user) return;
+        user.isLocked = !user.isLocked;
+        if (!user.isLocked) user.failedAttempts = 0;
+        saveDb();
+        addAuditLog(
+          state.currentUser.id,
+          user.isLocked ? `Manually LOCKED user "${userId}".` : `UNLOCKED user "${userId}" and reset failed attempts.`,
+          user.isLocked ? 'WARNING' : 'SUCCESS'
+        );
+        updateLockedBadge();
+        renderKpiStrip();
+        switchAdminTab('users');
+        showToast(user.isLocked ? `User "${userId}" locked.` : `User "${userId}" unlocked!`, user.isLocked ? 'warning' : 'success');
+      };
+
+      window.openResetPasswordModal = function (userId) {
+        openCustomModal(
+          `Reset Password — ${userId}`,
+          `
+          <form id="resetPassForm" class="space-y-4">
+            <p class="text-xs text-slate-500 dark:text-slate-400">Set a new password for <span class="font-mono font-bold text-cyan-500">${escapeHtml(userId)}</span>. This re-wraps their AES-256-GCM key and clears any lockout.</p>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 mb-1">New Password *</label>
+              <input id="resetPassInput" type="text" required minlength="4" placeholder="Enter new password"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm font-mono" />
+            </div>
+            <div class="flex justify-end gap-2">
+              <button type="button" onclick="closeCustomModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Cancel</button>
+              <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">Update Password</button>
+            </div>
+          </form>
+          `
+        );
+
+        document.getElementById('resetPassForm').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const newPass = document.getElementById('resetPassInput').value;
+          const user = state.db.users.find((u) => u.id === userId);
+          if (!user || !newPass) return;
+          const [newVerifier, newWrappedKey] = await Promise.all([
+            createPasswordVerifier(newPass),
+            wrapMasterKeyForPassword(state.vaultMasterKey, newPass),
+          ]);
+          user.passwordHash = newVerifier;
+          user.wrappedMasterKey = newWrappedKey;
+          user.failedAttempts = 0;
+          user.isLocked = false;
+          saveDb();
+          addAuditLog(state.currentUser.id, `Reset password & re-wrapped AES-256-GCM vault key for "${userId}".`, 'SUCCESS');
+          updateLockedBadge();
+          closeCustomModal();
+          switchAdminTab('users');
+          showToast(`Password & encryption key updated for "${userId}".`, 'success');
+        });
+      };
+
+      window.confirmDeleteUser = function (userId) {
+        openCustomModal(
+          'Confirm User Removal',
+          `
+          <div class="space-y-4">
+            <p class="text-sm text-slate-600 dark:text-slate-300">Permanently remove user <span class="font-mono font-bold text-rose-500">${escapeHtml(userId)}</span>? They will immediately lose all dashboard access.</p>
+            <div class="flex justify-end gap-2">
+              <button type="button" onclick="closeCustomModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Cancel</button>
+              <button type="button" onclick="deleteUserConfirmed('${escapeHtml(userId)}')" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold">Delete Permanently</button>
+            </div>
+          </div>
+          `
+        );
+      };
+
+      window.deleteUserConfirmed = function (userId) {
+        state.db.users = state.db.users.filter((u) => u.id !== userId);
+        saveDb();
+        addAuditLog(state.currentUser.id, `Removed user account "${userId}".`, 'WARNING');
+        updateLockedBadge();
+        renderKpiStrip();
+        closeCustomModal();
+        switchAdminTab('users');
+        showToast(`User "${userId}" deleted.`, 'info');
+      };
+
+      // --- TAB 2: ACCESS CONTROL MATRIX (Users x Cards) ---
+      function renderAdminMatrixTab(body) {
+        const standardUsers = state.db.users.filter((u) => u.role !== 'ADMIN');
+        if (standardUsers.length === 0) {
+          body.innerHTML = `<div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-500">Create at least one Standard User to configure granular per-card rules. Admins automatically have access to all cards.</div>`;
+          return;
+        }
+
+        body.innerHTML = `
+          <div class="mb-4">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Granular Access Control Matrix</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Toggle individual resource modules per user. Changes apply immediately.</p>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 text-[11px] font-bold uppercase text-slate-500">
+                    <th class="py-3 px-4 sticky left-0 bg-slate-50 dark:bg-slate-950 z-10">User</th>
+                    <th class="py-3 px-3 text-center">Quick Rules</th>
+                    ${state.db.cards.map((c) => `<th class="py-3 px-3 text-center max-w-[140px] truncate" title="${escapeHtml(c.title)}">${escapeHtml(c.title)}</th>`).join('')}
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200/70 dark:divide-slate-800/70 text-xs">
+                  ${standardUsers
+                    .map((u) => {
+                      const allowed = new Set(u.allowedCardIds || []);
+                      return `
+                      <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30">
+                        <td class="py-3 px-4 sticky left-0 bg-white dark:bg-slate-900 z-10 border-r border-slate-200/60 dark:border-slate-800/60">
+                          <div class="font-bold text-slate-900 dark:text-white">${escapeHtml(u.name || u.id)}</div>
+                          <div class="font-mono text-[11px] text-slate-500">${escapeHtml(u.id)}</div>
+                        </td>
+                        <td class="py-3 px-3 text-center whitespace-nowrap">
+                          <button type="button" onclick="setAllCardsForUser('${escapeHtml(u.id)}', true)" class="px-2 py-1 rounded-md bg-emerald-500/15 text-emerald-500 text-[10px] font-bold hover:bg-emerald-500/25 mr-1">All</button>
+                          <button type="button" onclick="setAllCardsForUser('${escapeHtml(u.id)}', false)" class="px-2 py-1 rounded-md bg-rose-500/15 text-rose-500 text-[10px] font-bold hover:bg-rose-500/25">None</button>
+                        </td>
+                        ${state.db.cards
+                          .map((c) => {
+                            const checked = allowed.has(c.id);
+                            return `
+                            <td class="py-3 px-3 text-center">
+                              <button type="button" onclick="toggleCardPermission('${escapeHtml(u.id)}','${escapeHtml(c.id)}')"
+                                class="w-8 h-8 rounded-xl border inline-flex items-center justify-center transition ${
+                                  checked
+                                    ? 'bg-cyan-500 border-cyan-500 text-white shadow-sm shadow-cyan-500/30'
+                                    : 'bg-slate-100 dark:bg-slate-950 border-slate-300 dark:border-slate-700 text-slate-400 hover:border-cyan-500/50'
+                                }">
+                                <i data-lucide="${checked ? 'check' : 'minus'}" class="w-4 h-4"></i>
+                              </button>
+                            </td>`;
+                          })
+                          .join('')}
+                      </tr>`;
+                    })
+                    .join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      window.toggleCardPermission = function (userId, cardId) {
+        const user = state.db.users.find((u) => u.id === userId);
+        if (!user) return;
+        const set = new Set(user.allowedCardIds || []);
+        if (set.has(cardId)) set.delete(cardId);
+        else set.add(cardId);
+        user.allowedCardIds = Array.from(set);
+        saveDb();
+        addAuditLog(state.currentUser.id, `Updated card access rule for "${userId}" (${user.allowedCardIds.length} cards enabled).`, 'INFO');
+        switchAdminTab('matrix');
+      };
+
+      window.setAllCardsForUser = function (userId, grantAll) {
+        const user = state.db.users.find((u) => u.id === userId);
+        if (!user) return;
+        user.allowedCardIds = grantAll ? state.db.cards.map((c) => c.id) : [];
+        saveDb();
+        addAuditLog(state.currentUser.id, `${grantAll ? 'Granted ALL cards' : 'Revoked ALL cards'} for "${userId}".`, 'INFO');
+        switchAdminTab('matrix');
+        showToast(grantAll ? `Granted all cards to ${userId}.` : `Revoked all cards from ${userId}.`, 'success');
+      };
+
+      // --- TAB 3: CARD & RESOURCE VAULT (with Visual Lucide Icon Picker) ---
+      function renderAdminVaultTab(body) {
+        body.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Encrypted Resource Cards (${state.db.cards.length})</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Register internal or protected web module endpoints. Every endpoint is encrypted with AES-256-GCM.</p>
+            </div>
+            <button type="button" onclick="openCardModal(null)"
+              class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-500 text-white text-xs font-semibold shadow-md shadow-cyan-500/20 flex items-center gap-1.5 self-start sm:self-auto">
+              <i data-lucide="plus" class="w-4 h-4"></i> Add Encrypted Card
+            </button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${state.db.cards
+              .map(
+                (c) => `
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between gap-3">
+                <div>
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="flex items-start gap-3 min-w-0">
+                      <div class="w-9 h-9 rounded-xl bg-cyan-500/10 text-cyan-500 border border-cyan-500/20 flex items-center justify-center shrink-0">
+                        <i data-lucide="${escapeHtml(c.icon || 'layers')}" class="w-4 h-4"></i>
+                      </div>
+                      <div class="min-w-0">
+                        <div class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(c.title)}</div>
+                        <div class="text-[11px] text-cyan-600 dark:text-cyan-400 font-mono mt-0.5">${escapeHtml(c.category)} • ${escapeHtml(c.moduleType || 'Protected Module')}</div>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button type="button" onclick="openCardModal('${escapeHtml(c.id)}')" title="Edit Card"
+                        class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-cyan-500/15 text-slate-600 dark:text-slate-300 hover:text-cyan-400 transition">
+                        <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                      </button>
+                      <button type="button" onclick="confirmDeleteCard('${escapeHtml(c.id)}')" title="Delete Card"
+                        class="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 transition">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 line-clamp-2">${escapeHtml(c.description)}</p>
+                </div>
+                <div class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-[11px] font-mono text-slate-500 truncate" title="Stored as AES-256-GCM ciphertext">
+                  <span class="text-emerald-500 font-bold">AES-256-GCM:</span> ${escapeHtml(c.destinationUrl)}
+                </div>
+              </div>`
+              )
+              .join('')}
+          </div>
+        `;
+      }
+
+      window.openCardModal = async function (cardId) {
+        const existing = cardId ? state.db.cards.find((c) => c.id === cardId) : null;
+        let decryptedUrl = '';
+        if (existing) {
+          try {
+            decryptedUrl = await decryptUrlWithMasterKey(state.vaultMasterKey, existing.destinationUrl);
+          } catch (e) {
+            decryptedUrl = '';
+          }
+        }
+        const selectedIcon = (existing && existing.icon) || 'bar-chart-2';
+
+        openCustomModal(
+          existing ? 'Edit Encrypted Resource Card' : 'Add New Encrypted Resource Card',
+          `
+          <form id="cardVaultForm" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 mb-1">Card Title *</label>
+              <input id="cardTitleInput" type="text" required value="${escapeHtml(existing ? existing.title : '')}" placeholder="e.g. Kanpur Feeder Dashboard"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 mb-1">Description *</label>
+              <textarea id="cardDescInput" rows="2" required placeholder="Short summary shown to authorized users..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm">${escapeHtml(existing ? existing.description : '')}</textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 mb-1">Encrypted Target Endpoint *</label>
+              <input id="cardUrlInput" type="text" required value="${escapeHtml(decryptedUrl)}" placeholder="https://internal-gateway.local/module or protected endpoint"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm font-mono" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Category</label>
+                <input id="cardCatInput" type="text" required value="${escapeHtml(existing ? existing.category : 'Grid Operations')}"
+                  class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Module Type</label>
+                <select id="cardModuleTypeInput" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs">
+                  ${MODULE_TYPES
+                    .map((s) => `<option value="${s}" ${existing && existing.moduleType === s ? 'selected' : ''}>${s}</option>`)
+                    .join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Accent Color</label>
+                <select id="cardAccentInput" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs">
+                  ${['cyan', 'indigo', 'emerald', 'amber', 'violet', 'rose']
+                    .map((a) => `<option value="${a}" ${existing && existing.accent === a ? 'selected' : ''}>${a.toUpperCase()}</option>`)
+                    .join('')}
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 mb-1.5">Module Icon</label>
+              <input type="hidden" id="cardIconInput" value="${escapeHtml(selectedIcon)}" />
+              <div id="iconPickerGrid" class="grid grid-cols-6 gap-2">
+                ${CURATED_ICONS.map(
+                  (ic) => `
+                  <button type="button" data-pick-icon="${ic}" title="${ic}"
+                    class="icon-pick-btn p-2.5 rounded-xl border flex items-center justify-center transition ${
+                      ic === selectedIcon
+                        ? 'bg-cyan-500/20 border-cyan-500 text-cyan-400'
+                        : 'bg-slate-100 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-500 hover:border-cyan-500/50'
+                    }">
+                    <i data-lucide="${ic}" class="w-4 h-4"></i>
+                  </button>`
+                ).join('')}
+              </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" onclick="closeCustomModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Cancel</button>
+              <button type="submit" class="px-5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-600 text-white text-xs font-semibold">${existing ? 'Encrypt & Save' : 'Encrypt & Add'}</button>
+            </div>
+          </form>
+          `
+        );
+
+        document.querySelectorAll('.icon-pick-btn').forEach((btn) => {
+          btn.addEventListener('click', function () {
+            const val = btn.getAttribute('data-pick-icon');
+            document.getElementById('cardIconInput').value = val;
+            document.querySelectorAll('.icon-pick-btn').forEach((b) => {
+              const active = b.getAttribute('data-pick-icon') === val;
+              b.className = `icon-pick-btn p-2.5 rounded-xl border flex items-center justify-center transition ${
+                active
+                  ? 'bg-cyan-500/20 border-cyan-500 text-cyan-400'
+                  : 'bg-slate-100 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-500 hover:border-cyan-500/50'
+              }`;
+            });
+          });
+        });
+
+        document.getElementById('cardVaultForm').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const rawUrl = document.getElementById('cardUrlInput').value.trim();
+          const encryptedUrl = await encryptUrlWithMasterKey(state.vaultMasterKey, rawUrl);
+          const payload = {
+            title: document.getElementById('cardTitleInput').value.trim(),
+            description: document.getElementById('cardDescInput').value.trim(),
+            destinationUrl: encryptedUrl,
+            category: document.getElementById('cardCatInput').value.trim() || 'Grid Operations',
+            moduleType: document.getElementById('cardModuleTypeInput').value,
+            accent: document.getElementById('cardAccentInput').value,
+            icon: document.getElementById('cardIconInput').value || 'bar-chart-2',
+            updatedAt: 'Updated Just Now',
+          };
+          if (existing) {
+            Object.assign(existing, payload);
+            addAuditLog(state.currentUser.id, `Encrypted & updated masked card "${payload.title}".`, 'INFO');
+          } else {
+            const newId = 'card_' + Date.now();
+            state.db.cards.unshift(Object.assign({ id: newId }, payload));
+            addAuditLog(state.currentUser.id, `Encrypted & added new card "${payload.title}" to vault.`, 'SUCCESS');
+          }
+          saveDb();
+          closeCustomModal();
+          switchAdminTab('vault');
+          renderKpiStrip();
+          renderCategoryPills();
+          renderCards();
+          showToast(existing ? 'Card encrypted & updated.' : 'Card encrypted & added to vault!', 'success');
+        });
+      };
+
+      window.confirmDeleteCard = function (cardId) {
+        const card = state.db.cards.find((c) => c.id === cardId);
+        if (!card) return;
+        openCustomModal(
+          'Delete Resource Card',
+          `
+          <div class="space-y-4">
+            <p class="text-sm text-slate-600 dark:text-slate-300">Permanently remove <span class="font-bold text-rose-500">${escapeHtml(card.title)}</span> from the encrypted vault?</p>
+            <div class="flex justify-end gap-2">
+              <button type="button" onclick="closeCustomModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Cancel</button>
+              <button type="button" onclick="deleteCardConfirmed('${escapeHtml(cardId)}')" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold">Delete Card</button>
+            </div>
+          </div>
+          `
+        );
+      };
+
+      window.deleteCardConfirmed = function (cardId) {
+        const card = state.db.cards.find((c) => c.id === cardId);
+        state.db.cards = state.db.cards.filter((c) => c.id !== cardId);
+        state.db.users.forEach((u) => {
+          if (Array.isArray(u.allowedCardIds)) u.allowedCardIds = u.allowedCardIds.filter((id) => id !== cardId);
+          if (Array.isArray(u.pinnedCardIds)) u.pinnedCardIds = u.pinnedCardIds.filter((id) => id !== cardId);
+        });
+        saveDb();
+        addAuditLog(state.currentUser.id, `Deleted resource card "${card ? card.title : cardId}".`, 'WARNING');
+        closeCustomModal();
+        switchAdminTab('vault');
+        renderKpiStrip();
+        renderCategoryPills();
+        renderCards();
+        showToast('Resource card removed.', 'info');
+      };
+
+      // --- TAB 4: SECURITY AUDIT LOG (Severity Filter + CSV Export) ---
+      function renderAdminAuditTab(body) {
+        const sevStyles = {
+          CRITICAL: 'bg-rose-500/15 text-rose-500 border-rose-500/30',
+          WARNING: 'bg-amber-500/15 text-amber-500 border-amber-500/30',
+          SUCCESS: 'bg-emerald-500/15 text-emerald-500 border-emerald-500/30',
+          INFO: 'bg-cyan-500/15 text-cyan-500 border-cyan-500/30',
+        };
+        const severities = ['ALL', 'CRITICAL', 'WARNING', 'SUCCESS', 'INFO'];
+        const filteredLogs = state.db.auditLogs.filter(
+          (l) => state.auditSeverityFilter === 'ALL' || l.severity === state.auditSeverityFilter
+        );
+
+        body.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Security &amp; Activity Audit Trail</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Tracks sign-ins, 3-strike lockouts, permission changes, and encrypted exports.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="exportAuditCsv()"
+                class="px-3.5 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-600 dark:text-cyan-400 border border-cyan-500/30 text-xs font-semibold flex items-center gap-1.5 transition">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i> Export CSV
+              </button>
+              <button type="button" onclick="clearAuditLogs()"
+                class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-rose-500/15 hover:text-rose-500 text-xs font-semibold transition">
+                Clear Log
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 mb-4 overflow-x-auto pb-1">
+            ${severities
+              .map((sev) => {
+                const active = sev === state.auditSeverityFilter;
+                return `<button type="button" onclick="setAuditSeverityFilter('${sev}')"
+                  class="px-3 py-1 rounded-lg text-[11px] font-mono font-bold border transition ${
+                    active
+                      ? 'bg-cyan-500 text-white border-cyan-500'
+                      : 'bg-white dark:bg-slate-900 text-slate-500 border-slate-200 dark:border-slate-800 hover:border-cyan-500/40'
+                  }">${sev}</button>`;
+              })
+              .join('')}
+          </div>
+
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 divide-y divide-slate-200/70 dark:divide-slate-800/70">
+            ${
+              filteredLogs.length === 0
+                ? '<div class="p-8 text-center text-xs text-slate-500">No audit entries match this filter.</div>'
+                : filteredLogs
+                    .map(
+                      (log) => `
+                  <div class="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                    <div class="flex items-start gap-2.5 min-w-0">
+                      <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold border shrink-0 ${sevStyles[log.severity] || sevStyles.INFO}">${escapeHtml(log.severity)}</span>
+                      <div class="min-w-0">
+                        <span class="font-mono font-bold text-slate-900 dark:text-white mr-1.5">${escapeHtml(log.actor)}</span>
+                        <span class="text-slate-600 dark:text-slate-300">${escapeHtml(log.action)}</span>
+                      </div>
+                    </div>
+                    <div class="font-mono text-[11px] text-slate-400 shrink-0">${new Date(log.timestamp).toLocaleString()}</div>
+                  </div>`
+                    )
+                    .join('')
+            }
+          </div>
+        `;
+      }
+
+      window.setAuditSeverityFilter = function (sev) {
+        state.auditSeverityFilter = sev;
+        switchAdminTab('audit');
+      };
+
+      window.exportAuditCsv = function () {
+        const rows = [['Timestamp', 'Severity', 'Actor', 'Action']];
+        state.db.auditLogs.forEach((l) => {
+          rows.push([
+            l.timestamp,
+            l.severity,
+            l.actor,
+            String(l.action || '').replace(/"/g, '""'),
+          ]);
+        });
+        const csv = rows.map((r) => r.map((c) => `"${c}"`).join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'kesco-security-audit-log.csv';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        showToast('Security audit log exported as CSV.', 'success');
+      };
+
+      window.clearAuditLogs = function () {
+        state.db.auditLogs = [];
+        addAuditLog(state.currentUser.id, 'Cleared previous audit log entries.', 'INFO');
+        switchAdminTab('audit');
+        showToast('Audit log cleared.', 'info');
+      };
+
+      // --- TAB 5: VAULT & DEPLOYMENT (Zero Third-Party Mentions + Logo Uploader) ---
+      function renderAdminConfigTab(body) {
+        const previewCards = state.db.cards.slice(0, 3);
+        const hasCustomLogo = Boolean(state.db.customLogoDataUrl);
+
+        body.innerHTML = `
+          <div class="space-y-5">
+            <!-- Vault Encryption & Production Exporter -->
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-emerald-500/30 p-5 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-emerald-500"></i> Vault Encryption &amp; Production Export
+                  </h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">All endpoints are locked with AES-256-GCM + salted PBKDF2 (210,000 iterations). Zero readable links exist in storage or exported HTML.</p>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">AES-256-GCM</span>
+                  <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-cyan-500/15 text-cyan-500 border border-cyan-500/30">PBKDF2 • 210K</span>
+                  <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">RAM-ONLY KEY</span>
+                </div>
+              </div>
+
+              <!-- Live Ciphertext Proof -->
+              <div class="rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3.5 space-y-2">
+                <div class="text-[11px] font-mono font-bold text-slate-500 uppercase tracking-wider">Live Ciphertext Stored in Vault (Zero Plaintext Endpoints)</div>
+                ${previewCards
+                  .map(
+                    (c) => `
+                  <div class="text-[11px] font-mono truncate text-slate-600 dark:text-slate-400">
+                    <span class="text-cyan-600 dark:text-cyan-400 font-bold">${escapeHtml(c.id)}:</span> ${escapeHtml(c.destinationUrl)}
+                  </div>`
+                  )
+                  .join('')}
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <button type="button" onclick="exportEncryptedPortalHtml()"
+                  class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:opacity-95 text-white text-xs font-bold shadow-lg shadow-emerald-500/20 flex items-center gap-2 transition">
+                  <i data-lucide="file-lock-2" class="w-4 h-4"></i> Download Encrypted Portal (index.html)
+                </button>
+                <span class="text-[11px] text-slate-500 dark:text-slate-400">Bakes encrypted vault + logo into a clean production file and removes demo credentials.</span>
+              </div>
+            </div>
+
+            <!-- Brand Logo Uploader -->
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <div class="logo-frame-bar" style="width:52px;height:52px;">
+                  <div class="brand-logo-slot w-full h-full flex items-center justify-center bg-white"></div>
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold text-slate-900 dark:text-white">Embedded Brand Logo</h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                    ${hasCustomLogo ? 'Custom PNG logo embedded inside the vault (offline-ready in exported HTML).' : 'Using default KESCo × Genus logo. Upload a PNG to embed it directly into single-file exports.'}
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <label class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold cursor-pointer transition">
+                  Upload PNG Logo
+                  <input type="file" accept="image/png,image/jpeg,image/webp" class="hidden" onchange="handleLogoUpload(event)" />
+                </label>
+                ${
+                  hasCustomLogo
+                    ? `<button type="button" onclick="resetCustomLogo()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-rose-500/15 hover:text-rose-500 text-xs font-semibold transition">Reset</button>`
+                    : ''
+                }
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4">
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <i data-lucide="download" class="w-4 h-4 text-cyan-400"></i> Encrypted JSON Backup
+                </h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Export your users (PBKDF2-wrapped keys), AES-256-GCM encrypted cards, and access matrix as a portable JSON file.</p>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" onclick="exportConfigJson()" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-600 text-white text-xs font-semibold transition">Export Encrypted JSON</button>
+                  <label class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                    Import JSON
+                    <input type="file" accept=".json" class="hidden" onchange="importConfigJson(event)" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-3">
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <i data-lucide="server" class="w-4 h-4 text-indigo-400"></i> Static Server Deployment
+                </h3>
+                <ol class="text-xs text-slate-500 dark:text-slate-400 space-y-1.5 list-decimal list-inside leading-relaxed">
+                  <li>Click <strong>Download Encrypted Portal (index.html)</strong> above.</li>
+                  <li>Upload <span class="font-mono text-cyan-500">index.html</span> to any internal web server or HTTPS static host.</li>
+                  <li>Serve over HTTPS — zero plaintext endpoints or demo credentials exist in the exported file.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        `;
+        refreshBrandLogo();
+      }
+
+      window.handleLogoUpload = function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          state.db.customLogoDataUrl = String(reader.result || '');
+          saveDb();
+          refreshBrandLogo();
+          addAuditLog(state.currentUser.id, 'Uploaded custom embedded brand logo to vault.', 'INFO');
+          switchAdminTab('config');
+          showToast('Brand logo embedded into vault!', 'success');
+        };
+        reader.readAsDataURL(file);
+      };
+
+      window.resetCustomLogo = function () {
+        state.db.customLogoDataUrl = null;
+        saveDb();
+        refreshBrandLogo();
+        switchAdminTab('config');
+        showToast('Reverted to default KESCo × Genus logo.', 'info');
+      };
+
+      window.exportEncryptedPortalHtml = function () {
+        try {
+          const snapshot = {
+            version: 'v3-aes256gcm-pbkdf2',
+            customLogoDataUrl: state.db.customLogoDataUrl || null,
+            users: state.db.users,
+            cards: state.db.cards,
+            auditLogs: state.db.auditLogs.slice(0, 30),
+          };
+          const safeJson = JSON.stringify(snapshot).replace(/<\/script/gi, '<\\/script');
+          let html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+          // 1. Mark as Production Build (hides Demo Credentials drawer)
+          html = html.replace(
+            /\/\* __PRODUCTION_FLAG_START__ \*\/[\s\S]*?\/\* __PRODUCTION_FLAG_END__ \*\//,
+            '/* __PRODUCTION_FLAG_START__ */\n      const IS_PRODUCTION_BUILD = true;\n      /* __PRODUCTION_FLAG_END__ */'
+          );
+
+          // 2. Bake encrypted vault snapshot
+          html = html.replace(
+            /\/\* __EMBEDDED_VAULT_START__ \*\/[\s\S]*?\/\* __EMBEDDED_VAULT_END__ \*\//,
+            '/* __EMBEDDED_VAULT_START__ */\n      const EMBEDDED_ENCRYPTED_VAULT = ' + safeJson + ';\n      /* __EMBEDDED_VAULT_END__ */'
+          );
+
+          // 3. Strip seed cards completely
+          html = html.replace(
+            /\/\* __DEFAULT_SEED_START__ \*\/[\s\S]*?\/\* __DEFAULT_SEED_END__ \*\//,
+            '/* __DEFAULT_SEED_START__ */\n      const DEFAULT_CARDS = [];\n      /* __DEFAULT_SEED_END__ */'
+          );
+
+          const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'index.html';
+          a.click();
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+          addAuditLog(state.currentUser.id, 'Exported zero-plaintext production portal (index.html).', 'SUCCESS');
+          showToast('Encrypted index.html downloaded (0 plaintext endpoints)!', 'success');
+        } catch (err) {
+          showToast('Export failed: ' + err.message, 'error');
+        }
+      };
+
+      window.exportConfigJson = function () {
+        const blob = new Blob([JSON.stringify(state.db, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'kesco-tracker-encrypted-backup.json';
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+        showToast('Encrypted configuration JSON exported.', 'success');
+      };
+
+      window.importConfigJson = function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            const parsed = JSON.parse(String(reader.result || '{}'));
+            if (!Array.isArray(parsed.users) || !Array.isArray(parsed.cards)) {
+              throw new Error('Invalid schema');
+            }
+            state.db = {
+              customLogoDataUrl: parsed.customLogoDataUrl || null,
+              users: parsed.users,
+              cards: parsed.cards.map(normalizeCardSchema),
+              auditLogs: Array.isArray(parsed.auditLogs) ? parsed.auditLogs : [],
+            };
+            saveDb();
+            refreshBrandLogo();
+            renderKpiStrip();
+            renderCategoryPills();
+            renderCards();
+            updateLockedBadge();
+            switchAdminTab('config');
+            showToast('Encrypted backup imported successfully!', 'success');
+          } catch (err) {
+            showToast('Invalid JSON backup file.', 'error');
+          }
+        };
+        reader.readAsText(file);
+      };
+
+      /* =======================================================================
+         11. EVENT WIRING & BOOTSTRAP
+         ======================================================================= */
+      function wireEvents() {
+        document.getElementById('loginThemeToggle').addEventListener('click', toggleTheme);
+        document.getElementById('appThemeToggle').addEventListener('click', toggleTheme);
+
+        document.getElementById('loginForm').addEventListener('submit', handleLoginSubmit);
+        document.getElementById('toggleLoginPass').addEventListener('click', function () {
+          const inp = document.getElementById('loginPassword');
+          const icon = document.getElementById('toggleLoginPassIcon');
+          const isPass = inp.type === 'password';
+          inp.type = isPass ? 'text' : 'password';
+          if (icon) icon.setAttribute('data-lucide', isPass ? 'eye-off' : 'eye');
+          safeCreateIcons(document.getElementById('toggleLoginPass'));
+        });
+
+        document.getElementById('toggleDemoDrawer').addEventListener('click', function () {
+          const content = document.getElementById('demoDrawerContent');
+          const chevron = document.getElementById('demoChevron');
+          content.classList.toggle('hidden');
+          if (chevron) chevron.style.transform = content.classList.contains('hidden') ? '' : 'rotate(180deg)';
+        });
+        document.getElementById('hideDemoProdBtn').addEventListener('click', function () {
+          document.getElementById('demoDrawerContainer').classList.add('hidden');
+        });
+
+        document.getElementById('signOutBtn').addEventListener('click', function () { lockSession(); });
+        document.getElementById('headerLockNowBtn').addEventListener('click', function () {
+          lockSession('Session locked manually. Sign in to resume.', 'info');
+        });
+        document.getElementById('headerPrivacyBtn').addEventListener('click', function () { togglePrivacyShield(); });
+        document.getElementById('viewerPrivacyBtn').addEventListener('click', function () { togglePrivacyShield(); });
+        document.getElementById('privacyCurtain').addEventListener('click', function () { togglePrivacyShield(false); });
+
+        document.getElementById('userProfileChipBtn').addEventListener('click', openChangeOwnPasswordModal);
+        document.getElementById('openAdminBtn').addEventListener('click', openAdminConsole);
+        document.getElementById('closeAdminBtn').addEventListener('click', closeAdminConsole);
+
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        searchInput.addEventListener('input', function (e) {
+          state.searchQuery = e.target.value;
+          clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+          renderCards();
+        });
+        clearSearchBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          state.searchQuery = '';
+          clearSearchBtn.classList.add('hidden');
+          renderCards();
+          searchInput.focus();
+        });
+
+        // Global Keyboard Shortcuts (Ctrl+K, Alt+P, Alt+L, Esc)
+        document.addEventListener('keydown', function (e) {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            if (state.currentUser) {
+              e.preventDefault();
+              searchInput.focus();
+            }
+          } else if (e.altKey && e.key.toLowerCase() === 'p') {
+            if (state.currentUser) {
+              e.preventDefault();
+              togglePrivacyShield();
+            }
+          } else if (e.altKey && e.key.toLowerCase() === 'l') {
+            if (state.currentUser) {
+              e.preventDefault();
+              lockSession('Session locked via shortcut (Alt+L).', 'info');
+            }
+          } else if (e.key === 'Escape') {
+            if (state.privacyShieldActive) {
+              togglePrivacyShield(false);
+              return;
+            }
+            closeCustomModal();
+            if (state.activeViewerCardId) closeMaskedViewer();
+          }
+        });
+
+        // Activity listeners for 15-minute Idle Auto-Lock
+        ['mousemove', 'keydown', 'click', 'scroll', 'touchstart'].forEach((evt) => {
+          window.addEventListener(evt, resetIdleTimer, { passive: true });
+        });
+
+        // Wipe RAM encryption key on tab close / reload
+        window.addEventListener('beforeunload', function () {
+          state.vaultMasterKey = null;
+        });
+
+        document.getElementById('viewGridBtn').addEventListener('click', function () {
+          state.viewMode = 'grid';
+          this.classList.add('bg-white', 'dark:bg-slate-800', 'text-cyan-600', 'dark:text-cyan-400', 'shadow-sm');
+          document.getElementById('viewCompactBtn').classList.remove('bg-white', 'dark:bg-slate-800', 'text-cyan-600', 'dark:text-cyan-400', 'shadow-sm');
+          renderCards();
+        });
+        document.getElementById('viewCompactBtn').addEventListener('click', function () {
+          state.viewMode = 'compact';
+          this.classList.add('bg-white', 'dark:bg-slate-800', 'text-cyan-600', 'dark:text-cyan-400', 'shadow-sm');
+          document.getElementById('viewGridBtn').classList.remove('bg-white', 'dark:bg-slate-800', 'text-cyan-600', 'dark:text-cyan-400', 'shadow-sm');
+          renderCards();
+        });
+
+        document.getElementById('viewerCloseBtn').addEventListener('click', closeMaskedViewer);
+        document.getElementById('viewerZenCloseBtn').addEventListener('click', closeMaskedViewer);
+        document.getElementById('viewerZenBtn').addEventListener('click', function () { setViewerZenMode(true); });
+        document.getElementById('viewerExitZenBtn').addEventListener('click', function () { setViewerZenMode(false); });
+
+        document.getElementById('viewerRefreshBtn').addEventListener('click', function () {
+          const icon = document.getElementById('viewerRefreshIcon');
+          if (icon) {
+            icon.classList.remove('spin-once');
+            void icon.offsetWidth;
+            icon.classList.add('spin-once');
+          }
+          const card = state.db.cards.find((c) => c.id === state.activeViewerCardId);
+          if (card) loadCardIntoIframe(card);
+        });
+
+        document.getElementById('viewerFullscreenBtn').addEventListener('click', function () {
+          const modal = document.getElementById('maskedViewerModal');
+          if (!document.fullscreenElement && modal.requestFullscreen) {
+            modal.requestFullscreen().catch(function () {});
+          } else if (document.exitFullscreen) {
+            document.exitFullscreen().catch(function () {});
+          }
+        });
+
+        document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', function () {
+            switchAdminTab(btn.getAttribute('data-admin-tab'));
+          });
+        });
+
+        document.getElementById('customModalBackdrop').addEventListener('click', function (e) {
+          if (e.target === this) closeCustomModal();
+        });
+      }
+
+      async function bootstrap() {
+        try {
+          const savedTheme = localStorage.getItem(THEME_KEY);
+          applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+        } catch (e) {
+          applyTheme('dark');
+        }
+
+        if (IS_PRODUCTION_BUILD) {
+          const demoEl = document.getElementById('demoDrawerContainer');
+          if (demoEl) demoEl.remove();
+        }
+
+        await loadDb();
+        refreshBrandLogo();
+        safeCreateIcons();
+        wireEvents();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootstrap);
+      } else {
+        bootstrap();
+      }
+    })();
+  </script>
+</body>
+</html>
