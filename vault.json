@@ -1,6 +1,6 @@
 {
   "version": "v8-twotier-livesync",
-  "vaultRevision": 1797276712451,
+  "vaultRevision": 1797277544741,
   "logoDataUrl": null,
   "syncConfig": {
     "enabled": true,
@@ -9,7 +9,7 @@
     "branch": "main",
     "vaultFile": "vault.json",
     "encToken": "enc::sync::5M4fGLVFOo4IVSWW::wBRNHE1xhnoa1MjtzV41oe2oUfAARXo8lynRFcnbQUWXaUfK7SkhLCoPZukqXuTbVlthmrspV0m0J/E0thlKOqsY2/dCFhI5EWoInMvTTIKECDt8ea/WPRsB6o1nVRT+fAb6Ah9hDoidNWZ11A==",
-    "lastSyncedAt": "2026-12-14T19:31:53.281Z"
+    "lastSyncedAt": "2026-12-14T19:45:45.478Z"
   },
   "users": [
     {
@@ -66,26 +66,6 @@
       "pinnedCardIds": [
         "card_rms_spm"
       ],
-      "lastOpenedMap": {},
-      "createdAt": "2026-12-14T13:15:00.013Z"
-    },
-    {
-      "id": "auditor_01",
-      "name": "Revenue Audit Viewer",
-      "role": "USER",
-      "passwordHash": "pbkdf2$210000$VpUNry0LWlNkUir1KcOrbw==$zVbj1ScKT3u96ij5FayBpFIKe8lBrIs1yjTMkjZ1pr8=",
-      "wrappedMasterKey": {
-        "alg": "PBKDF2-SHA256-AES256GCM",
-        "iter": 210000,
-        "salt": "XNpd3sIUJQQJWtM12K/0OQ==",
-        "iv": "rmbVoK9FTpY6FYvY",
-        "ct": "kpiLmaOXDar5G1thbxRqoG26qHwDsoo9iuh1S0aphbvcHU5u5MTVvGl/5zLtHkm4"
-      },
-      "wrappedAdminSyncKey": null,
-      "failedAttempts": 0,
-      "isLocked": false,
-      "allowedCardIds": [],
-      "pinnedCardIds": [],
       "lastOpenedMap": {},
       "createdAt": "2026-12-14T13:15:00.013Z"
     },
@@ -167,6 +147,13 @@
     }
   ],
   "auditLogs": [
+    {
+      "id": "log_1797277544741_aqy2",
+      "timestamp": "2026-12-14T19:45:44.741Z",
+      "actor": "admin",
+      "action": "Removed user account \"auditor_01\".",
+      "severity": "WARNING"
+    },
     {
       "id": "log_1797276712451_prji",
       "timestamp": "2026-12-14T19:31:52.451Z",
