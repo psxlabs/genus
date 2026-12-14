@@ -1,6 +1,6 @@
 {
   "version": "v8-twotier-livesync",
-  "vaultRevision": 1797279471632,
+  "vaultRevision": 1797279508593,
   "logoDataUrl": null,
   "syncConfig": {
     "enabled": true,
@@ -9,7 +9,7 @@
     "branch": "main",
     "vaultFile": "vault.json",
     "encToken": "enc::sync::5M4fGLVFOo4IVSWW::wBRNHE1xhnoa1MjtzV41oe2oUfAARXo8lynRFcnbQUWXaUfK7SkhLCoPZukqXuTbVlthmrspV0m0J/E0thlKOqsY2/dCFhI5EWoInMvTTIKECDt8ea/WPRsB6o1nVRT+fAb6Ah9hDoidNWZ11A==",
-    "lastSyncedAt": "2026-12-14T20:17:52.775Z"
+    "lastSyncedAt": "2026-12-14T20:18:29.600Z"
   },
   "users": [
     {
@@ -102,10 +102,10 @@
       "id": "card_rms_spm",
       "title": "KESCo RMS vs SPM Gap Analytic Dashboard",
       "description": "Live interactive RMS vs SPM analytical report dashboard with exportable reports, division performance, and real-time operational metrics.",
-      "category": "Grid Operations",
-      "moduleType": "Analytics Portal",
-      "destinationUrl": "enc::v2::q/xco4iDdU31jHpC::CI0HcMArhi3MmwrxHl2h5RXh5RExCj4gUiKDv7VtlJvpCIVTBrUUqWBq6jhqhi0cR/vGTdCBa51MZX1iZh7RdoWU8Vpl8Q7Hbg==",
-      "icon": "bar-chart-2",
+      "category": "SPM",
+      "moduleType": "Live Dashboard",
+      "destinationUrl": "enc::v2::eUSFRBK15Zx/fWdE::S2ZlkKqO8OO4v0FJTPMGxkeLD6xUsb4dqroN7NP6AKx/HIxYx736Hf3JzLyszCg7dA83k5+1A+mrMOowC1oDPJFYeevAE0H3Rw==",
+      "icon": "activity",
       "accent": "cyan",
       "updatedAt": "Updated Just Now"
     },
@@ -122,6 +122,13 @@
     }
   ],
   "auditLogs": [
+    {
+      "id": "log_1797279508593_hpqy",
+      "timestamp": "2026-12-14T20:18:28.593Z",
+      "actor": "admin",
+      "action": "Encrypted & updated masked card \"KESCo RMS vs SPM Gap Analytic Dashboard\".",
+      "severity": "INFO"
+    },
     {
       "id": "log_1797279471632_ei9a",
       "timestamp": "2026-12-14T20:17:51.633Z",
