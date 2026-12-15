@@ -1,6 +1,6 @@
 {
   "version": "v8-twotier-livesync",
-  "vaultRevision": 1797331531665,
+  "vaultRevision": 1797331810531,
   "logoDataUrl": null,
   "syncConfig": {
     "enabled": true,
@@ -9,7 +9,7 @@
     "branch": "main",
     "vaultFile": "vault.json",
     "encToken": "enc::sync::5M4fGLVFOo4IVSWW::wBRNHE1xhnoa1MjtzV41oe2oUfAARXo8lynRFcnbQUWXaUfK7SkhLCoPZukqXuTbVlthmrspV0m0J/E0thlKOqsY2/dCFhI5EWoInMvTTIKECDt8ea/WPRsB6o1nVRT+fAb6Ah9hDoidNWZ11A==",
-    "lastSyncedAt": "2026-12-15T10:45:47.958Z"
+    "lastSyncedAt": "2026-12-15T10:50:11.766Z"
   },
   "users": [
     {
@@ -99,6 +99,35 @@
       "pinnedCardIds": [],
       "lastOpenedMap": {},
       "createdAt": "2026-12-14T13:19:11.493Z"
+    },
+    {
+      "id": "nadeem",
+      "name": "Mohd. Nadeem",
+      "role": "ADMIN",
+      "passwordHash": "pbkdf2$210000$9JrD+mj/UwFHATxjTDeTaw==$R17vlsHF+n9dBn+0YA9RLE3M4kAW3oWZ3e2QoiCvaCQ=",
+      "wrappedMasterKey": {
+        "alg": "PBKDF2-SHA256-AES256GCM",
+        "iter": 210000,
+        "salt": "VxErEMjdtW5Jg7UaUyg+Mg==",
+        "iv": "0jHFWZjjI/XCIMZf",
+        "ct": "pFrbnRkWGLfZsAZC0o7DaNKPv3uiFa6MaIlcblxUm9sKbEd44nhZRDbQyp0Ytge2"
+      },
+      "wrappedAdminSyncKey": {
+        "alg": "PBKDF2-SHA256-AES256GCM",
+        "iter": 210000,
+        "salt": "Jy342CgxNsjRknQa13JgGA==",
+        "iv": "DLJWTAnu3DywbI85",
+        "ct": "5A2dsRXQYlUD5rMIskE49x203abeaKNjOyQ0z5vWClNynCs6c9JExMTmARji6Z2A"
+      },
+      "failedAttempts": 0,
+      "isLocked": false,
+      "allowedCardIds": [
+        "card_substation",
+        "card_rms_spm"
+      ],
+      "pinnedCardIds": [],
+      "lastOpenedMap": {},
+      "createdAt": "2026-12-15T10:50:10.531Z"
     }
   ],
   "cards": [
@@ -126,6 +155,13 @@
     }
   ],
   "auditLogs": [
+    {
+      "id": "log_1797331810531_294m",
+      "timestamp": "2026-12-15T10:50:10.531Z",
+      "actor": "admin",
+      "action": "Created user \"nadeem\" (ADMIN).",
+      "severity": "SUCCESS"
+    },
     {
       "id": "log_1797331531665_bhha",
       "timestamp": "2026-12-15T10:45:31.665Z",
