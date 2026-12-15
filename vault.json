@@ -1,6 +1,6 @@
 {
   "version": "v8-twotier-livesync",
-  "vaultRevision": 1797332461887,
+  "vaultRevision": 1797332467475,
   "logoDataUrl": null,
   "syncConfig": {
     "enabled": true,
@@ -9,7 +9,7 @@
     "branch": "main",
     "vaultFile": "vault.json",
     "encToken": "enc::sync::5M4fGLVFOo4IVSWW::wBRNHE1xhnoa1MjtzV41oe2oUfAARXo8lynRFcnbQUWXaUfK7SkhLCoPZukqXuTbVlthmrspV0m0J/E0thlKOqsY2/dCFhI5EWoInMvTTIKECDt8ea/WPRsB6o1nVRT+fAb6Ah9hDoidNWZ11A==",
-    "lastSyncedAt": "2026-12-15T11:01:02.719Z"
+    "lastSyncedAt": "2026-12-15T11:01:08.113Z"
   },
   "users": [
     {
@@ -38,8 +38,8 @@
         "card_substation"
       ],
       "pinnedCardIds": [
-        "card_rms_spm",
-        "card_substation"
+        "card_substation",
+        "card_rms_spm"
       ],
       "lastOpenedMap": {
         "card_substation": "2026-12-15T10:53:36.900Z",
@@ -132,17 +132,6 @@
   ],
   "cards": [
     {
-      "id": "card_rms_spm",
-      "title": "KESCo RMS vs SPM Gap Analytic Dashboard",
-      "description": "Live interactive RMS vs SPM analytical report dashboard with exportable reports, division performance, and real-time operational metrics.",
-      "category": "SPM",
-      "moduleType": "Live Dashboard",
-      "destinationUrl": "enc::v2::eUSFRBK15Zx/fWdE::S2ZlkKqO8OO4v0FJTPMGxkeLD6xUsb4dqroN7NP6AKx/HIxYx736Hf3JzLyszCg7dA83k5+1A+mrMOowC1oDPJFYeevAE0H3Rw==",
-      "icon": "activity",
-      "accent": "cyan",
-      "updatedAt": "Updated Just Now"
-    },
-    {
       "id": "card_substation",
       "title": "KESCo Billing Summary Live Dashboard",
       "description": "Track Billing Performance, Read Sent and Overall Billing Status with Exceptions.",
@@ -152,9 +141,27 @@
       "icon": "activity",
       "accent": "cyan",
       "updatedAt": "Updated Just Now"
+    },
+    {
+      "id": "card_rms_spm",
+      "title": "KESCo RMS vs SPM Gap Analytic Dashboard",
+      "description": "Live interactive RMS vs SPM analytical report dashboard with exportable reports, division performance, and real-time operational metrics.",
+      "category": "SPM",
+      "moduleType": "Live Dashboard",
+      "destinationUrl": "enc::v2::eUSFRBK15Zx/fWdE::S2ZlkKqO8OO4v0FJTPMGxkeLD6xUsb4dqroN7NP6AKx/HIxYx736Hf3JzLyszCg7dA83k5+1A+mrMOowC1oDPJFYeevAE0H3Rw==",
+      "icon": "activity",
+      "accent": "cyan",
+      "updatedAt": "Updated Just Now"
     }
   ],
   "auditLogs": [
+    {
+      "id": "log_1797332467475_gjce",
+      "timestamp": "2026-12-15T11:01:07.475Z",
+      "actor": "admin",
+      "action": "Reordered dashboard resource cards via drag-and-drop.",
+      "severity": "INFO"
+    },
     {
       "id": "log_1797332461887_exvl",
       "timestamp": "2026-12-15T11:01:01.887Z",
