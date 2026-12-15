@@ -257,6 +257,68 @@
         transform: none !important;
       }
     }
+    /* Drag-and-Drop Card Swap & FLIP Animation Styles */
+    body.is-dragging-cards,
+    body.is-dragging-cards * {
+      user-select: none !important;
+      -webkit-user-select: none !important;
+      cursor: grabbing !important;
+    }
+    .card-drag-handle {
+      cursor: grab;
+      touch-action: none;
+      -webkit-touch-callout: none;
+    }
+    .card-drag-handle:active {
+      cursor: grabbing;
+    }
+    .reorder-mode-active .kesco-card {
+      cursor: grab;
+      touch-action: none;
+      border-style: dashed !important;
+      border-color: rgba(6, 182, 212, 0.55) !important;
+      animation: reorderWiggle 2.4s ease-in-out infinite;
+    }
+    .reorder-mode-active .kesco-card:nth-child(even) {
+      animation-delay: -0.9s;
+    }
+    .reorder-mode-active .kesco-card:hover {
+      animation: none;
+      border-color: rgba(6, 182, 212, 0.9) !important;
+    }
+    @keyframes reorderWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-0.45deg); }
+      75% { transform: rotate(0.45deg); }
+    }
+    .kesco-card.drag-placeholder {
+      opacity: 0.28 !important;
+      transform: scale(0.97) !important;
+      border: 2px dashed rgba(6, 182, 212, 0.75) !important;
+      background: rgba(6, 182, 212, 0.06) !important;
+      box-shadow: inset 0 0 24px rgba(6, 182, 212, 0.14) !important;
+      animation: none !important;
+      pointer-events: none;
+    }
+    .kesco-card.drag-placeholder > * {
+      opacity: 0.22;
+    }
+    .drag-ghost-card {
+      position: fixed;
+      z-index: 70;
+      pointer-events: none !important;
+      margin: 0 !important;
+      box-shadow: 0 28px 60px -12px rgba(6, 182, 212, 0.38), 0 0 0 2px rgba(6, 182, 212, 0.75) !important;
+      will-change: transform, left, top;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+    .drag-ghost-card.settling {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), left 0.22s cubic-bezier(0.22, 1, 0.36, 1), top 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+      box-shadow: 0 10px 25px -10px rgba(6, 182, 212, 0.2) !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reorder-mode-active .kesco-card { animation: none !important; }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-slate-100 min-h-screen bg-grid-pattern selection:bg-cyan-500/30 selection:text-cyan-200 transition-colors duration-300">
@@ -494,6 +556,11 @@
 
         <div class="flex items-center gap-2 self-end sm:self-auto">
           <span id="cardCountLabel" class="text-xs text-slate-500 dark:text-slate-400 font-mono mr-1">0 Resources</span>
+          <button id="reorderModeBtn" type="button" title="Drag cards to swap positions"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border bg-white/80 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 hover:text-cyan-600 dark:hover:text-cyan-400 transition">
+            <i data-lucide="arrow-left-right" class="w-3.5 h-3.5"></i>
+            <span id="reorderModeLabel">Reorder</span>
+          </button>
           <div class="inline-flex rounded-xl bg-slate-200/70 dark:bg-slate-900 p-1 border border-slate-200 dark:border-slate-800">
             <button id="viewGridBtn" type="button" title="Grid View" class="p-1.5 rounded-lg bg-white dark:bg-slate-800 text-cyan-600 dark:text-cyan-400 shadow-sm transition">
               <i data-lucide="layout-grid" class="w-4 h-4"></i>
@@ -503,6 +570,16 @@
             </button>
           </div>
         </div>
+      </div>
+
+      <div id="reorderHintBanner" class="hidden mb-4 px-4 py-2.5 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-xs text-cyan-700 dark:text-cyan-300 flex items-center justify-between gap-3 animate-modal">
+        <div class="flex items-center gap-2">
+          <i data-lucide="grip-vertical" class="w-4 h-4 shrink-0 text-cyan-500"></i>
+          <span id="reorderHintText">Drag any card to swap positions. Changes save automatically.</span>
+        </div>
+        <button type="button" id="reorderDoneInlineBtn" class="px-3 py-1 rounded-lg bg-cyan-500 hover:bg-cyan-600 text-white font-semibold shrink-0 transition">
+          Done
+        </button>
       </div>
 
       <div id="cardsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
@@ -1305,6 +1382,9 @@
         selectedCategory: 'All',
         searchQuery: '',
         viewMode: 'grid',
+        reorderMode: false,
+        isDraggingCard: false,
+        suppressClickUntil: 0,
         activeViewerCardId: null,
         viewerZenMode: false,
         privacyShieldActive: false,
@@ -1449,7 +1529,7 @@
       async function fetchRemoteVault(silent) {
         if (window.location.protocol === 'file:') return false;
         if (state.isSyncInFlight || state.debounceSyncTimer) return false;
-        if (silent && isCustomModalOpen()) return false;
+        if (silent && (isCustomModalOpen() || state.isDraggingCard)) return false;
 
         try {
           const detected = detectHostDirectoryDefaults();
@@ -2028,6 +2108,7 @@
 
         state.selectedCategory = 'All';
         state.searchQuery = '';
+        setReorderMode(false);
         const searchInp = document.getElementById('searchInput');
         const clearBtn = document.getElementById('clearSearchBtn');
         if (searchInp) searchInp.value = '';
@@ -2386,11 +2467,44 @@
         },
       };
 
+      function setReorderMode(enabled) {
+        state.reorderMode = Boolean(enabled);
+        const btn = document.getElementById('reorderModeBtn');
+        const lbl = document.getElementById('reorderModeLabel');
+        const banner = document.getElementById('reorderHintBanner');
+        const hintText = document.getElementById('reorderHintText');
+        const container = document.getElementById('cardsContainer');
+
+        if (btn) {
+          btn.className = state.reorderMode
+            ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border bg-cyan-500 text-white border-cyan-500 shadow-md shadow-cyan-500/25 transition'
+            : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border bg-white/80 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 hover:text-cyan-600 dark:hover:text-cyan-400 transition';
+        }
+        if (lbl) lbl.textContent = state.reorderMode ? 'Done' : 'Reorder';
+        if (banner) banner.classList.toggle('hidden', !state.reorderMode);
+        if (hintText && state.currentUser) {
+          hintText.textContent =
+            state.currentUser.role === 'ADMIN'
+              ? 'Drag any card to swap positions. New order saves & syncs live to all users.'
+              : 'Drag any card to rearrange your personal dashboard view.';
+        }
+        if (container) {
+          container.classList.toggle('reorder-mode-active', state.reorderMode);
+        }
+      }
+
       function renderCards() {
         const container = document.getElementById('cardsContainer');
         if (!container) return;
         const visible = getVisibleCardsForCurrentUser();
-        const pinnedSet = new Set((state.currentUser && state.currentUser.pinnedCardIds) || []);
+        const pinnedList = (state.currentUser && state.currentUser.pinnedCardIds) || [];
+        const pinnedSet = new Set(pinnedList);
+        const pinnedOrderMap = new Map(pinnedList.map((id, idx) => [id, idx]));
+        const userOrderList =
+          state.currentUser && state.currentUser.role !== 'ADMIN' && Array.isArray(state.currentUser.customCardOrder)
+            ? state.currentUser.customCardOrder
+            : null;
+        const userOrderMap = userOrderList ? new Map(userOrderList.map((id, idx) => [id, idx])) : null;
         const lastOpenedMap = (state.currentUser && state.currentUser.lastOpenedMap) || {};
         const q = (state.searchQuery || '').trim().toLowerCase();
 
@@ -2408,7 +2522,20 @@
               modType.toLowerCase().includes(q);
             return catOk && qOk;
           })
-          .sort((a, b) => (pinnedSet.has(b.id) ? 1 : 0) - (pinnedSet.has(a.id) ? 1 : 0));
+          .sort((a, b) => {
+            const aPin = pinnedSet.has(a.id);
+            const bPin = pinnedSet.has(b.id);
+            if (aPin !== bPin) return bPin ? 1 : -1;
+            if (aPin && bPin) {
+              return (pinnedOrderMap.get(a.id) ?? 9999) - (pinnedOrderMap.get(b.id) ?? 9999);
+            }
+            if (userOrderMap) {
+              const ia = userOrderMap.has(a.id) ? userOrderMap.get(a.id) : 99999;
+              const ib = userOrderMap.has(b.id) ? userOrderMap.get(b.id) : 99999;
+              if (ia !== ib) return ia - ib;
+            }
+            return 0;
+          });
 
         const countLbl = document.getElementById('cardCountLabel');
         if (countLbl) countLbl.textContent = `${filtered.length} Resource${filtered.length === 1 ? '' : 's'}`;
@@ -2430,8 +2557,11 @@
           return;
         }
 
+        const canDrag = filtered.length > 1;
+        const reorderCls = state.reorderMode ? ' reorder-mode-active' : '';
+
         if (state.viewMode === 'compact') {
-          container.className = 'flex flex-col gap-3';
+          container.className = 'flex flex-col gap-3' + reorderCls;
           container.innerHTML = filtered
             .map((card) => {
               const style = ACCENT_MAP[card.accent] || ACCENT_MAP.cyan;
@@ -2440,7 +2570,14 @@
               return `
                 <div data-card-id="${escapeHtml(card.id)}" role="button" tabindex="0"
                   class="kesco-card group cursor-pointer rounded-2xl bg-white/85 dark:bg-slate-900/75 backdrop-blur-xl border border-slate-200/90 dark:border-slate-800 p-4 flex items-center justify-between gap-4 overflow-hidden">
-                  <div class="flex items-center gap-4 min-w-0 relative z-10">
+                  <div class="flex items-center gap-3 sm:gap-4 min-w-0 relative z-10">
+                    ${
+                      canDrag
+                        ? `<button type="button" class="card-drag-handle p-1.5 rounded-lg text-slate-400 hover:text-cyan-500 hover:bg-cyan-500/10 transition shrink-0" title="Drag to swap position" aria-label="Drag to reorder">
+                             <i data-lucide="grip-vertical" class="w-4 h-4"></i>
+                           </button>`
+                        : ''
+                    }
                     <div class="card-icon-wrap w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 ${style.icon}">
                       <i data-lucide="${escapeHtml(card.icon || 'layers')}" class="w-5 h-5"></i>
                     </div>
@@ -2466,7 +2603,7 @@
             })
             .join('');
         } else {
-          container.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5';
+          container.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5' + reorderCls;
           container.innerHTML = filtered
             .map((card) => {
               const style = ACCENT_MAP[card.accent] || ACCENT_MAP.cyan;
@@ -2482,8 +2619,8 @@
                       <div class="card-icon-wrap w-12 h-12 rounded-2xl border flex items-center justify-center shrink-0 ${style.icon}">
                         <i data-lucide="${escapeHtml(card.icon || 'layers')}" class="w-6 h-6"></i>
                       </div>
-                      <div class="flex items-start gap-1.5">
-                        <div class="flex flex-col items-end gap-1.5">
+                      <div class="flex items-start gap-1">
+                        <div class="flex flex-col items-end gap-1.5 mr-0.5">
                           <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border ${style.badge}">
                             ${escapeHtml(card.category)}
                           </span>
@@ -2495,6 +2632,13 @@
                           class="p-1.5 rounded-lg transition ${isPinned ? 'text-amber-400 bg-amber-500/10' : 'text-slate-400 hover:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-800'}">
                           <i data-lucide="star" class="w-4 h-4 ${isPinned ? 'fill-amber-400' : ''}"></i>
                         </button>
+                        ${
+                          canDrag
+                            ? `<button type="button" class="card-drag-handle p-1.5 rounded-lg text-slate-400 hover:text-cyan-500 hover:bg-cyan-500/10 transition" title="Drag to swap position" aria-label="Drag to reorder">
+                                 <i data-lucide="grip-vertical" class="w-4 h-4"></i>
+                               </button>`
+                            : ''
+                        }
                       </div>
                     </div>
 
@@ -2525,11 +2669,288 @@
         attachCardInteractions(container);
       }
 
+      async function persistNewCardOrder(draggedId, visibleBeforeIds, visibleAfterIds) {
+        if (!state.currentUser) return;
+        const user = state.currentUser;
+        if (!Array.isArray(user.pinnedCardIds)) user.pinnedCardIds = [];
+
+        // Keep pin state aligned if dragged card crossed the pinned/unpinned boundary
+        const pinnedSet = new Set(user.pinnedCardIds);
+        const newIdx = visibleAfterIds.indexOf(draggedId);
+        const wasPinned = pinnedSet.has(draggedId);
+        let pinStateChanged = false;
+        if (newIdx >= 0) {
+          const nextId = visibleAfterIds[newIdx + 1];
+          const prevId = visibleAfterIds[newIdx - 1];
+          if (!wasPinned && nextId && pinnedSet.has(nextId)) {
+            pinnedSet.add(draggedId);
+            pinStateChanged = true;
+          } else if (wasPinned && prevId && !pinnedSet.has(prevId)) {
+            pinnedSet.delete(draggedId);
+            pinStateChanged = true;
+          }
+        }
+        // Reorder visible pinned cards to match new visual order, preserving any hidden pinned cards
+        const visiblePinOrder = visibleAfterIds.filter((id) => pinnedSet.has(id));
+        const hiddenPins = user.pinnedCardIds.filter((id) => pinnedSet.has(id) && !visibleAfterIds.includes(id));
+        user.pinnedCardIds = visiblePinOrder.concat(hiddenPins);
+
+        if (user.role === 'ADMIN') {
+          // Map visible reordered IDs back into the exact slot indices they occupied in state.db.cards
+          const visibleSet = new Set(visibleAfterIds);
+          const slotIndices = [];
+          state.db.cards.forEach((c, idx) => {
+            if (visibleSet.has(c.id)) slotIndices.push(idx);
+          });
+          const cardById = new Map(state.db.cards.map((c) => [c.id, c]));
+          if (slotIndices.length === visibleAfterIds.length) {
+            slotIndices.forEach((slotIdx, i) => {
+              const cardObj = cardById.get(visibleAfterIds[i]);
+              if (cardObj) state.db.cards[slotIdx] = cardObj;
+            });
+          }
+
+          const syncResult = await commitVaultMutation(
+            user.id,
+            'Reordered dashboard resource cards via drag-and-drop.',
+            'INFO',
+            'Reorder cards',
+            true
+          );
+          renderCategoryPills();
+          if (pinStateChanged) renderCards();
+          if (syncResult === true) {
+            showToast('Card order updated & synced live to vault.json!', 'success');
+          } else if (syncResult === false) {
+            showToast('Card order saved locally, but live sync failed. Click "Sync Now" to retry.', 'warning');
+          } else {
+            showToast('Card order saved.', 'success');
+          }
+        } else {
+          // Standard User: save personal layout order in localStorage
+          const existingOrder = Array.isArray(user.customCardOrder) && user.customCardOrder.length
+            ? user.customCardOrder.slice()
+            : state.db.cards.map((c) => c.id);
+          const allIds = state.db.cards.map((c) => c.id);
+          allIds.forEach((id) => {
+            if (!existingOrder.includes(id)) existingOrder.push(id);
+          });
+          const visibleSet = new Set(visibleAfterIds);
+          const slotIndices = [];
+          existingOrder.forEach((id, idx) => {
+            if (visibleSet.has(id)) slotIndices.push(idx);
+          });
+          if (slotIndices.length === visibleAfterIds.length) {
+            slotIndices.forEach((slotIdx, i) => {
+              existingOrder[slotIdx] = visibleAfterIds[i];
+            });
+          }
+          user.customCardOrder = existingOrder;
+          saveLocalDb();
+          renderCategoryPills();
+          if (pinStateChanged) renderCards();
+          showToast('Card positions updated for your view.', 'success');
+        }
+      }
+
+      function initCardPointerDrag(container, cardEl, startEvent) {
+        const cards = Array.from(container.querySelectorAll('.kesco-card'));
+        if (cards.length < 2) return;
+
+        const draggedId = cardEl.getAttribute('data-card-id');
+        const visibleBeforeIds = cards.map((el) => el.getAttribute('data-card-id'));
+        const startX = startEvent.clientX;
+        const startY = startEvent.clientY;
+        const pointerId = startEvent.pointerId;
+
+        let dragStarted = false;
+        let ghost = null;
+        let offsetX = 0;
+        let offsetY = 0;
+        let lastSwapTime = 0;
+        let autoScrollRaf = null;
+        let currentClientX = startX;
+        let currentClientY = startY;
+
+        function startDragVisuals() {
+          dragStarted = true;
+          state.isDraggingCard = true;
+          document.body.classList.add('is-dragging-cards');
+
+          // Reset any active 3D hover transform before measuring
+          cardEl.style.transform = '';
+          const rect = cardEl.getBoundingClientRect();
+          offsetX = startX - rect.left;
+          offsetY = startY - rect.top;
+
+          ghost = cardEl.cloneNode(true);
+          ghost.removeAttribute('data-card-id');
+          ghost.classList.add('drag-ghost-card');
+          ghost.style.width = rect.width + 'px';
+          ghost.style.height = rect.height + 'px';
+          ghost.style.left = rect.left + 'px';
+          ghost.style.top = rect.top + 'px';
+          ghost.style.transform = 'scale(1.035) rotate(1.1deg)';
+          document.body.appendChild(ghost);
+
+          cardEl.classList.add('drag-placeholder');
+
+          function autoScrollLoop() {
+            if (!state.isDraggingCard) return;
+            const edge = 72;
+            const speed = 10;
+            if (currentClientY < edge) {
+              window.scrollBy(0, -speed);
+            } else if (currentClientY > window.innerHeight - edge) {
+              window.scrollBy(0, speed);
+            }
+            autoScrollRaf = requestAnimationFrame(autoScrollLoop);
+          }
+          autoScrollRaf = requestAnimationFrame(autoScrollLoop);
+        }
+
+        function animateFlipReorder(targetEl) {
+          const allCards = Array.from(container.querySelectorAll('.kesco-card'));
+          const dragIdx = allCards.indexOf(cardEl);
+          const targetIdx = allCards.indexOf(targetEl);
+          if (dragIdx < 0 || targetIdx < 0 || dragIdx === targetIdx) return;
+
+          // FIRST: capture rects before DOM change
+          const firstRects = new Map();
+          allCards.forEach((el) => {
+            if (el !== cardEl) {
+              el.style.transition = '';
+              el.style.transform = '';
+              firstRects.set(el, el.getBoundingClientRect());
+            }
+          });
+
+          // Move in DOM (adjacent = exact swap; non-adjacent = smooth slide shift)
+          if (dragIdx < targetIdx) {
+            targetEl.after(cardEl);
+          } else {
+            targetEl.before(cardEl);
+          }
+
+          // LAST, INVERT, PLAY for every displaced sibling card
+          firstRects.forEach((oldRect, el) => {
+            const newRect = el.getBoundingClientRect();
+            const dx = oldRect.left - newRect.left;
+            const dy = oldRect.top - newRect.top;
+            if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
+              el.style.transition = 'none';
+              el.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+              void el.offsetWidth;
+              el.style.transition = 'transform 280ms cubic-bezier(0.22, 1, 0.36, 1)';
+              el.style.transform = 'translate3d(0, 0, 0)';
+              clearTimeout(el._flipCleanupTimer);
+              el._flipCleanupTimer = setTimeout(function () {
+                el.style.transition = '';
+                el.style.transform = '';
+              }, 300);
+            }
+          });
+        }
+
+        function onPointerMove(ev) {
+          if (ev.pointerId !== pointerId) return;
+          currentClientX = ev.clientX;
+          currentClientY = ev.clientY;
+
+          const dist = Math.hypot(ev.clientX - startX, ev.clientY - startY);
+          if (!dragStarted) {
+            if (dist < 6) return;
+            startDragVisuals();
+          }
+
+          if (ev.cancelable) ev.preventDefault();
+
+          if (ghost) {
+            ghost.style.left = (ev.clientX - offsetX) + 'px';
+            ghost.style.top = (ev.clientY - offsetY) + 'px';
+          }
+
+          const now = Date.now();
+          if (now - lastSwapTime < 150) return;
+
+          // Find which sibling card the pointer is over
+          const siblings = Array.from(container.querySelectorAll('.kesco-card'));
+          for (let i = 0; i < siblings.length; i++) {
+            const sib = siblings[i];
+            if (sib === cardEl) continue;
+            const r = sib.getBoundingClientRect();
+            // Slight inset prevents flickering right on card borders
+            const padX = Math.min(14, r.width * 0.1);
+            const padY = Math.min(14, r.height * 0.1);
+            if (
+              ev.clientX >= r.left + padX &&
+              ev.clientX <= r.right - padX &&
+              ev.clientY >= r.top + padY &&
+              ev.clientY <= r.bottom - padY
+            ) {
+              lastSwapTime = now;
+              animateFlipReorder(sib);
+              break;
+            }
+          }
+        }
+
+        function cleanupListeners() {
+          window.removeEventListener('pointermove', onPointerMove, { passive: false });
+          window.removeEventListener('pointerup', onPointerUp);
+          window.removeEventListener('pointercancel', onPointerUp);
+          if (autoScrollRaf) {
+            cancelAnimationFrame(autoScrollRaf);
+            autoScrollRaf = null;
+          }
+        }
+
+        function onPointerUp(ev) {
+          if (ev.pointerId !== pointerId) return;
+          cleanupListeners();
+
+          if (!dragStarted) return;
+
+          state.suppressClickUntil = Date.now() + 350;
+          const finalRect = cardEl.getBoundingClientRect();
+          const visibleAfterIds = Array.from(container.querySelectorAll('.kesco-card')).map((el) =>
+            el.getAttribute('data-card-id')
+          );
+          const orderChanged = visibleAfterIds.join(',') !== visibleBeforeIds.join(',');
+
+          if (ghost) {
+            ghost.classList.add('settling');
+            ghost.style.left = finalRect.left + 'px';
+            ghost.style.top = finalRect.top + 'px';
+            ghost.style.transform = 'scale(1) rotate(0deg)';
+          }
+
+          setTimeout(function () {
+            if (ghost) {
+              ghost.remove();
+              ghost = null;
+            }
+            cardEl.classList.remove('drag-placeholder');
+            document.body.classList.remove('is-dragging-cards');
+            state.isDraggingCard = false;
+
+            if (orderChanged) {
+              persistNewCardOrder(draggedId, visibleBeforeIds, visibleAfterIds);
+            }
+          }, 215);
+        }
+
+        window.addEventListener('pointermove', onPointerMove, { passive: false });
+        window.addEventListener('pointerup', onPointerUp);
+        window.addEventListener('pointercancel', onPointerUp);
+      }
+
       function attachCardInteractions(container) {
         container.querySelectorAll('.kesco-card').forEach((cardEl) => {
           const cardId = cardEl.getAttribute('data-card-id');
 
           cardEl.addEventListener('mousemove', function (e) {
+            if (state.isDraggingCard || state.reorderMode) return;
             const rect = cardEl.getBoundingClientRect();
             const x = e.clientX - rect.left;
             const y = e.clientY - rect.top;
@@ -2541,15 +2962,35 @@
           });
 
           cardEl.addEventListener('mouseleave', function () {
+            if (state.isDraggingCard) return;
             cardEl.style.transform = '';
           });
 
+          cardEl.addEventListener('pointerdown', function (e) {
+            if (e.button !== 0 && e.pointerType === 'mouse') return;
+            const onHandle = Boolean(e.target.closest('.card-drag-handle'));
+            const onActionBtn = Boolean(e.target.closest('button:not(.card-drag-handle)'));
+            if (onActionBtn) return;
+            if (!onHandle && !state.reorderMode) return;
+            e.preventDefault();
+            initCardPointerDrag(container, cardEl, e);
+          });
+
+          const handleBtn = cardEl.querySelector('.card-drag-handle');
+          if (handleBtn) {
+            handleBtn.addEventListener('click', function (e) {
+              e.stopPropagation();
+            });
+          }
+
           cardEl.addEventListener('click', function () {
+            if (state.reorderMode || state.isDraggingCard || Date.now() < state.suppressClickUntil) return;
             openMaskedViewer(cardId);
           });
 
           cardEl.addEventListener('keydown', function (e) {
             if (e.key === 'Enter' || e.key === ' ') {
+              if (state.reorderMode) return;
               e.preventDefault();
               openMaskedViewer(cardId);
             }
@@ -4008,6 +4449,15 @@
           if (compactBtn) compactBtn.classList.remove('bg-white', 'dark:bg-slate-800', 'text-cyan-600', 'dark:text-cyan-400', 'shadow-sm');
           renderCards();
         });
+        on('reorderModeBtn', 'click', function () {
+          setReorderMode(!state.reorderMode);
+          renderCards();
+        });
+        on('reorderDoneInlineBtn', 'click', function () {
+          setReorderMode(false);
+          renderCards();
+        });
+
         on('viewCompactBtn', 'click', function () {
           state.viewMode = 'compact';
           this.classList.add('bg-white', 'dark:bg-slate-800', 'text-cyan-600', 'dark:text-cyan-400', 'shadow-sm');
@@ -4077,6 +4527,10 @@
             }
             closeCustomModal();
             if (state.activeViewerCardId) closeMaskedViewer();
+            if (state.reorderMode && !isCustomModalOpen() && !state.activeViewerCardId) {
+              setReorderMode(false);
+              renderCards();
+            }
           }
         });
 
@@ -4115,4 +4569,4 @@
     })();
   </script>
 </body>
-  </html>
+</html>
