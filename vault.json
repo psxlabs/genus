@@ -1,6 +1,6 @@
 {
   "version": "v8-twotier-livesync",
-  "vaultRevision": 1797331810531,
+  "vaultRevision": 1797332461887,
   "logoDataUrl": null,
   "syncConfig": {
     "enabled": true,
@@ -9,7 +9,7 @@
     "branch": "main",
     "vaultFile": "vault.json",
     "encToken": "enc::sync::5M4fGLVFOo4IVSWW::wBRNHE1xhnoa1MjtzV41oe2oUfAARXo8lynRFcnbQUWXaUfK7SkhLCoPZukqXuTbVlthmrspV0m0J/E0thlKOqsY2/dCFhI5EWoInMvTTIKECDt8ea/WPRsB6o1nVRT+fAb6Ah9hDoidNWZ11A==",
-    "lastSyncedAt": "2026-12-15T10:50:11.766Z"
+    "lastSyncedAt": "2026-12-15T11:01:02.719Z"
   },
   "users": [
     {
@@ -38,12 +38,12 @@
         "card_substation"
       ],
       "pinnedCardIds": [
-        "card_substation",
-        "card_rms_spm"
+        "card_rms_spm",
+        "card_substation"
       ],
       "lastOpenedMap": {
-        "card_substation": "2026-12-15T09:42:44.863Z",
-        "card_rms_spm": "2026-12-15T09:53:24.865Z"
+        "card_substation": "2026-12-15T10:53:36.900Z",
+        "card_rms_spm": "2026-12-15T10:57:13.820Z"
       },
       "createdAt": "2026-12-14T13:15:00.013Z",
       "lastLoginAt": "2026-12-15T10:45:18.755Z"
@@ -132,17 +132,6 @@
   ],
   "cards": [
     {
-      "id": "card_substation",
-      "title": "KESCo Billing Summary Live Dashboard",
-      "description": "Track Billing Performance, Read Sent and Overall Billing Status with Exceptions.",
-      "category": "SPM",
-      "moduleType": "Live Dashboard",
-      "destinationUrl": "enc::v2::cbgomtPJthmzXxmg::u9sIPIII2T1gyB6qCMpXMTNzSuALrGT3l2z0SBzhxaQGkfpYUlcpztMZBUmJ0Su529jnMFLmWqaC4QuD2XlNRXD1qjQFHaGYDG0=",
-      "icon": "activity",
-      "accent": "cyan",
-      "updatedAt": "Updated Just Now"
-    },
-    {
       "id": "card_rms_spm",
       "title": "KESCo RMS vs SPM Gap Analytic Dashboard",
       "description": "Live interactive RMS vs SPM analytical report dashboard with exportable reports, division performance, and real-time operational metrics.",
@@ -152,9 +141,55 @@
       "icon": "activity",
       "accent": "cyan",
       "updatedAt": "Updated Just Now"
+    },
+    {
+      "id": "card_substation",
+      "title": "KESCo Billing Summary Live Dashboard",
+      "description": "Track Billing Performance, Read Sent and Overall Billing Status with Exceptions.",
+      "category": "SPM",
+      "moduleType": "Live Dashboard",
+      "destinationUrl": "enc::v2::cbgomtPJthmzXxmg::u9sIPIII2T1gyB6qCMpXMTNzSuALrGT3l2z0SBzhxaQGkfpYUlcpztMZBUmJ0Su529jnMFLmWqaC4QuD2XlNRXD1qjQFHaGYDG0=",
+      "icon": "activity",
+      "accent": "cyan",
+      "updatedAt": "Updated Just Now"
     }
   ],
   "auditLogs": [
+    {
+      "id": "log_1797332461887_exvl",
+      "timestamp": "2026-12-15T11:01:01.887Z",
+      "actor": "admin",
+      "action": "Reordered dashboard resource cards via drag-and-drop.",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1797332233822_9rg6",
+      "timestamp": "2026-12-15T10:57:13.822Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"KESCo RMS vs SPM Gap Analytic Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1797332179512_gyzi",
+      "timestamp": "2026-12-15T10:56:19.512Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"KESCo RMS vs SPM Gap Analytic Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1797332030958_a49w",
+      "timestamp": "2026-12-15T10:53:50.958Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"KESCo RMS vs SPM Gap Analytic Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1797332016905_tjim",
+      "timestamp": "2026-12-15T10:53:36.905Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"KESCo Billing Summary Live Dashboard\".",
+      "severity": "INFO"
+    },
     {
       "id": "log_1797331810531_294m",
       "timestamp": "2026-12-15T10:50:10.531Z",
