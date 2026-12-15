@@ -1,6 +1,6 @@
 {
   "version": "v8-twotier-livesync",
-  "vaultRevision": 1797331269796,
+  "vaultRevision": 1797331340933,
   "logoDataUrl": null,
   "syncConfig": {
     "enabled": true,
@@ -9,7 +9,7 @@
     "branch": "main",
     "vaultFile": "vault.json",
     "encToken": "enc::sync::5M4fGLVFOo4IVSWW::wBRNHE1xhnoa1MjtzV41oe2oUfAARXo8lynRFcnbQUWXaUfK7SkhLCoPZukqXuTbVlthmrspV0m0J/E0thlKOqsY2/dCFhI5EWoInMvTTIKECDt8ea/WPRsB6o1nVRT+fAb6Ah9hDoidNWZ11A==",
-    "lastSyncedAt": "2026-12-15T10:41:10.821Z"
+    "lastSyncedAt": "2026-12-15T10:42:21.812Z"
   },
   "users": [
     {
@@ -98,29 +98,6 @@
       "pinnedCardIds": [],
       "lastOpenedMap": {},
       "createdAt": "2026-12-14T13:19:11.493Z"
-    },
-    {
-      "id": "nadeem",
-      "name": "Mohd. Nadeem",
-      "role": "USER",
-      "passwordHash": "pbkdf2$210000$NrHfVUWun2sMXXjaNHOFkA==$4/4qDi1YKddL5czY3AcNPJyqdI0owIGNkNQjrD7NpoA=",
-      "wrappedMasterKey": {
-        "alg": "PBKDF2-SHA256-AES256GCM",
-        "iter": 210000,
-        "salt": "2LHZFDTJIGJsoNmCXyOLJw==",
-        "iv": "/Dwn2lfbI/tNiaHb",
-        "ct": "U3I5FBrU/Akms4LEc/yrfkl0Diqy4NhUe5bJnpDax4FrccZgAE5l3GdEpJKycwor"
-      },
-      "wrappedAdminSyncKey": null,
-      "failedAttempts": 0,
-      "isLocked": false,
-      "allowedCardIds": [
-        "card_rms_spm",
-        "card_substation"
-      ],
-      "pinnedCardIds": [],
-      "lastOpenedMap": {},
-      "createdAt": "2026-12-15T10:41:09.796Z"
     }
   ],
   "cards": [
@@ -148,6 +125,13 @@
     }
   ],
   "auditLogs": [
+    {
+      "id": "log_1797331340933_f2cm",
+      "timestamp": "2026-12-15T10:42:20.933Z",
+      "actor": "admin",
+      "action": "Removed user account \"nadeem\".",
+      "severity": "WARNING"
+    },
     {
       "id": "log_1797331269796_j1rm",
       "timestamp": "2026-12-15T10:41:09.796Z",
