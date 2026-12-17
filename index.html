@@ -1043,7 +1043,7 @@
 
       function detectHostDirectoryDefaults() {
         let namespace = 'psxlabs';
-        let space = 'kesco';
+        let space = 'genus';
         try {
           const host = window.location.hostname || '';
           const pathParts = (window.location.pathname || '').split('/').filter(Boolean);
@@ -1501,7 +1501,7 @@
         db: {
           vaultRevision: 0,
           logoDataUrl: null,
-          syncConfig: { enabled: false, namespace: 'psxlabs', space: 'kesco', branch: 'main', vaultFile: 'vault.json', encToken: '', lastSyncedAt: null },
+          syncConfig: { enabled: false, namespace: 'psxlabs', space: 'genus', branch: 'main', vaultFile: 'vault.json', encToken: '', lastSyncedAt: null },
           users: [],
           cards: [],
           auditLogs: [],
@@ -1541,14 +1541,23 @@
       function normalizeDbObject(rawObj) {
         const detected = detectHostDirectoryDefaults();
         const sc = rawObj.syncConfig || {};
+        const resolvedNamespace = (sc.namespace || sc.owner || detected.namespace || '').trim();
+        let resolvedSpace = (sc.space || sc.repo || detected.space || '').trim();
+        if (
+          resolvedNamespace.toLowerCase() === 'psxlabs' &&
+          resolvedSpace.toLowerCase() === 'kesco' &&
+          detected.space.toLowerCase() === 'genus'
+        ) {
+          resolvedSpace = 'genus';
+        }
         return {
           version: 'v8-twotier-livesync',
           vaultRevision: Number(rawObj.vaultRevision || 0),
           logoDataUrl: rawObj.logoDataUrl || rawObj.embeddedLogoDataUrl || null,
           syncConfig: {
             enabled: Boolean(sc.enabled),
-            namespace: (sc.namespace || sc.owner || detected.namespace || '').trim(),
-            space: (sc.space || sc.repo || detected.space || '').trim(),
+            namespace: resolvedNamespace,
+            space: resolvedSpace,
             branch: (sc.branch || detected.branch || 'main').trim() || 'main',
             vaultFile: (sc.vaultFile || sc.filePath || detected.vaultFile || 'vault.json').trim().replace(/^\/+/, '') || 'vault.json',
             encToken: sc.encToken || sc.encryptedToken || '',
@@ -4222,7 +4231,7 @@
                   </div>
                   <div>
                     <label class="block text-xs font-semibold text-slate-500 mb-1">Directory Space *</label>
-                    <input id="syncSpaceInput" type="text" required value="${escapeHtml(effectiveSpace)}" placeholder="e.g. kesco"
+                    <input id="syncSpaceInput" type="text" required value="${escapeHtml(effectiveSpace)}" placeholder="e.g. genus"
                       class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs font-mono" />
                   </div>
                   <div>
