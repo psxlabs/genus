@@ -9,7 +9,7 @@
     "branch": "main",
     "vaultFile": "vault.json",
     "encToken": "enc::sync::5M4fGLVFOo4IVSWW::wBRNHE1xhnoa1MjtzV41oe2oUfAARXo8lynRFcnbQUWXaUfK7SkhLCoPZukqXuTbVlthmrspV0m0J/E0thlKOqsY2/dCFhI5EWoInMvTTIKECDt8ea/WPRsB6o1nVRT+fAb6Ah9hDoidNWZ11A==",
-    "lastSyncedAt": "2026-12-17T05:17:49.274Z"
+    "lastSyncedAt": "2026-12-17T05:39:32.097Z"
   },
   "users": [
     {
@@ -46,7 +46,7 @@
         "card_rms_spm": "2026-12-17T05:16:35.123Z"
       },
       "createdAt": "2026-12-14T13:15:00.013Z",
-      "lastLoginAt": "2026-12-17T05:09:25.797Z"
+      "lastLoginAt": "2026-12-17T05:39:16.649Z"
     },
     {
       "id": "shweta",
@@ -156,6 +156,20 @@
     }
   ],
   "auditLogs": [
+    {
+      "id": "log_1797485956649_x36u",
+      "timestamp": "2026-12-17T05:39:16.649Z",
+      "actor": "admin",
+      "action": "Authenticated & unlocked Two-Tier AES-256-GCM keys (Vault + Admin Sync).",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1797484800540_3t8f",
+      "timestamp": "2026-12-17T05:20:00.540Z",
+      "actor": "admin",
+      "action": "Authenticated & unlocked Two-Tier AES-256-GCM keys (Vault + Admin Sync).",
+      "severity": "SUCCESS"
+    },
     {
       "id": "log_1797484668254_7auh",
       "timestamp": "2026-12-17T05:17:48.254Z",
@@ -841,20 +855,6 @@
       "actor": "admin",
       "action": "Removed user account \"shweta\".",
       "severity": "WARNING"
-    },
-    {
-      "id": "log_1797254297836_x4xx",
-      "timestamp": "2026-12-14T13:18:17.836Z",
-      "actor": "admin",
-      "action": "Created user \"shweta\" (USER).",
-      "severity": "SUCCESS"
-    },
-    {
-      "id": "log_1797254231495_komd",
-      "timestamp": "2026-12-14T13:17:11.495Z",
-      "actor": "admin",
-      "action": "Authenticated & unlocked Two-Tier AES-256-GCM keys (Vault + Admin Sync).",
-      "severity": "SUCCESS"
     }
   ]
 }
