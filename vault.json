@@ -1,15 +1,15 @@
 {
   "version": "v8-twotier-livesync",
-  "vaultRevision": 1797484668254,
+  "vaultRevision": 1797665770314,
   "logoDataUrl": null,
   "syncConfig": {
     "enabled": true,
     "namespace": "psxlabs",
-    "space": "kesco",
+    "space": "genus",
     "branch": "main",
     "vaultFile": "vault.json",
     "encToken": "enc::sync::5M4fGLVFOo4IVSWW::wBRNHE1xhnoa1MjtzV41oe2oUfAARXo8lynRFcnbQUWXaUfK7SkhLCoPZukqXuTbVlthmrspV0m0J/E0thlKOqsY2/dCFhI5EWoInMvTTIKECDt8ea/WPRsB6o1nVRT+fAb6Ah9hDoidNWZ11A==",
-    "lastSyncedAt": "2026-12-17T05:39:32.097Z"
+    "lastSyncedAt": "2026-12-19T07:36:11.226Z"
   },
   "users": [
     {
@@ -43,10 +43,10 @@
       ],
       "lastOpenedMap": {
         "card_substation": "2026-12-16T12:43:47.973Z",
-        "card_rms_spm": "2026-12-17T05:16:35.123Z"
+        "card_rms_spm": "2026-12-18T04:21:40.400Z"
       },
       "createdAt": "2026-12-14T13:15:00.013Z",
-      "lastLoginAt": "2026-12-17T05:39:16.649Z"
+      "lastLoginAt": "2026-12-19T07:34:22.563Z"
     },
     {
       "id": "shweta",
@@ -133,6 +133,17 @@
   ],
   "cards": [
     {
+      "id": "card_1797665770313",
+      "title": "WFM FACTORY FILE INTEGRATIONS",
+      "description": "WFM FACTORY FILE INTEGRATIONS",
+      "destinationUrl": "enc::v2::nfHvYRiykgN92LVH::62lYUxDVLZJamg7u+9rz9o5zSkL6wkQnU2dIhd1MHdG6BRWKL6X4GLy6ANcV8AULuUIrGoUSbSVH2+NCpz3CVOGDbA==",
+      "category": "WFM",
+      "moduleType": "Web Workspace",
+      "accent": "emerald",
+      "icon": "activity",
+      "updatedAt": "Updated Just Now"
+    },
+    {
       "id": "card_substation",
       "title": "KESCo Billing Summary Live Dashboard",
       "description": "Track Billing Performance, Read Sent and Overall Billing Status with Exceptions.",
@@ -156,6 +167,48 @@
     }
   ],
   "auditLogs": [
+    {
+      "id": "log_1797665770314_zc4m",
+      "timestamp": "2026-12-19T07:36:10.314Z",
+      "actor": "admin",
+      "action": "Encrypted & added new card \"WFM FACTORY FILE INTEGRATIONS\" to vault.",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1797665662564_mc97",
+      "timestamp": "2026-12-19T07:34:22.564Z",
+      "actor": "admin",
+      "action": "Authenticated & unlocked Two-Tier AES-256-GCM keys (Vault + Admin Sync).",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1797567700404_qo5n",
+      "timestamp": "2026-12-18T04:21:40.404Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"KESCo RMS vs SPM Gap Analytic Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1797567693536_v4kc",
+      "timestamp": "2026-12-18T04:21:33.536Z",
+      "actor": "admin",
+      "action": "Authenticated & unlocked Two-Tier AES-256-GCM keys (Vault + Admin Sync).",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1797504960224_w2wq",
+      "timestamp": "2026-12-17T10:56:00.224Z",
+      "actor": "admin",
+      "action": "Authenticated & unlocked Two-Tier AES-256-GCM keys (Vault + Admin Sync).",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1797486304707_ktoh",
+      "timestamp": "2026-12-17T05:45:04.707Z",
+      "actor": "admin",
+      "action": "Authenticated & unlocked Two-Tier AES-256-GCM keys (Vault + Admin Sync).",
+      "severity": "SUCCESS"
+    },
     {
       "id": "log_1797485956649_x36u",
       "timestamp": "2026-12-17T05:39:16.649Z",
@@ -812,48 +865,6 @@
       "timestamp": "2026-12-14T13:32:31.420Z",
       "actor": "admin",
       "action": "Deleted resource card \"Outage SLA & Restoration Command\".",
-      "severity": "WARNING"
-    },
-    {
-      "id": "log_1797255149353_vbgu",
-      "timestamp": "2026-12-14T13:32:29.353Z",
-      "actor": "admin",
-      "action": "Deleted resource card \"KESCo × Genus Smart Meter Rollout\".",
-      "severity": "WARNING"
-    },
-    {
-      "id": "log_1797255107994_xwfi",
-      "timestamp": "2026-12-14T13:31:47.994Z",
-      "actor": "admin",
-      "action": "Updated embedded brand logo.",
-      "severity": "SUCCESS"
-    },
-    {
-      "id": "log_1797255094708_xyjj",
-      "timestamp": "2026-12-14T13:31:34.708Z",
-      "actor": "admin",
-      "action": "Configured & enabled Directory Live Sync (psxlabs/kesco/vault.json).",
-      "severity": "SUCCESS"
-    },
-    {
-      "id": "log_1797254351493_jsx1",
-      "timestamp": "2026-12-14T13:19:11.493Z",
-      "actor": "admin",
-      "action": "Created user \"sumit\" (USER).",
-      "severity": "SUCCESS"
-    },
-    {
-      "id": "log_1797254315575_xngf",
-      "timestamp": "2026-12-14T13:18:35.575Z",
-      "actor": "admin",
-      "action": "Created user \"shweta\" (ADMIN).",
-      "severity": "SUCCESS"
-    },
-    {
-      "id": "log_1797254307364_qp4o",
-      "timestamp": "2026-12-14T13:18:27.364Z",
-      "actor": "admin",
-      "action": "Removed user account \"shweta\".",
       "severity": "WARNING"
     }
   ]
