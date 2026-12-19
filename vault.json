@@ -1,6 +1,6 @@
 {
   "version": "v8-twotier-livesync",
-  "vaultRevision": 1797665976778,
+  "vaultRevision": 1797666008713,
   "logoDataUrl": null,
   "syncConfig": {
     "enabled": true,
@@ -9,7 +9,7 @@
     "branch": "main",
     "vaultFile": "vault.json",
     "encToken": "enc::sync::5M4fGLVFOo4IVSWW::wBRNHE1xhnoa1MjtzV41oe2oUfAARXo8lynRFcnbQUWXaUfK7SkhLCoPZukqXuTbVlthmrspV0m0J/E0thlKOqsY2/dCFhI5EWoInMvTTIKECDt8ea/WPRsB6o1nVRT+fAb6Ah9hDoidNWZ11A==",
-    "lastSyncedAt": "2026-12-19T07:39:37.469Z"
+    "lastSyncedAt": "2026-12-19T07:40:09.412Z"
   },
   "users": [
     {
@@ -45,7 +45,8 @@
         "card_substation": "2026-12-16T12:43:47.973Z",
         "card_rms_spm": "2026-12-18T04:21:40.400Z",
         "card_1797665770313": "2026-12-19T07:36:18.916Z",
-        "card_1797665911505": "2026-12-19T07:38:38.133Z"
+        "card_1797665911505": "2026-12-19T07:38:38.133Z",
+        "card_1797665976778": "2026-12-19T07:39:41.267Z"
       },
       "createdAt": "2026-12-14T13:15:00.013Z",
       "lastLoginAt": "2026-12-19T07:34:22.563Z"
@@ -135,17 +136,6 @@
   ],
   "cards": [
     {
-      "id": "card_1797665976778",
-      "title": "wfm",
-      "description": "wfm",
-      "destinationUrl": "enc::v2::YVnrqACNKxdx2NJn::fFXd3jIOFJeGcPctAtgrXfyblYaItzekmDmrf9+7bk4D47p6l1DohkwFZDZZjEk=",
-      "category": "wfm",
-      "moduleType": "Web Workspace",
-      "accent": "cyan",
-      "icon": "activity",
-      "updatedAt": "Updated Just Now"
-    },
-    {
       "id": "card_substation",
       "title": "KESCo Billing Summary Live Dashboard",
       "description": "Track Billing Performance, Read Sent and Overall Billing Status with Exceptions.",
@@ -169,6 +159,20 @@
     }
   ],
   "auditLogs": [
+    {
+      "id": "log_1797666008713_wbxy",
+      "timestamp": "2026-12-19T07:40:08.713Z",
+      "actor": "admin",
+      "action": "Deleted resource card \"wfm\".",
+      "severity": "WARNING"
+    },
+    {
+      "id": "log_1797665981274_08iz",
+      "timestamp": "2026-12-19T07:39:41.274Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"wfm\".",
+      "severity": "INFO"
+    },
     {
       "id": "log_1797665976778_hxgi",
       "timestamp": "2026-12-19T07:39:36.778Z",
@@ -853,20 +857,6 @@
       "timestamp": "2026-12-14T19:31:52.451Z",
       "actor": "admin",
       "action": "Reset brand logo to default.",
-      "severity": "INFO"
-    },
-    {
-      "id": "log_1797255330912_9pyz",
-      "timestamp": "2026-12-14T13:35:30.912Z",
-      "actor": "admin",
-      "action": "Encrypted & updated masked card \"Billing Summary Live Dashboard\".",
-      "severity": "INFO"
-    },
-    {
-      "id": "log_1797255292489_hd0d",
-      "timestamp": "2026-12-14T13:34:52.489Z",
-      "actor": "admin",
-      "action": "Encrypted & updated masked card \"Substation Load & Feeder Telemetry\".",
       "severity": "INFO"
     }
   ]
