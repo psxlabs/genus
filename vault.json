@@ -1,6 +1,6 @@
 {
   "version": "v8-twotier-livesync",
-  "vaultRevision": 1797666008713,
+  "vaultRevision": 1797696380674,
   "logoDataUrl": null,
   "syncConfig": {
     "enabled": true,
@@ -9,7 +9,7 @@
     "branch": "main",
     "vaultFile": "vault.json",
     "encToken": "enc::sync::5M4fGLVFOo4IVSWW::wBRNHE1xhnoa1MjtzV41oe2oUfAARXo8lynRFcnbQUWXaUfK7SkhLCoPZukqXuTbVlthmrspV0m0J/E0thlKOqsY2/dCFhI5EWoInMvTTIKECDt8ea/WPRsB6o1nVRT+fAb6Ah9hDoidNWZ11A==",
-    "lastSyncedAt": "2026-12-19T07:40:09.412Z"
+    "lastSyncedAt": "2026-12-19T16:06:21.490Z"
   },
   "users": [
     {
@@ -43,13 +43,13 @@
       ],
       "lastOpenedMap": {
         "card_substation": "2026-12-16T12:43:47.973Z",
-        "card_rms_spm": "2026-12-18T04:21:40.400Z",
+        "card_rms_spm": "2026-12-19T16:02:44.997Z",
         "card_1797665770313": "2026-12-19T07:36:18.916Z",
         "card_1797665911505": "2026-12-19T07:38:38.133Z",
         "card_1797665976778": "2026-12-19T07:39:41.267Z"
       },
       "createdAt": "2026-12-14T13:15:00.013Z",
-      "lastLoginAt": "2026-12-19T07:34:22.563Z"
+      "lastLoginAt": "2026-12-19T16:05:44.597Z"
     },
     {
       "id": "shweta",
@@ -136,6 +136,17 @@
   ],
   "cards": [
     {
+      "id": "card_1797696380674",
+      "title": "apply online",
+      "description": "Sarkari result",
+      "destinationUrl": "enc::v2::AllYnOzcybjxj4cP::TLb900tIkZF3tvV4pKncLURqHtdQ5O+SFCNfG9TkC8w07rcY8XxnNbs=",
+      "category": "Grid Operations",
+      "moduleType": "Analytics Portal",
+      "accent": "cyan",
+      "icon": "bar-chart-2",
+      "updatedAt": "Updated Just Now"
+    },
+    {
       "id": "card_substation",
       "title": "KESCo Billing Summary Live Dashboard",
       "description": "Track Billing Performance, Read Sent and Overall Billing Status with Exceptions.",
@@ -159,6 +170,41 @@
     }
   ],
   "auditLogs": [
+    {
+      "id": "log_1797696380674_a4y8",
+      "timestamp": "2026-12-19T16:06:20.674Z",
+      "actor": "admin",
+      "action": "Encrypted & added new card \"apply online\" to vault.",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1797696344597_n2r6",
+      "timestamp": "2026-12-19T16:05:44.597Z",
+      "actor": "admin",
+      "action": "Authenticated & unlocked Two-Tier AES-256-GCM keys (Vault + Admin Sync).",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1797696165001_s8bs",
+      "timestamp": "2026-12-19T16:02:45.001Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"KESCo RMS vs SPM Gap Analytic Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1797696162217_l1ju",
+      "timestamp": "2026-12-19T16:02:42.217Z",
+      "actor": "admin",
+      "action": "Authenticated & unlocked Two-Tier AES-256-GCM keys (Vault + Admin Sync).",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1797690534041_yohe",
+      "timestamp": "2026-12-19T14:28:54.041Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"KESCo RMS vs SPM Gap Analytic Dashboard\".",
+      "severity": "INFO"
+    },
     {
       "id": "log_1797666008713_wbxy",
       "timestamp": "2026-12-19T07:40:08.713Z",
@@ -822,41 +868,6 @@
       "timestamp": "2026-12-14T19:50:22.062Z",
       "actor": "admin",
       "action": "Encrypted & updated masked card \"Billing Summary Live Dashboard\".",
-      "severity": "INFO"
-    },
-    {
-      "id": "log_1797277807426_qxw8",
-      "timestamp": "2026-12-14T19:50:07.426Z",
-      "actor": "admin",
-      "action": "Encrypted & updated masked card \"Billing Summary Live Dashboard\".",
-      "severity": "INFO"
-    },
-    {
-      "id": "log_1797277730265_j6nb",
-      "timestamp": "2026-12-14T19:48:50.265Z",
-      "actor": "admin",
-      "action": "Reset password & re-wrapped keys for \"admin\".",
-      "severity": "SUCCESS"
-    },
-    {
-      "id": "log_1797277549234_ii5g",
-      "timestamp": "2026-12-14T19:45:49.234Z",
-      "actor": "admin",
-      "action": "Removed user account \"op_kanpur1\".",
-      "severity": "WARNING"
-    },
-    {
-      "id": "log_1797277544741_aqy2",
-      "timestamp": "2026-12-14T19:45:44.741Z",
-      "actor": "admin",
-      "action": "Removed user account \"auditor_01\".",
-      "severity": "WARNING"
-    },
-    {
-      "id": "log_1797276712451_prji",
-      "timestamp": "2026-12-14T19:31:52.451Z",
-      "actor": "admin",
-      "action": "Reset brand logo to default.",
       "severity": "INFO"
     }
   ]
