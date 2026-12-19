@@ -1,6 +1,6 @@
 {
   "version": "v8-twotier-livesync",
-  "vaultRevision": 1797665770314,
+  "vaultRevision": 1797665812559,
   "logoDataUrl": null,
   "syncConfig": {
     "enabled": true,
@@ -9,7 +9,7 @@
     "branch": "main",
     "vaultFile": "vault.json",
     "encToken": "enc::sync::5M4fGLVFOo4IVSWW::wBRNHE1xhnoa1MjtzV41oe2oUfAARXo8lynRFcnbQUWXaUfK7SkhLCoPZukqXuTbVlthmrspV0m0J/E0thlKOqsY2/dCFhI5EWoInMvTTIKECDt8ea/WPRsB6o1nVRT+fAb6Ah9hDoidNWZ11A==",
-    "lastSyncedAt": "2026-12-19T07:36:11.226Z"
+    "lastSyncedAt": "2026-12-19T07:36:53.238Z"
   },
   "users": [
     {
@@ -43,7 +43,8 @@
       ],
       "lastOpenedMap": {
         "card_substation": "2026-12-16T12:43:47.973Z",
-        "card_rms_spm": "2026-12-18T04:21:40.400Z"
+        "card_rms_spm": "2026-12-18T04:21:40.400Z",
+        "card_1797665770313": "2026-12-19T07:36:18.916Z"
       },
       "createdAt": "2026-12-14T13:15:00.013Z",
       "lastLoginAt": "2026-12-19T07:34:22.563Z"
@@ -133,17 +134,6 @@
   ],
   "cards": [
     {
-      "id": "card_1797665770313",
-      "title": "WFM FACTORY FILE INTEGRATIONS",
-      "description": "WFM FACTORY FILE INTEGRATIONS",
-      "destinationUrl": "enc::v2::nfHvYRiykgN92LVH::62lYUxDVLZJamg7u+9rz9o5zSkL6wkQnU2dIhd1MHdG6BRWKL6X4GLy6ANcV8AULuUIrGoUSbSVH2+NCpz3CVOGDbA==",
-      "category": "WFM",
-      "moduleType": "Web Workspace",
-      "accent": "emerald",
-      "icon": "activity",
-      "updatedAt": "Updated Just Now"
-    },
-    {
       "id": "card_substation",
       "title": "KESCo Billing Summary Live Dashboard",
       "description": "Track Billing Performance, Read Sent and Overall Billing Status with Exceptions.",
@@ -167,6 +157,20 @@
     }
   ],
   "auditLogs": [
+    {
+      "id": "log_1797665812559_q6bk",
+      "timestamp": "2026-12-19T07:36:52.559Z",
+      "actor": "admin",
+      "action": "Deleted resource card \"WFM FACTORY FILE INTEGRATIONS\".",
+      "severity": "WARNING"
+    },
+    {
+      "id": "log_1797665778921_dx5p",
+      "timestamp": "2026-12-19T07:36:18.921Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"WFM FACTORY FILE INTEGRATIONS\".",
+      "severity": "INFO"
+    },
     {
       "id": "log_1797665770314_zc4m",
       "timestamp": "2026-12-19T07:36:10.314Z",
@@ -851,20 +855,6 @@
       "timestamp": "2026-12-14T13:32:35.010Z",
       "actor": "admin",
       "action": "Deleted resource card \"Transformer & Store Inventory Vault\".",
-      "severity": "WARNING"
-    },
-    {
-      "id": "log_1797255153269_ciu6",
-      "timestamp": "2026-12-14T13:32:33.269Z",
-      "actor": "admin",
-      "action": "Deleted resource card \"Revenue Collection & Billing Audit\".",
-      "severity": "WARNING"
-    },
-    {
-      "id": "log_1797255151420_6msc",
-      "timestamp": "2026-12-14T13:32:31.420Z",
-      "actor": "admin",
-      "action": "Deleted resource card \"Outage SLA & Restoration Command\".",
       "severity": "WARNING"
     }
   ]
