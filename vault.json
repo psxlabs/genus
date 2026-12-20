@@ -1,6 +1,6 @@
 {
   "version": "v8-twotier-livesync",
-  "vaultRevision": 1797696380674,
+  "vaultRevision": 1797776056783,
   "logoDataUrl": null,
   "syncConfig": {
     "enabled": true,
@@ -9,7 +9,7 @@
     "branch": "main",
     "vaultFile": "vault.json",
     "encToken": "enc::sync::5M4fGLVFOo4IVSWW::wBRNHE1xhnoa1MjtzV41oe2oUfAARXo8lynRFcnbQUWXaUfK7SkhLCoPZukqXuTbVlthmrspV0m0J/E0thlKOqsY2/dCFhI5EWoInMvTTIKECDt8ea/WPRsB6o1nVRT+fAb6Ah9hDoidNWZ11A==",
-    "lastSyncedAt": "2026-12-19T16:06:21.490Z"
+    "lastSyncedAt": "2026-12-20T14:14:17.478Z"
   },
   "users": [
     {
@@ -46,7 +46,8 @@
         "card_rms_spm": "2026-12-19T16:02:44.997Z",
         "card_1797665770313": "2026-12-19T07:36:18.916Z",
         "card_1797665911505": "2026-12-19T07:38:38.133Z",
-        "card_1797665976778": "2026-12-19T07:39:41.267Z"
+        "card_1797665976778": "2026-12-19T07:39:41.267Z",
+        "card_1797696380674": "2026-12-20T14:14:02.755Z"
       },
       "createdAt": "2026-12-14T13:15:00.013Z",
       "lastLoginAt": "2026-12-19T16:05:44.597Z"
@@ -136,17 +137,6 @@
   ],
   "cards": [
     {
-      "id": "card_1797696380674",
-      "title": "apply online",
-      "description": "Sarkari result",
-      "destinationUrl": "enc::v2::AllYnOzcybjxj4cP::TLb900tIkZF3tvV4pKncLURqHtdQ5O+SFCNfG9TkC8w07rcY8XxnNbs=",
-      "category": "Grid Operations",
-      "moduleType": "Analytics Portal",
-      "accent": "cyan",
-      "icon": "bar-chart-2",
-      "updatedAt": "Updated Just Now"
-    },
-    {
       "id": "card_substation",
       "title": "KESCo Billing Summary Live Dashboard",
       "description": "Track Billing Performance, Read Sent and Overall Billing Status with Exceptions.",
@@ -170,6 +160,27 @@
     }
   ],
   "auditLogs": [
+    {
+      "id": "log_1797776056783_9xrg",
+      "timestamp": "2026-12-20T14:14:16.783Z",
+      "actor": "admin",
+      "action": "Deleted resource card \"apply online\".",
+      "severity": "WARNING"
+    },
+    {
+      "id": "log_1797776042760_94z4",
+      "timestamp": "2026-12-20T14:14:02.760Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"apply online\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1797696389837_uu2d",
+      "timestamp": "2026-12-19T16:06:29.837Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"apply online\".",
+      "severity": "INFO"
+    },
     {
       "id": "log_1797696380674_a4y8",
       "timestamp": "2026-12-19T16:06:20.674Z",
@@ -847,27 +858,6 @@
       "timestamp": "2026-12-14T19:51:48.636Z",
       "actor": "admin",
       "action": "Encrypted & updated masked card \"KESCo RMS vs SPM Report Dashboard\".",
-      "severity": "INFO"
-    },
-    {
-      "id": "log_1797277879102_kgkp",
-      "timestamp": "2026-12-14T19:51:19.102Z",
-      "actor": "admin",
-      "action": "Encrypted & updated masked card \"KESCo RMS vs SPM Gap Analytic Dashboard\".",
-      "severity": "INFO"
-    },
-    {
-      "id": "log_1797277835423_fk5s",
-      "timestamp": "2026-12-14T19:50:35.423Z",
-      "actor": "admin",
-      "action": "Encrypted & updated masked card \"Billing Summary Live Dashboard\".",
-      "severity": "INFO"
-    },
-    {
-      "id": "log_1797277822062_xttp",
-      "timestamp": "2026-12-14T19:50:22.062Z",
-      "actor": "admin",
-      "action": "Encrypted & updated masked card \"Billing Summary Live Dashboard\".",
       "severity": "INFO"
     }
   ]
