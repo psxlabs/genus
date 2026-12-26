@@ -1,6 +1,6 @@
 {
   "version": "v8-twotier-livesync",
-  "vaultRevision": 1798258328816,
+  "vaultRevision": 1798258465287,
   "logoDataUrl": null,
   "syncConfig": {
     "enabled": true,
@@ -9,7 +9,7 @@
     "branch": "main",
     "vaultFile": "vault.json",
     "encToken": "enc::sync::5M4fGLVFOo4IVSWW::wBRNHE1xhnoa1MjtzV41oe2oUfAARXo8lynRFcnbQUWXaUfK7SkhLCoPZukqXuTbVlthmrspV0m0J/E0thlKOqsY2/dCFhI5EWoInMvTTIKECDt8ea/WPRsB6o1nVRT+fAb6Ah9hDoidNWZ11A==",
-    "lastSyncedAt": "2026-12-26T04:12:09.771Z"
+    "lastSyncedAt": "2026-12-26T04:14:26.080Z"
   },
   "users": [
     {
@@ -47,7 +47,8 @@
         "card_1797665770313": "2026-12-19T07:36:18.916Z",
         "card_1797665911505": "2026-12-19T07:38:38.133Z",
         "card_1797665976778": "2026-12-19T07:39:41.267Z",
-        "card_1797696380674": "2026-12-20T14:14:02.755Z"
+        "card_1797696380674": "2026-12-20T14:14:02.755Z",
+        "card_1798258328816": "2026-12-26T04:12:18.721Z"
       },
       "createdAt": "2026-12-14T13:15:00.013Z",
       "lastLoginAt": "2026-12-26T04:10:58.934Z"
@@ -137,17 +138,6 @@
   ],
   "cards": [
     {
-      "id": "card_1798258328816",
-      "title": "MDM",
-      "description": "MDM UI Urja +",
-      "destinationUrl": "enc::v2::d/yNEQSv6+VLoaN5::eDGn3dIkBlla+E8u64Pb86/X+eLhmZfvBhSn2Z4Q+LuC1abOP7cOD6CN",
-      "category": "MDM Urja+",
-      "moduleType": "Web Workspace",
-      "accent": "indigo",
-      "icon": "cpu",
-      "updatedAt": "Updated Just Now"
-    },
-    {
       "id": "card_substation",
       "title": "KESCo Billing Summary Live Dashboard",
       "description": "Track Billing Performance, Read Sent and Overall Billing Status with Exceptions.",
@@ -171,6 +161,20 @@
     }
   ],
   "auditLogs": [
+    {
+      "id": "log_1798258465287_99sy",
+      "timestamp": "2026-12-26T04:14:25.287Z",
+      "actor": "admin",
+      "action": "Deleted resource card \"MDM\".",
+      "severity": "WARNING"
+    },
+    {
+      "id": "log_1798258338726_hgmw",
+      "timestamp": "2026-12-26T04:12:18.726Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"MDM\".",
+      "severity": "INFO"
+    },
     {
       "id": "log_1798258328816_lq7e",
       "timestamp": "2026-12-26T04:12:08.816Z",
