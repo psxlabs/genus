@@ -1,6 +1,6 @@
 {
   "version": "v8-twotier-livesync",
-  "vaultRevision": 1798277300379,
+  "vaultRevision": 1798277608447,
   "logoDataUrl": null,
   "syncConfig": {
     "enabled": true,
@@ -9,7 +9,7 @@
     "branch": "main",
     "vaultFile": "vault.json",
     "encToken": "enc::sync::5M4fGLVFOo4IVSWW::wBRNHE1xhnoa1MjtzV41oe2oUfAARXo8lynRFcnbQUWXaUfK7SkhLCoPZukqXuTbVlthmrspV0m0J/E0thlKOqsY2/dCFhI5EWoInMvTTIKECDt8ea/WPRsB6o1nVRT+fAb6Ah9hDoidNWZ11A==",
-    "lastSyncedAt": "2026-12-26T09:28:21.739Z"
+    "lastSyncedAt": "2026-12-26T09:33:29.435Z"
   },
   "users": [
     {
@@ -48,7 +48,8 @@
         "card_1797665911505": "2026-12-19T07:38:38.133Z",
         "card_1797665976778": "2026-12-19T07:39:41.267Z",
         "card_1797696380674": "2026-12-20T14:14:02.755Z",
-        "card_1798258328816": "2026-12-26T04:12:18.721Z"
+        "card_1798258328816": "2026-12-26T04:12:18.721Z",
+        "card_1798277300344": "2026-12-26T09:28:36.134Z"
       },
       "createdAt": "2026-12-14T13:15:00.013Z",
       "lastLoginAt": "2026-12-26T04:10:58.934Z"
@@ -134,6 +135,30 @@
       "pinnedCardIds": [],
       "lastOpenedMap": {},
       "createdAt": "2026-12-15T10:50:10.531Z"
+    },
+    {
+      "id": "deepak",
+      "name": "Deepak Shukla",
+      "role": "USER",
+      "passwordHash": "pbkdf2$210000$0fRG/ZmZLW2DXTK98wMRjQ==$XglS5H309PrRpY+KEG/aO1i+aXJB6cK3pk+7zH3Y6so=",
+      "wrappedMasterKey": {
+        "alg": "PBKDF2-SHA256-AES256GCM",
+        "iter": 210000,
+        "salt": "dKOVFhl/SbDMZsMjSvvnrQ==",
+        "iv": "ENEdrAg83HkpR8xB",
+        "ct": "A0zpLpOdiHvG6OA3RlFLiPq5uoOWVlijlmb2vNRWf+YF9uIIDSPNYjIpDaMdHOzM"
+      },
+      "wrappedAdminSyncKey": null,
+      "failedAttempts": 0,
+      "isLocked": false,
+      "allowedCardIds": [
+        "card_1798277300344",
+        "card_substation",
+        "card_rms_spm"
+      ],
+      "pinnedCardIds": [],
+      "lastOpenedMap": {},
+      "createdAt": "2026-12-26T09:33:28.447Z"
     }
   ],
   "cards": [
@@ -172,6 +197,27 @@
     }
   ],
   "auditLogs": [
+    {
+      "id": "log_1798277608447_vfa4",
+      "timestamp": "2026-12-26T09:33:28.447Z",
+      "actor": "admin",
+      "action": "Created user \"deepak\" (USER).",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1798277316139_5psg",
+      "timestamp": "2026-12-26T09:28:36.139Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798277310195_yss6",
+      "timestamp": "2026-12-26T09:28:30.195Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
+      "severity": "INFO"
+    },
     {
       "id": "log_1798277300379_c745",
       "timestamp": "2026-12-26T09:28:20.380Z",
