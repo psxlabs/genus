@@ -1,6 +1,6 @@
 {
   "version": "v8-twotier-livesync",
-  "vaultRevision": 1798277608447,
+  "vaultRevision": 1798278847466,
   "logoDataUrl": null,
   "syncConfig": {
     "enabled": true,
@@ -9,7 +9,7 @@
     "branch": "main",
     "vaultFile": "vault.json",
     "encToken": "enc::sync::5M4fGLVFOo4IVSWW::wBRNHE1xhnoa1MjtzV41oe2oUfAARXo8lynRFcnbQUWXaUfK7SkhLCoPZukqXuTbVlthmrspV0m0J/E0thlKOqsY2/dCFhI5EWoInMvTTIKECDt8ea/WPRsB6o1nVRT+fAb6Ah9hDoidNWZ11A==",
-    "lastSyncedAt": "2026-12-26T09:33:29.435Z"
+    "lastSyncedAt": "2026-12-26T09:54:08.537Z"
   },
   "users": [
     {
@@ -49,7 +49,7 @@
         "card_1797665976778": "2026-12-19T07:39:41.267Z",
         "card_1797696380674": "2026-12-20T14:14:02.755Z",
         "card_1798258328816": "2026-12-26T04:12:18.721Z",
-        "card_1798277300344": "2026-12-26T09:28:36.134Z"
+        "card_1798277300344": "2026-12-26T09:46:26.724Z"
       },
       "createdAt": "2026-12-14T13:15:00.013Z",
       "lastLoginAt": "2026-12-26T04:10:58.934Z"
@@ -101,7 +101,8 @@
       "isLocked": false,
       "allowedCardIds": [
         "card_rms_spm",
-        "card_substation"
+        "card_substation",
+        "card_1798277300344"
       ],
       "pinnedCardIds": [],
       "lastOpenedMap": {},
@@ -197,6 +198,20 @@
     }
   ],
   "auditLogs": [
+    {
+      "id": "log_1798278847466_bj14",
+      "timestamp": "2026-12-26T09:54:07.466Z",
+      "actor": "admin",
+      "action": "Updated card access rule for \"sumit\" (3 cards).",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798278386729_u7gf",
+      "timestamp": "2026-12-26T09:46:26.729Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
+      "severity": "INFO"
+    },
     {
       "id": "log_1798277608447_vfa4",
       "timestamp": "2026-12-26T09:33:28.447Z",
