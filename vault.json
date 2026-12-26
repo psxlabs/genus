@@ -1,6 +1,6 @@
 {
   "version": "v8-twotier-livesync",
-  "vaultRevision": 1797776085163,
+  "vaultRevision": 1798258328816,
   "logoDataUrl": null,
   "syncConfig": {
     "enabled": true,
@@ -9,7 +9,7 @@
     "branch": "main",
     "vaultFile": "vault.json",
     "encToken": "enc::sync::5M4fGLVFOo4IVSWW::wBRNHE1xhnoa1MjtzV41oe2oUfAARXo8lynRFcnbQUWXaUfK7SkhLCoPZukqXuTbVlthmrspV0m0J/E0thlKOqsY2/dCFhI5EWoInMvTTIKECDt8ea/WPRsB6o1nVRT+fAb6Ah9hDoidNWZ11A==",
-    "lastSyncedAt": "2026-12-20T14:14:46.000Z"
+    "lastSyncedAt": "2026-12-26T04:12:09.771Z"
   },
   "users": [
     {
@@ -42,15 +42,15 @@
         "card_rms_spm"
       ],
       "lastOpenedMap": {
-        "card_substation": "2026-12-16T12:43:47.973Z",
-        "card_rms_spm": "2026-12-19T16:02:44.997Z",
+        "card_substation": "2026-12-21T07:49:19.342Z",
+        "card_rms_spm": "2026-12-22T07:22:43.618Z",
         "card_1797665770313": "2026-12-19T07:36:18.916Z",
         "card_1797665911505": "2026-12-19T07:38:38.133Z",
         "card_1797665976778": "2026-12-19T07:39:41.267Z",
         "card_1797696380674": "2026-12-20T14:14:02.755Z"
       },
       "createdAt": "2026-12-14T13:15:00.013Z",
-      "lastLoginAt": "2026-12-19T16:05:44.597Z"
+      "lastLoginAt": "2026-12-26T04:10:58.934Z"
     },
     {
       "id": "shweta",
@@ -137,6 +137,17 @@
   ],
   "cards": [
     {
+      "id": "card_1798258328816",
+      "title": "MDM",
+      "description": "MDM UI Urja +",
+      "destinationUrl": "enc::v2::d/yNEQSv6+VLoaN5::eDGn3dIkBlla+E8u64Pb86/X+eLhmZfvBhSn2Z4Q+LuC1abOP7cOD6CN",
+      "category": "MDM Urja+",
+      "moduleType": "Web Workspace",
+      "accent": "indigo",
+      "icon": "cpu",
+      "updatedAt": "Updated Just Now"
+    },
+    {
       "id": "card_substation",
       "title": "KESCo Billing Summary Live Dashboard",
       "description": "Track Billing Performance, Read Sent and Overall Billing Status with Exceptions.",
@@ -160,6 +171,132 @@
     }
   ],
   "auditLogs": [
+    {
+      "id": "log_1798258328816_lq7e",
+      "timestamp": "2026-12-26T04:12:08.816Z",
+      "actor": "admin",
+      "action": "Encrypted & added new card \"MDM\" to vault.",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1798258258935_4u71",
+      "timestamp": "2026-12-26T04:10:58.935Z",
+      "actor": "admin",
+      "action": "Authenticated & unlocked Two-Tier AES-256-GCM keys (Vault + Admin Sync).",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1798104637871_wmnm",
+      "timestamp": "2026-12-24T09:30:37.871Z",
+      "actor": "admin",
+      "action": "Authenticated & unlocked Two-Tier AES-256-GCM keys (Vault + Admin Sync).",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1797924163621_efmg",
+      "timestamp": "2026-12-22T07:22:43.621Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"KESCo RMS vs SPM Gap Analytic Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1797924141189_1zln",
+      "timestamp": "2026-12-22T07:22:21.189Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"KESCo RMS vs SPM Gap Analytic Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1797924118175_qsxh",
+      "timestamp": "2026-12-22T07:21:58.175Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"KESCo RMS vs SPM Gap Analytic Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1797917401035_ggul",
+      "timestamp": "2026-12-22T05:30:01.035Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"KESCo RMS vs SPM Gap Analytic Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1797917398287_wgez",
+      "timestamp": "2026-12-22T05:29:58.287Z",
+      "actor": "admin",
+      "action": "Authenticated & unlocked Two-Tier AES-256-GCM keys (Vault + Admin Sync).",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1797839406624_m2ry",
+      "timestamp": "2026-12-21T07:50:06.624Z",
+      "actor": "admin",
+      "action": "Authenticated & unlocked Two-Tier AES-256-GCM keys (Vault + Admin Sync).",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1797839365307_sz4s",
+      "timestamp": "2026-12-21T07:49:25.307Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"KESCo RMS vs SPM Gap Analytic Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1797839359343_mzja",
+      "timestamp": "2026-12-21T07:49:19.343Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"KESCo Billing Summary Live Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1797839354410_kyck",
+      "timestamp": "2026-12-21T07:49:14.410Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"KESCo RMS vs SPM Gap Analytic Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1797839351658_ni85",
+      "timestamp": "2026-12-21T07:49:11.658Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"KESCo RMS vs SPM Gap Analytic Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1797839346326_uqrg",
+      "timestamp": "2026-12-21T07:49:06.326Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"KESCo Billing Summary Live Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1797839216974_3i7i",
+      "timestamp": "2026-12-21T07:46:56.974Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"KESCo RMS vs SPM Gap Analytic Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1797839182534_v1yi",
+      "timestamp": "2026-12-21T07:46:22.534Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"KESCo Billing Summary Live Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1797831134094_bgju",
+      "timestamp": "2026-12-21T05:32:14.094Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"KESCo RMS vs SPM Gap Analytic Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1797828240860_o798",
+      "timestamp": "2026-12-21T04:44:00.860Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"KESCo RMS vs SPM Gap Analytic Dashboard\".",
+      "severity": "INFO"
+    },
     {
       "id": "log_1797776085163_qe5t",
       "timestamp": "2026-12-20T14:14:45.163Z",
