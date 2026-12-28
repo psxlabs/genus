@@ -4475,10 +4475,7 @@
           );
 
           if (!html.includes('genus_1912_autosync.js')) {
-            const syncKeyVal = JSON.stringify(typeof window.GENUS_1912_SYNC_KEY === 'string' ? window.GENUS_1912_SYNC_KEY : 'PASTE_YOUR_GENUS_SYNC_KEY_HERE');
-            const syncTags =
-              '  <scr' + 'ipt>window.GENUS_1912_SYNC_KEY = ' + syncKeyVal + ';</scr' + 'ipt>\n' +
-              '  <scr' + 'ipt src="genus_1912_autosync.js"></scr' + 'ipt>\n</body>';
+            const syncTags = '  <scr' + 'ipt src="genus_1912_autosync.js"></scr' + 'ipt>\n</body>';
             html = html.replace(/<\/body>/i, () => syncTags);
           }
 
@@ -4739,7 +4736,6 @@
       }
     })();
   </script>
-  <script>window.GENUS_1912_SYNC_KEY = "PASTE_YOUR_GENUS_SYNC_KEY_HERE";</script>
   <script src="genus_1912_autosync.js"></script>
 </body>
 </html>
