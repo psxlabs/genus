@@ -1,18 +1,17 @@
 /**
- * genus_1912_autosync.js — Drop-in Auto-Sync & Verified SSO Bridge
- * Place in your `psxlabs.github.io/genus` repository and include:
- *   <script src="genus_1912_autosync.js"></script>
+ * genus_1912_autosync.js — Scoped Genus Vault -> 1912 Auto-Sync & Verified SSO Bridge
+ * Place in `psxlabs.github.io/genus/` (no hardcoded secret key needed in public HTML!).
  *
- * Configure your Genus Sync API Key (copy from 1912 Dashboard -> 🛡️ Rights -> Manual Bulk Paste & Sync Key):
- *   window.GENUS_1912_SYNC_KEY = "YOUR_SYNC_KEY_HERE";
+ * NOTE: Because `uppcl_1912_live_server.py` auto-pulls `https://psxlabs.github.io/genus/vault.json`
+ * directly every 60s (reading `pbkdf2$210000$...` hashes & `isLocked` natively), you do NOT need
+ * any sync key in your public repository at all.
  *
- * Features:
- * 1. Automatically watches localStorage user changes on psxlabs.github.io/genus and pushes them
- *    in real time to your live 1912 server (/api/genus/sync-users).
- * 2. Exposes `Genus1912Bridge.syncUsers(usersArray, { pruneMissing })` for Firebase/Supabase apps.
- * 3. Exposes `Genus1912Bridge.open1912SSO(userId, password)` for 1-click verified login to /1912/.
+ * Optional instant push from Master Admin's browser ONLY (never commit to HTML):
+ *   Open DevTools Console on psxlabs.github.io/genus and run once:
+ *     Genus1912Bridge.setSyncKey("YOUR_ROTATED_SYNC_KEY");
  */
 (function () {
+  const GENUS_VAULT_LS_KEY = "kesco_tracker_enterprise_v8_livesync";
   const TUNNEL_POINTER_URL = "https://psxlabs.github.io/1912/tunnel.json";
   const PORTAL_1912_URL = "https://psxlabs.github.io/1912/";
   let cachedApiUrl = "";
@@ -32,73 +31,56 @@
   }
 
   function getSyncKey() {
-    return (
-      window.GENUS_1912_SYNC_KEY ||
-      localStorage.getItem("genus_1912_sync_key") ||
-      ""
-    ).trim();
+    try {
+      return String(localStorage.getItem("genus_1912_sync_key") || "").trim();
+    } catch (_) {
+      return "";
+    }
   }
 
-  function normalizeUserRecord(item, fallbackKey = "") {
+  function normalizeVaultUser(item) {
     if (!item || typeof item !== "object") return null;
-    const uid = String(
-      item.user_id || item.userid || item.username || item.login || item.id || item.email || fallbackKey || ""
-    ).trim().toLowerCase().replace(/\s+/g, "");
-    const pwd = String(item.password || item.pass || item.pwd || item.pin || "").trim();
-    const phash = String(item.password_hash || item.passwordHash || item.passHash || item.hash || item.sha256 || "").trim();
-    if (!uid || uid.length < 2 || (!pwd && !phash)) return null;
+    const uid = String(item.id || item.user_id || "").trim().toLowerCase().replace(/\s+/g, "");
+    const phash = String(item.passwordHash || item.password_hash || "").trim();
+    if (!uid || uid.length < 2 || !phash) return null;
     return {
       user_id: uid,
-      name: String(item.name || item.fullName || item.full_name || item.displayName || uid).trim(),
-      password: pwd,
+      name: String(item.name || uid).trim(),
       password_hash: phash,
-      genus_role: String(item.genus_role || item.role || item.type || "Viewer").trim(),
-      active: item.active !== undefined ? Boolean(item.active) : (String(item.status || "").toLowerCase() !== "disabled"),
+      genus_role: String(item.role || "USER").trim(),
+      isLocked: Boolean(item.isLocked),
+      active: !Boolean(item.isLocked),
+      allowedCardIds: Array.isArray(item.allowedCardIds) ? item.allowedCardIds : undefined,
     };
   }
 
-  function scanLocalStorageUsers() {
+  function scanGenusVaultUsers() {
+    let raw = "";
+    try { raw = localStorage.getItem(GENUS_VAULT_LS_KEY) || ""; } catch (_) { return []; }
+    if (!raw.trim()) return [];
+    let vault;
+    try { vault = JSON.parse(raw); } catch (_) { return []; }
+    const users = Array.isArray(vault && vault.users) ? vault.users : [];
     const out = [];
     const seen = new Set();
-    const add = (rec, fk) => {
-      const n = normalizeUserRecord(rec, fk);
+    for (const u of users) {
+      const n = normalizeVaultUser(u);
       if (n && !seen.has(n.user_id)) {
         seen.add(n.user_id);
         out.push(n);
       }
-    };
-    const priority = [
-      "genus_users", "genusUsers", "genus_portal_users", "genus_registered_users",
-      "portal_users", "registeredUsers", "registered_users", "app_users", "users", "auth_users"
-    ];
-    const keys = [...new Set([...priority, ...Object.keys(localStorage)])];
-    for (const k of keys) {
-      if (/uppcl_live|1912_theme|1912_handoff|1912_sync_key/i.test(k)) continue;
-      let raw = "";
-      try { raw = localStorage.getItem(k) || ""; } catch (_) { continue; }
-      const tr = raw.trim();
-      if (!tr || (tr[0] !== "[" && tr[0] !== "{")) continue;
-      try {
-        const parsed = JSON.parse(tr);
-        if (Array.isArray(parsed)) parsed.forEach(x => add(x));
-        else if (parsed && typeof parsed === "object") {
-          if (Array.isArray(parsed.users)) parsed.users.forEach(x => add(x));
-          else if (Array.isArray(parsed.accounts)) parsed.accounts.forEach(x => add(x));
-          else Object.entries(parsed).forEach(([mk, mv]) => add(mv, mk));
-        }
-      } catch (_) {}
     }
     return out;
   }
 
   async function syncUsers(usersInput, opts = {}) {
-    const syncKey = (opts.syncKey || getSyncKey()).trim();
-    if (!syncKey) return { ok: false, skipped: true, reason: "Missing GENUS_1912_SYNC_KEY" };
+    const syncKey = String(opts.syncKey || getSyncKey()).trim();
+    if (!syncKey) return { ok: false, skipped: true, reason: "No browser sync key configured (server auto-pull handles vault.json)." };
 
-    const list = (Array.isArray(usersInput) ? usersInput : scanLocalStorageUsers())
-      .map(u => normalizeUserRecord(u))
+    const list = (Array.isArray(usersInput) ? usersInput : scanGenusVaultUsers())
+      .map(normalizeVaultUser)
       .filter(Boolean);
-    if (!list.length) return { ok: false, skipped: true, reason: "No valid users to sync" };
+    if (!list.length) return { ok: false, skipped: true, reason: "No Genus vault users found." };
 
     const fp = JSON.stringify(list);
     if (!opts.force && fp === lastPushedFp) return { ok: true, unchanged: true };
@@ -112,7 +94,7 @@
       },
       body: JSON.stringify({
         users: list,
-        prune_missing: Boolean(opts.pruneMissing),
+        prune_missing: false,
       }),
     });
     const data = await res.json().catch(() => ({}));
@@ -134,36 +116,38 @@
         return true;
       }
     } catch (_) {}
-    // Offline fallback: opens /1912 with user_id pre-filled
     window.open(`${PORTAL_1912_URL}#genus_id=${encodeURIComponent(userId || "")}`, "_blank");
     return false;
   }
 
   function scheduleAutoSync() {
+    if (!getSyncKey()) return;
     clearTimeout(debounceTimer);
     debounceTimer = setTimeout(() => {
-      syncUsers(null, { pruneMissing: Boolean(window.GENUS_1912_PRUNE_MISSING) }).catch(() => {});
+      syncUsers(null, { pruneMissing: false }).catch(() => {});
     }, 800);
   }
 
-  // Intercept same-tab localStorage writes so creating/editing a user on /genus auto-syncs immediately
   try {
     const origSetItem = Storage.prototype.setItem;
     Storage.prototype.setItem = function (k, v) {
       origSetItem.apply(this, arguments);
-      if (this === window.localStorage && /user|account|member|staff|auth/i.test(String(k || ""))) {
+      if (this === window.localStorage && String(k || "") === GENUS_VAULT_LS_KEY) {
         scheduleAutoSync();
       }
     };
   } catch (_) {}
 
-  window.addEventListener("storage", scheduleAutoSync);
-  window.addEventListener("load", () => { if (getSyncKey()) scheduleAutoSync(); });
+  window.addEventListener("storage", e => {
+    if (e.key === GENUS_VAULT_LS_KEY) scheduleAutoSync();
+  });
+  window.addEventListener("load", scheduleAutoSync);
 
   window.Genus1912Bridge = {
     setSyncKey: key => { localStorage.setItem("genus_1912_sync_key", String(key || "").trim()); scheduleAutoSync(); },
+    clearSyncKey: () => { localStorage.removeItem("genus_1912_sync_key"); },
     syncUsers,
     open1912SSO,
-    scanLocalStorageUsers,
+    scanGenusVaultUsers,
   };
 })();
