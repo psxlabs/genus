@@ -1,6 +1,6 @@
 {
   "version": "v8-twotier-livesync",
-  "vaultRevision": 1798278847466,
+  "vaultRevision": 1798622294948,
   "logoDataUrl": null,
   "syncConfig": {
     "enabled": true,
@@ -9,7 +9,7 @@
     "branch": "main",
     "vaultFile": "vault.json",
     "encToken": "enc::sync::5M4fGLVFOo4IVSWW::wBRNHE1xhnoa1MjtzV41oe2oUfAARXo8lynRFcnbQUWXaUfK7SkhLCoPZukqXuTbVlthmrspV0m0J/E0thlKOqsY2/dCFhI5EWoInMvTTIKECDt8ea/WPRsB6o1nVRT+fAb6Ah9hDoidNWZ11A==",
-    "lastSyncedAt": "2026-12-26T09:54:13.088Z"
+    "lastSyncedAt": "2026-12-30T09:18:16.065Z"
   },
   "users": [
     {
@@ -42,17 +42,17 @@
         "card_rms_spm"
       ],
       "lastOpenedMap": {
-        "card_substation": "2026-12-21T07:49:19.342Z",
-        "card_rms_spm": "2026-12-22T07:22:43.618Z",
+        "card_substation": "2026-12-28T09:17:48.156Z",
+        "card_rms_spm": "2026-12-29T10:59:16.996Z",
         "card_1797665770313": "2026-12-19T07:36:18.916Z",
         "card_1797665911505": "2026-12-19T07:38:38.133Z",
         "card_1797665976778": "2026-12-19T07:39:41.267Z",
         "card_1797696380674": "2026-12-20T14:14:02.755Z",
         "card_1798258328816": "2026-12-26T04:12:18.721Z",
-        "card_1798277300344": "2026-12-26T09:46:26.724Z"
+        "card_1798277300344": "2026-12-29T07:32:08.008Z"
       },
       "createdAt": "2026-12-14T13:15:00.013Z",
-      "lastLoginAt": "2026-12-26T04:10:58.934Z"
+      "lastLoginAt": "2026-12-30T09:14:12.254Z"
     },
     {
       "id": "shweta",
@@ -164,6 +164,17 @@
   ],
   "cards": [
     {
+      "id": "card_1798622294948",
+      "title": "WFM",
+      "description": "Unified Utility Dashboard and Tracker",
+      "destinationUrl": "enc::v2::aF2yyLam8uyal68D::XepaSSCPb7fclWlhhPFWBNmPe8O9aghittO1yxrXVjPZuMuH3RKkLZdr2k4X",
+      "category": "wfm",
+      "moduleType": "Web Workspace",
+      "accent": "rose",
+      "icon": "cpu",
+      "updatedAt": "Updated Just Now"
+    },
+    {
       "id": "card_1798277300344",
       "title": "1912 Complaints Dashboard",
       "description": "1912 Complaints",
@@ -198,6 +209,335 @@
     }
   ],
   "auditLogs": [
+    {
+      "id": "log_1798622294948_pg49",
+      "timestamp": "2026-12-30T09:18:14.948Z",
+      "actor": "admin",
+      "action": "Encrypted & added new card \"WFM\" to vault.",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1798622052254_ejd9",
+      "timestamp": "2026-12-30T09:14:12.254Z",
+      "actor": "admin",
+      "action": "Authenticated & unlocked Two-Tier AES-256-GCM keys (Vault + Admin Sync).",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1798541957001_kwxi",
+      "timestamp": "2026-12-29T10:59:17.001Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"KESCo RMS vs SPM Gap Analytic Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798529528011_uebp",
+      "timestamp": "2026-12-29T07:32:08.011Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798529525964_xuzx",
+      "timestamp": "2026-12-29T07:32:05.964Z",
+      "actor": "admin",
+      "action": "Authenticated & unlocked Two-Tier AES-256-GCM keys (Vault + Admin Sync).",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1798521405968_zqjf",
+      "timestamp": "2026-12-29T05:16:45.968Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798521404414_zrtm",
+      "timestamp": "2026-12-29T05:16:44.414Z",
+      "actor": "admin",
+      "action": "Authenticated & unlocked Two-Tier AES-256-GCM keys (Vault + Admin Sync).",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1798474163702_eash",
+      "timestamp": "2026-12-28T16:09:23.702Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798471352350_ngm0",
+      "timestamp": "2026-12-28T15:22:32.350Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798471351111_0kew",
+      "timestamp": "2026-12-28T15:22:31.111Z",
+      "actor": "admin",
+      "action": "Authenticated & unlocked Two-Tier AES-256-GCM keys (Vault + Admin Sync).",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1798471339093_wpe5",
+      "timestamp": "2026-12-28T15:22:19.093Z",
+      "actor": "admin",
+      "action": "Signed out & wiped in-memory AES-256-GCM keys.",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798471133901_4roh",
+      "timestamp": "2026-12-28T15:18:53.901Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798471132092_jlgd",
+      "timestamp": "2026-12-28T15:18:52.092Z",
+      "actor": "admin",
+      "action": "Authenticated & unlocked Two-Tier AES-256-GCM keys (Vault + Admin Sync).",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1798471088971_g8ck",
+      "timestamp": "2026-12-28T15:18:08.971Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798470881796_vi4r",
+      "timestamp": "2026-12-28T15:14:41.796Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798450554739_u5hj",
+      "timestamp": "2026-12-28T09:35:54.739Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798449471251_mhcz",
+      "timestamp": "2026-12-28T09:17:51.251Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798449468159_rw40",
+      "timestamp": "2026-12-28T09:17:48.159Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"KESCo Billing Summary Live Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798449040232_uylc",
+      "timestamp": "2026-12-28T09:10:40.232Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798449038227_blcr",
+      "timestamp": "2026-12-28T09:10:38.227Z",
+      "actor": "admin",
+      "action": "Authenticated & unlocked Two-Tier AES-256-GCM keys (Vault + Admin Sync).",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1798447834392_eypi",
+      "timestamp": "2026-12-28T08:50:34.392Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798447097294_s4lp",
+      "timestamp": "2026-12-28T08:38:17.294Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798446791280_rmb5",
+      "timestamp": "2026-12-28T08:33:11.280Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798446788209_u8w8",
+      "timestamp": "2026-12-28T08:33:08.209Z",
+      "actor": "admin",
+      "action": "Authenticated & unlocked Two-Tier AES-256-GCM keys (Vault + Admin Sync).",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1798445088557_2g95",
+      "timestamp": "2026-12-28T08:04:48.557Z",
+      "actor": "admin",
+      "action": "Signed out & wiped in-memory AES-256-GCM keys.",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798445076992_xn3d",
+      "timestamp": "2026-12-28T08:04:36.992Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798445075021_d0cv",
+      "timestamp": "2026-12-28T08:04:35.021Z",
+      "actor": "admin",
+      "action": "Authenticated & unlocked Two-Tier AES-256-GCM keys (Vault + Admin Sync).",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1798444843547_1xna",
+      "timestamp": "2026-12-28T08:00:43.547Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798444840770_tx26",
+      "timestamp": "2026-12-28T08:00:40.770Z",
+      "actor": "admin",
+      "action": "Authenticated & unlocked Two-Tier AES-256-GCM keys (Vault + Admin Sync).",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1798444822325_bq8t",
+      "timestamp": "2026-12-28T08:00:22.325Z",
+      "actor": "admin",
+      "action": "Signed out & wiped in-memory AES-256-GCM keys.",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798443072774_fcxz",
+      "timestamp": "2026-12-28T07:31:12.774Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798443071352_ykhc",
+      "timestamp": "2026-12-28T07:31:11.352Z",
+      "actor": "admin",
+      "action": "Authenticated & unlocked Two-Tier AES-256-GCM keys (Vault + Admin Sync).",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1798443053638_zhhd",
+      "timestamp": "2026-12-28T07:30:53.638Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798443052277_upr3",
+      "timestamp": "2026-12-28T07:30:52.277Z",
+      "actor": "admin",
+      "action": "Authenticated & unlocked Two-Tier AES-256-GCM keys (Vault + Admin Sync).",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1798443043406_geh4",
+      "timestamp": "2026-12-28T07:30:43.406Z",
+      "actor": "admin",
+      "action": "Signed out & wiped in-memory AES-256-GCM keys.",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798443034599_zzxv",
+      "timestamp": "2026-12-28T07:30:34.599Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798441973617_rsxz",
+      "timestamp": "2026-12-28T07:12:53.617Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798441170212_xjl2",
+      "timestamp": "2026-12-28T06:59:30.212Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798437268531_nnhe",
+      "timestamp": "2026-12-28T05:54:28.531Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798437266165_qfrp",
+      "timestamp": "2026-12-28T05:54:26.165Z",
+      "actor": "admin",
+      "action": "Authenticated & unlocked Two-Tier AES-256-GCM keys (Vault + Admin Sync).",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1798436523995_wo2t",
+      "timestamp": "2026-12-28T05:42:03.995Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798436522390_7xm2",
+      "timestamp": "2026-12-28T05:42:02.390Z",
+      "actor": "admin",
+      "action": "Authenticated & unlocked Two-Tier AES-256-GCM keys (Vault + Admin Sync).",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1798365037672_0wo2",
+      "timestamp": "2026-12-27T09:50:37.672Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798365035503_klo2",
+      "timestamp": "2026-12-27T09:50:35.503Z",
+      "actor": "admin",
+      "action": "Authenticated & unlocked Two-Tier AES-256-GCM keys (Vault + Admin Sync).",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1798299434939_ap9x",
+      "timestamp": "2026-12-26T15:37:14.939Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798299432845_vcun",
+      "timestamp": "2026-12-26T15:37:12.845Z",
+      "actor": "admin",
+      "action": "Authenticated & unlocked Two-Tier AES-256-GCM keys (Vault + Admin Sync).",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1798278883087_sywd",
+      "timestamp": "2026-12-26T09:54:43.087Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
+      "severity": "INFO"
+    },
     {
       "id": "log_1798278847466_bj14",
       "timestamp": "2026-12-26T09:54:07.466Z",
