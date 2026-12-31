@@ -1,6 +1,6 @@
 {
   "version": "v8-twotier-livesync",
-  "vaultRevision": 1798696691389,
+  "vaultRevision": 1798696694393,
   "logoDataUrl": null,
   "syncConfig": {
     "enabled": true,
@@ -9,7 +9,7 @@
     "branch": "main",
     "vaultFile": "vault.json",
     "encToken": "enc::sync::5M4fGLVFOo4IVSWW::wBRNHE1xhnoa1MjtzV41oe2oUfAARXo8lynRFcnbQUWXaUfK7SkhLCoPZukqXuTbVlthmrspV0m0J/E0thlKOqsY2/dCFhI5EWoInMvTTIKECDt8ea/WPRsB6o1nVRT+fAb6Ah9hDoidNWZ11A==",
-    "lastSyncedAt": "2026-12-31T05:58:12.022Z"
+    "lastSyncedAt": "2026-12-31T05:58:15.242Z"
   },
   "users": [
     {
@@ -155,6 +155,7 @@
       "failedAttempts": 0,
       "isLocked": false,
       "allowedCardIds": [
+        "card_1798622294948",
         "card_1798277300344",
         "card_substation",
         "card_rms_spm"
@@ -211,6 +212,13 @@
     }
   ],
   "auditLogs": [
+    {
+      "id": "log_1798696694393_en5p",
+      "timestamp": "2026-12-31T05:58:14.393Z",
+      "actor": "admin",
+      "action": "Granted ALL cards for \"deepak\".",
+      "severity": "INFO"
+    },
     {
       "id": "log_1798696691389_5qqh",
       "timestamp": "2026-12-31T05:58:11.389Z",
@@ -902,13 +910,6 @@
       "timestamp": "2026-12-21T07:46:56.974Z",
       "actor": "admin",
       "action": "Opened masked workspace \"KESCo RMS vs SPM Gap Analytic Dashboard\".",
-      "severity": "INFO"
-    },
-    {
-      "id": "log_1797839182534_v1yi",
-      "timestamp": "2026-12-21T07:46:22.534Z",
-      "actor": "admin",
-      "action": "Opened masked workspace \"KESCo Billing Summary Live Dashboard\".",
       "severity": "INFO"
     }
   ]
