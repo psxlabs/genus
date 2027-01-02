@@ -1,6 +1,6 @@
 {
   "version": "v8-twotier-livesync",
-  "vaultRevision": 1798871846734,
+  "vaultRevision": 1798872524748,
   "logoDataUrl": null,
   "syncConfig": {
     "enabled": true,
@@ -9,7 +9,7 @@
     "branch": "main",
     "vaultFile": "vault.json",
     "encToken": "enc::sync::5M4fGLVFOo4IVSWW::wBRNHE1xhnoa1MjtzV41oe2oUfAARXo8lynRFcnbQUWXaUfK7SkhLCoPZukqXuTbVlthmrspV0m0J/E0thlKOqsY2/dCFhI5EWoInMvTTIKECDt8ea/WPRsB6o1nVRT+fAb6Ah9hDoidNWZ11A==",
-    "lastSyncedAt": "2027-01-02T06:37:39.168Z"
+    "lastSyncedAt": "2027-01-02T06:48:56.881Z"
   },
   "users": [
     {
@@ -49,7 +49,7 @@
         "card_1797665976778": "2026-12-19T07:39:41.267Z",
         "card_1797696380674": "2026-12-20T14:14:02.755Z",
         "card_1798258328816": "2026-12-26T04:12:18.721Z",
-        "card_1798277300344": "2027-01-02T04:52:22.771Z",
+        "card_1798277300344": "2027-01-02T06:40:49.249Z",
         "card_1798622294948": "2026-12-31T12:37:11.166Z"
       },
       "createdAt": "2026-12-14T13:15:00.013Z",
@@ -192,6 +192,17 @@
   ],
   "cards": [
     {
+      "id": "card_1798872524748",
+      "title": "HES Monitoring Dashboard",
+      "description": "Live HES Simplified Dashboard and DT events tracker",
+      "destinationUrl": "enc::v2::oeyIsNOwezJSyP+y::YHcT3I42mjJVavW1aoPQGkAadvVLTS0DRM/ShQdheKpueQ0+CinTEkTWJsKhyxaINMWeFIVe404=",
+      "category": "HES",
+      "moduleType": "Live Dashboard",
+      "accent": "amber",
+      "icon": "activity",
+      "updatedAt": "Updated Just Now"
+    },
+    {
       "id": "card_1798622294948",
       "title": "WFM",
       "description": "Unified Utility Dashboard and Tracker",
@@ -237,6 +248,27 @@
     }
   ],
   "auditLogs": [
+    {
+      "id": "log_1798872524748_r94z",
+      "timestamp": "2027-01-02T06:48:44.748Z",
+      "actor": "admin",
+      "action": "Encrypted & added new card \"HES Monitoring Dashboard\" to vault.",
+      "severity": "SUCCESS"
+    },
+    {
+      "id": "log_1798872049252_w8mn",
+      "timestamp": "2027-01-02T06:40:49.252Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798872013645_s9wh",
+      "timestamp": "2027-01-02T06:40:13.645Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
+      "severity": "INFO"
+    },
     {
       "id": "log_1798871846734_kefn",
       "timestamp": "2027-01-02T06:37:26.734Z",
@@ -915,27 +947,6 @@
       "actor": "admin",
       "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
       "severity": "INFO"
-    },
-    {
-      "id": "log_1798277310195_yss6",
-      "timestamp": "2026-12-26T09:28:30.195Z",
-      "actor": "admin",
-      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
-      "severity": "INFO"
-    },
-    {
-      "id": "log_1798277300379_c745",
-      "timestamp": "2026-12-26T09:28:20.380Z",
-      "actor": "admin",
-      "action": "Encrypted & added new card \"1912 Complaints Dashboard\" to vault.",
-      "severity": "SUCCESS"
-    },
-    {
-      "id": "log_1798258465287_99sy",
-      "timestamp": "2026-12-26T04:14:25.287Z",
-      "actor": "admin",
-      "action": "Deleted resource card \"MDM\".",
-      "severity": "WARNING"
     }
   ]
 }
