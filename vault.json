@@ -1,6 +1,6 @@
 {
   "version": "v8-twotier-livesync",
-  "vaultRevision": 1798872666530,
+  "vaultRevision": 1798873016187,
   "logoDataUrl": null,
   "syncConfig": {
     "enabled": true,
@@ -9,7 +9,7 @@
     "branch": "main",
     "vaultFile": "vault.json",
     "encToken": "enc::sync::5M4fGLVFOo4IVSWW::wBRNHE1xhnoa1MjtzV41oe2oUfAARXo8lynRFcnbQUWXaUfK7SkhLCoPZukqXuTbVlthmrspV0m0J/E0thlKOqsY2/dCFhI5EWoInMvTTIKECDt8ea/WPRsB6o1nVRT+fAb6Ah9hDoidNWZ11A==",
-    "lastSyncedAt": "2027-01-02T06:51:07.566Z"
+    "lastSyncedAt": "2027-01-02T06:56:56.227Z"
   },
   "users": [
     {
@@ -42,7 +42,7 @@
         "card_rms_spm"
       ],
       "lastOpenedMap": {
-        "card_substation": "2026-12-31T05:51:56.034Z",
+        "card_substation": "2027-01-02T06:53:21.787Z",
         "card_rms_spm": "2026-12-31T05:43:44.492Z",
         "card_1797665770313": "2026-12-19T07:36:18.916Z",
         "card_1797665911505": "2026-12-19T07:38:38.133Z",
@@ -105,7 +105,8 @@
         "card_1798622294948",
         "card_1798277300344",
         "card_substation",
-        "card_rms_spm"
+        "card_rms_spm",
+        "card_1798872524748"
       ],
       "pinnedCardIds": [],
       "lastOpenedMap": {},
@@ -159,7 +160,8 @@
         "card_1798622294948",
         "card_1798277300344",
         "card_substation",
-        "card_rms_spm"
+        "card_rms_spm",
+        "card_1798872524748"
       ],
       "pinnedCardIds": [],
       "lastOpenedMap": {},
@@ -275,6 +277,27 @@
     }
   ],
   "auditLogs": [
+    {
+      "id": "log_1798873016187_dg0x",
+      "timestamp": "2027-01-02T06:56:56.187Z",
+      "actor": "admin",
+      "action": "Updated card access rule for \"deepak\" (5 cards).",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798873015090_ks5q",
+      "timestamp": "2027-01-02T06:56:55.090Z",
+      "actor": "admin",
+      "action": "Updated card access rule for \"sumit\" (5 cards).",
+      "severity": "INFO"
+    },
+    {
+      "id": "log_1798872801791_safp",
+      "timestamp": "2027-01-02T06:53:21.791Z",
+      "actor": "admin",
+      "action": "Opened masked workspace \"KESCo Billing Summary Live Dashboard\".",
+      "severity": "INFO"
+    },
     {
       "id": "log_1798872666530_wp9w",
       "timestamp": "2027-01-02T06:51:06.530Z",
@@ -953,27 +976,6 @@
       "actor": "admin",
       "action": "Authenticated & unlocked Two-Tier AES-256-GCM keys (Vault + Admin Sync).",
       "severity": "SUCCESS"
-    },
-    {
-      "id": "log_1798278883087_sywd",
-      "timestamp": "2026-12-26T09:54:43.087Z",
-      "actor": "admin",
-      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
-      "severity": "INFO"
-    },
-    {
-      "id": "log_1798278847466_bj14",
-      "timestamp": "2026-12-26T09:54:07.466Z",
-      "actor": "admin",
-      "action": "Updated card access rule for \"sumit\" (3 cards).",
-      "severity": "INFO"
-    },
-    {
-      "id": "log_1798278386729_u7gf",
-      "timestamp": "2026-12-26T09:46:26.729Z",
-      "actor": "admin",
-      "action": "Opened masked workspace \"1912 Complaints Dashboard\".",
-      "severity": "INFO"
     }
   ]
 }
